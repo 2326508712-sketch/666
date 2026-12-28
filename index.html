@@ -204,7 +204,7 @@ c.oncontextmenu=e=>e.preventDefault()
 c.onpointerdown=e=>{clearInterval(timer);c.setPointerCapture(e.pointerId);points.set(e.pointerId,e);drag=[e.clientX,e.clientY,points.size>1]}
 c.onpointermove=e=>{if(!points.has(e.pointerId))return;let old=points.get(e.pointerId),dx=e.clientX-old.clientX,dy=e.clientY-old.clientY,r=points.size==2?dist():0;points.set(e.pointerId,e);if(r)return zoom(dist()/r);if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4)drag[2]=true;if(plan||e.buttons==2||e.shiftKey){X-=(a*dx+b*dy/t)/S;Y-=(a*dy/t-b*dx)/S}else{ang+=dx*.006;tilt=Math.max(.25,Math.min(.96,tilt+dy*.003))}draw()}
 c.onpointercancel=e=>points.delete(e.pointerId)
-c.onpointerup=e=>{points.delete(e.pointerId);if(!drag[2]){let h=hit.slice().reverse().find(([x,y,o,w,d])=>Math.abs(x-e.clientX)<w&&Math.abs(y-e.clientY)<d);if(h)focusOn(h[2]);else if(view==0)info.innerHTML=''}}
+c.onpointerup=e=>{if(!points.delete(e.pointerId)||!drag)return;if(!drag[2]){let h=hit.slice().reverse().find(([x,y,o,w,d])=>Math.abs(x-e.clientX)<w&&Math.abs(y-e.clientY)<d);if(h)focusOn(h[2]);else if(view==0)info.innerHTML=''}}
 c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))};onresize=draw
 function tick(){clock.textContent=new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}
 tick();setInterval(tick,1000);mode(0)
