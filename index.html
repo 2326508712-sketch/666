@@ -7,9 +7,9 @@
 <header><svg viewBox="0 0 40 44" fill=none stroke=currentColor stroke-width=2><path d="M20 2 38 12V32L20 42 2 32V12Z"/><path fill=currentColor stroke=none d="M24 6 9 25H19L15 38 31 18H21Z"/></svg><div><b>上海电力大学</b><small>临港校区 · DIGITAL TWIN</small></div><nav><button class=on onclick="mode(0)">校园总览</button><button onclick="mode(1)">能耗模拟</button><button onclick="mode(2)">校园漫游</button></nav><time id=clock></time><a id="official" aria-label="上海电力大学官网（新标签页打开）" href="https://www.shiep.edu.cn/" target="_blank" rel="noopener noreferrer"><span>上海电力大学</span>官网 ↗</a></header>
 <section>⌕<input id=q placeholder="搜索楼宇、校门或编号" type=search></section><article id=info></article>
 <button id=comp title="朝北" onclick="ang=0;draw()">N<br>▲</button>
-<aside><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
+<aside><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
 <footer id=filters></footer><div id=hint>拖动旋转　 ·　 滚轮缩放　 ·　 右键平移　 ·　 点击建筑查看详情</div>
-<details><summary>2026 更新 · 模型说明</summary>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>新楼位置依规划示意，编号仅供检索。其余沿用旧图，未逐栋实测。用电为本地时段模拟，无实时传感器接入。</details>
+<details><summary>2026 更新 · 模型说明</summary><a href="https://jjc.shiep.edu.cn/23/b7/c351a205751/page.htm" target="_blank">校方航拍</a> · <a href="https://www.shgbc.org/xiangmujijin/202106041032182090.html" target="_blank">建筑实景</a><br>实景色按照片近似绘制，缺少影像处采用同类楼宇示意。右侧可切换蓝图。<br>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>新楼位置依规划示意，编号仅供检索。其余沿用旧图，未逐栋实测。用电为本地时段模拟，无实时传感器接入。</details>
 <script>
 const g=c.getContext('2d'),cats=['全部区域','教学科研','生活服务','体育运动','校门'],B=[],colors=['','#6ddcff','#6cfad1','#96bdff','#ffce75']
 function add(id,n,x,y,w,d,h,k=1){B.push({id,n,x,y,w,d,h,k})}
@@ -40,6 +40,56 @@ function P(x,y,h=0){x-=X;y-=Y;return [W/2+S*(x*a-y*b),H*.52+S*((x*b+y*a)*t-h*Mat
 function path(pts,f,l,width=.65,close=true){let r=new Path2D;pts.forEach(p=>r.lineTo(...P(...p)));if(close)r.closePath();if(f){g.fillStyle=f;g.fill(r)}if(l){g.strokeStyle=l;g.lineWidth=width;g.stroke(r)}return r}
 function line(pts,col,w){path(pts,null,col,w*S,false)}
 function rect(x,y,w,d,h,f,l){return path([[x-w/2,y-d/2,h],[x+w/2,y-d/2,h],[x+w/2,y+d/2,h],[x-w/2,y+d/2,h]],f,l)}
+let natural=true
+function feature(o){
+let id=o.id
+if(o.k===4||id==='D3')return ''
+let desc={A0:'校方照片参考 · 浅灰双侧框架、中央深色玻璃幕墙。',科技:'施工航拍参考 · 三列平行楼翼与连接体，完工颜色待核。',B4:'按滨水建筑照片推定 · 砖红色错层体量及深色玻璃基座。',宿10:'根据三期资料绘制双栋体量，外墙颜色待核。',D2:'大跨度金属屋顶示意，颜色待核。'}
+return '<p style="font-size:12px;color:#90b8c8">'+(desc[id]||(/^A[123]$/.test(id)?'教学区实拍参考 · 浅色框架与竖向窗带，庭院为示意。':/^C[1-9]$/.test(id)?'公寓区航拍参考 · 浅色墙面、错列窗格。光伏阵列分布为示意。':'同类建筑示意 · 当前轮廓与颜色仍待逐栋核对。'))+'</p>'
+}
+function architecture(o){
+let {id,x,y,w,d,h}=o,blocks=[],dorm=/^C[1-9]$/.test(id)||id==='宿10',teach=/^A[123]$/.test(id)
+function part(i,j,l,r,H,type='stone',base=0){blocks.push({x:x+i,y:y+j,w:l,d:r,h:H,type,base})}
+if(id==='A0'){part(0,0,w,d,8,'stone');part(0,0,31,34,h-3,'glass',8);for(let i of [-1,1])part(0,i*13,33,8,h,'frame',8)}
+else if(id==='科技'){part(0,0,w,d,6);part(0,15,w,10,23,'frame',6);for(let i of [-15,0,15])part(i,-5,12,34,h,'stone',6)}
+else if(id==='B4'){part(0,0,30,27,6,'glass');part(-6,-2,18,28,20,'red',6);part(9,4,12,21,14,'red',6)}
+else if(dorm){let twin=d>18
+for(let i of twin?[-1,1]:[0])part(0,i*d*.31,w,twin?d*.36:d,h,'dorm')
+if(twin)part(0,0,5,d*.36,6,'glass')}
+else if(teach||['B1','B2','B3','B5','A6'].includes(id)){
+let wing=d*.29
+for(let i of [-1,1])part(0,i*(d-wing)/2,w,wing,h,'frame')
+part(-w*.4,0,w*.2,d-2*wing,h-1)
+part(w*.41,0,w*.18,d-2*wing,teach?7:h-4,'glass')}
+else if(id==='D2'){part(0,0,w,d,h-4,'glass');part(0,0,w+2,d+2,h,'hall',h-4)}
+else if(['A7','A8','C10','E2'].includes(id)){part(0,0,w,d,h*.52,'glass');part(-w*.08,0,w*.84,d*.86,h,'stone',h*.52)}
+else part(0,0,w,d,h,'stone')
+blocks.sort((m,n)=>m.base-n.base||((m.x-n.x)*b+(m.y-n.y)*a))
+for(let {x,y,w,d,h,type,base} of blocks){
+let glass=type==='glass',red=type==='red',hall=type==='hall',frame=type==='frame'
+let wall=glass?'#31576b':red?'#be482e':hall?'#92a5ac':dorm?'#e6e6df':frame?'#d9cfc0':'#c4c6c3'
+if(!plan)for(let [dx,dy] of [[Math.sign(b),0],[0,Math.sign(a)]]){
+if(!dx&&!dy)continue
+let len=dx?d:w
+function face(i,j,z){return [x+dx*w/2+dy*(i-.5)*w,y+dy*d/2+dx*(i-.5)*d,z]}
+function pane(i,j,l,r,f){path([face(i,0,l),face(j,0,l),face(j,0,r),face(i,0,r)],f)}
+pane(0,1,base,h,wall)
+let N=Math.max(1,Math.round(len/3)),floors=Math.max(1,Math.round((h-base)/4)),fh=(h-base)/floors
+if(glass||frame){pane(.05,.95,base+.6,h-1,'#284659')
+for(let i=1;i<N;i++)pane(i/N-.013,i/N+.013,base+.5,h-.6,glass?'#7498a6':wall)
+for(let i=1;i<floors;i++)pane(.04,.96,base+i*fh,base+i*fh+.32,glass?'#85a4b0':'#9d958d')}
+else if(!hall)for(let j=0;j<floors;j++){
+if(red&&j!==1)continue
+let l=base+j*fh+.75
+if(red)pane(.1,.9,l,l+fh*.37,'#422d2a')
+else for(let i=0;i<N;i++){let u=dorm&&((j+i)%3===1)?.36:.14;pane((i+u)/N,(i+.84)/N,l,l+fh*.56,(i+j)%4?'#344957':'#627885')}}
+if(dx)pane(0,1,base,h,'#0b223852')
+}
+rect(x,y,w,d,h,red?'#d86844':hall?'#becacf':glass?'#567988':'#deded5','#8b9ba3')
+if(hall){for(let i=-20;i<=20;i+=3)line([[x+i,y-d/2,h],[x+i,y+d/2,h]],'#84979f',.5)}
+else if(type==='dorm'&&id!=='宿10'){for(let j of [-1,1])for(let i=0;i<Math.floor(w/6);i++)rect(x-w/2+3+i*6,y+j*d*.18,5.5,d*.27,h,'#344d73','#6883a5')}
+else if(!red&&!glass&&w>9&&d>7){rect(x,y,w*.58,d*.46,h,'#a6adb0');rect(x-w*.11,y,w*.23,d*.3,h,'#edf0eb')}
+}}
 function box(x,y,w,d,h,col){let u=w/2,v=d/2
 if(!plan)for(let [dx,dy] of [[Math.sign(b)||1,0],[0,Math.sign(a)||1]]){
 let A=x+dx*u-dy*u,C=y+dy*v-dx*v,D=x+dx*u+dy*u,E=y+dy*v+dx*v
@@ -80,7 +130,7 @@ rect(x,y,w,d,9,'#98632c',col);rect(x,y,w-2,d-2,9,col,col)
 }else if(!h){for(let j=0;j<6;j++){let pts=[];for(let r=0;r<64;r++){let l=r*Math.PI/32;pts.push([x+(29-j*1.6)*Math.cos(l),y+(29-j*1.6)*Math.sin(l)+(r<32?17:-17)])}path(pts,j==5?'#136253':'#984859','#ffc1ae',.45)}rect(x,y,31,60,0,null,'#adecd8');line([[x-16,y],[x+16,y]],'#adecd8',.6);box(490,999,6,53,8,col)}
 else{
 rect(x,y,w+6,d+5,0,'#071928',col+'70')
-if(id=='宿10'){box(x,y-10,46,12,52,col);box(x,y+10,46,12,52,col)}
+if(natural&&view!==1){architecture(o);if(active)rect(x,y,w+6,d+5,0,null,'#ffdd77')}else if(id=='宿10'){box(x,y-10,46,12,52,col);box(x,y+10,46,12,52,col)}
 else if(id=='科技'){box(x,y,46,44,7,col);for(let j of [-1,1])for(let i of [-1,1])box(x+i*12,y+j*11,20,18,32,col)}
 else if(id=='A0'){box(x,y,w,d,11,col);box(x,y,w-5,d-5,h,col);box(x,y,19,13,h+4,col)}
 else if(d>20&&k!=3){box(x,y-d*.33,w,d*.34,h,col);box(x-w*.39,y,w*.22,d*.7,h,col);box(x,y+d*.33,w,d*.34,h,col)}
@@ -97,7 +147,7 @@ used.push([u,y,w]);g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(u,v);g
 function filter(k){if(k===4){mode(0);panel('<strong>校门通行 · 试行时段</strong>'+gates.map(([x,y,addr],i)=>'<button onclick="focusOn(B.find(o=>o.id===&quot;G'+(i+1)+'&quot;))">'+(i+1)+'号门　'+addr+'</button>').join('')+'<p>选择校门查看人车通行时间</p>')}else if(cat===4)info.innerHTML='';cat=k;filters.innerHTML=cats.map((n,i)=>'<button class="'+(k==i?'on':'')+'" onclick="filter('+i+')">'+n+'</button>').join('');draw()}
 function zoom(f){z=Math.min(7,Math.max(.55,z*f));draw()}
 function panel(s){info.innerHTML='<i onclick="mode(0)">✕</i>'+s}
-function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?3.8:2.65;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3><p>'+(notes[o.id]||'')+'</p>'+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
+function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3><p>'+(notes[o.id]||'')+'</p>'+feature(o)+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
 function next(){focusOn(B.find(o=>o.id==['G1','科技','宿10','A0','A1','D3','D2','C10','B3','A7'][step++%7]))}
 function energy(){panel('<strong>模拟用电 · '+hour+':00</strong><h2 id=total></h2><input aria-label="模拟小时" type=range min=0 max=23 value='+hour+' onchange="hour=+this.value;energy()"><p>按建筑体量和时段估算<br>🟢 ≤ 50　🟡 ≤ 110　🔴 > 110 kW</p>');total.textContent=B.reduce((s,o)=>s+power(o),0)+' kW';draw()}
 function mode(i){clearInterval(timer);view=i;document.querySelectorAll('nav button').forEach((e,j)=>e.className=i==j?'on':'');q.value='';reset();filter(0);if(i==1)energy();if(i==2){step=0;next();timer=setInterval(next,5500)}}
