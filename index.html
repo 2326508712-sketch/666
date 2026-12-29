@@ -7,7 +7,7 @@
 <header><svg viewBox="0 0 40 44" fill=none stroke=currentColor stroke-width=2><path d="M20 2 38 12V32L20 42 2 32V12Z"/><path fill=currentColor stroke=none d="M24 6 9 25H19L15 38 31 18H21Z"/></svg><div><b>上海电力大学</b><small>临港校区 · DIGITAL TWIN</small></div><nav><button class=on onclick="mode(0)">校园总览</button><button onclick="mode(1)">能耗模拟</button><button onclick="mode(2)">校园漫游</button></nav><time id=clock></time><a id="official" aria-label="上海电力大学官网（新标签页打开）" href="https://www.shiep.edu.cn/" target="_blank" rel="noopener noreferrer"><span>上海电力大学</span>官网 ↗</a></header>
 <section>⌕<input id=q placeholder="搜索楼宇、校门、桥或快递站" type=search></section><article id=info></article>
 <button id=comp title="朝北" onclick="ang=0;draw()">N<br>▲</button>
-<aside><button title="全校 · 简化与还原" style="font-size:13px;color:#ffdb91" onclick="inspect3(sel&&buildingNames[sel.id]?sel.id:'B3')">还原</button><button style="font-size:13px" title="从1号门看向图文中心" onclick="axisView()">中轴</button><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
+<aside><button style="font-size:13px;color:#8df8db" onclick="inspect3('ALL')">全校</button><button title="全校 · 简化与还原" style="font-size:13px;color:#ffdb91" onclick="inspect3(sel&&buildingNames[sel.id]?sel.id:'B3')">还原</button><button style="font-size:13px" title="从1号门看向图文中心" onclick="axisView()">中轴</button><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
 <footer id=filters></footer><div id=hint>拖动旋转　 ·　 滚轮缩放　 ·　 右键平移　 ·　 点击建筑查看详情</div>
 <details><summary>2026 更新 · 模型说明</summary><a href="https://jjc.shiep.edu.cn/23/b7/c351a205751/page.htm" target="_blank">校方航拍</a> · <a href="https://www.shgbc.org/xiangmujijin/202106041032182090.html" target="_blank">建筑实景</a><br>实景色按照片近似绘制，缺少影像处采用同类楼宇示意。右侧可切换蓝图，点「中轴」从正门看向图文中心。<br>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>新楼位置依规划示意，编号仅供检索。其余沿用旧图，未逐栋实测。用电为本地时段模拟，无实时传感器接入。</details>
 <script>
@@ -23,7 +23,7 @@ add('E1','E1 · 用途待核',412,965,23,24,10,2);add('E2','创新创业工程�
 add('科技','电力科技大楼',586,905,46,44,32)
 add('宿10','十号学生公寓',747,780,50,33,52,2)
 const notes={'科技':'2026 年 9 月 30 日交付 · 图文信息中心西侧。地上 8 层、地下 1 层，设实验平台和智慧教室。','宿10':'2025 年 9 月启用 · 北环路东北片区。三期公寓按两栋 13 层体量绘制。',A6:'能源与机械工程学院 · A320',B1:'经济与管理学院 · A502 ｜ 文科学部 · B410',B2:'数理学院 · A320 ｜ 马克思学院 · B209（a）',B3:'人工智能学部（临港） · B401',B5:'环境与化学工程学院 · A202',D2:'体育学院 · 112A',C10:'旧图 C10 为一号食堂。三期宿舍另设索引。'}
-const alias={B4:'红楼 学生活动中心 大活',C3:"3号宿舍楼 三号宿舍楼 3号公寓 3号楼",A0:'图书馆 图文中心',A1:'一教 1号教学楼 一号教学楼',A2:'二教 2号教学楼 二号教学楼',A3:'三教 3号教学楼 三号教学楼',A7:'学术楼',C10:'一食堂',A8:'二食堂','宿10':'十号公寓 10号公寓 10号学生公寓 10号楼 十号楼 三期宿舍','科技':'三期 科技楼 电科楼'}
+const alias={B3:'人工智能学部 人工智能学院 电计楼',B5:'环化学院 环境与化学工程学院',B4:'红楼 学生活动中心 大活',C3:"3号宿舍楼 三号宿舍楼 3号公寓 3号楼",A0:'图书馆 图文中心',A1:'一教 1号教学楼 一号教学楼',A2:'二教 2号教学楼 二号教学楼',A3:'三教 3号教学楼 三号教学楼',A7:'学术楼',C10:'一食堂',A8:'二食堂','宿10':'十号公寓 10号公寓 10号学生公寓 10号楼 十号楼 三期宿舍','科技':'三期 科技楼 电科楼'}
 add('P1','体育馆旁近邻宝（旧站）',540,1071,20,10,5,2)
 for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',9,24,5],['P3','C7','快递柜',6,12,2.45]]){
  let o=B.find(e=>e.id===dorm)
@@ -265,7 +265,7 @@ tick();setInterval(tick,1000);mode(0)
 <button id="leave" onclick="leaveDetail()">返回校园 ×</button>
 <div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 高度按照片比例估算 · 未实测部分为推定</p></div></div>
 <script>
-const buildingNames=Object.fromEntries(B.map(o=>[o.id,o.n])),sites=Object.fromEntries(B.map(o=>[o.id,o]))
+const buildingNames={ALL:'全校三维鸟瞰',...Object.fromEntries(B.map(o=>[o.id,o.n]))},sites=Object.fromEntries(B.map(o=>[o.id,o]))
 let snowy=new URLSearchParams(location.search).has('snow')
 function snowMode(){snowy=!snowy;document.getElementById('snowBtn').textContent=snowy?'无雪':'雪景';render3()}
 let night=new URLSearchParams(location.search).has('night')
@@ -281,7 +281,7 @@ function extraView(){
 }
 let joined=false
 function joinView(){if(extra)extraView();joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
-const survey={A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥与远处红色廊桥 · 相对位置示意',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
+const survey={ALL:'43 个点位 · 位置和比例按校园图与照片估算',B3:'人工智能学部 · 转角玻璃窗、深色窗框与入口展示屏',B5:'环化楼 · 架空端部、三列高窗与横向连窗',A6:'能机楼 · 广场侧柱廊及玻璃窗带，背面推定',A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥与远处红色廊桥 · 相对位置示意',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 function initGL(){
@@ -339,7 +339,7 @@ function initGL(){
  col*=vec3(.73,.78,.85)+vec3(.39,.34,.27)*lam;
  if(m<1.5&&abs(n.y)<.1)col*=.74+.26*smoothstep(0.,.95,mod(p.y,4.));col*=.85+.15*smoothstep(0.,2.4,p.y+.4);
  if(m>4.5&&m<5.5)col=mix(col,vec3(.74,.81,.83),smoothstep(50.,190.,length(p.xz)));
- col=mix(col,vec3(.84,.89,.93),smoothstep(110.,510.,distance(eye,p))*.95);
+ col=mix(col,vec3(.84,.89,.93),smoothstep(165.,580.,distance(eye,p))*.95);
  if(snow>.5 && n.y>.75 && abs(m-12.)>.5 && abs(m-1.)>.5){
  float cover=smoothstep(.15,.57,noise(p.xz*.53)+.2*noise(p.xz*3.));
  col=mix(col,vec3(.90,.94,.98),cover*(abs(m-5.)<.5?.64:.94));
@@ -370,7 +370,7 @@ function initGL(){
  let i=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,36,off*4)}
  return true
 }
-function rebuild(){
+function rebuild(partial=false){
  let data=[],B=chosen==='B3',A=chosen==='A1',C=chosen==='A3'
  function lettering(label,x,y,z,h,side,m){
  if(!rich||!document.createElement)return
@@ -427,6 +427,94 @@ function rebuild(){
  }}
  }
  const id=chosen,o=sites[id],pair=[-1,1]
+ if(id==='ALL'){
+ const u=.255,X=x=>(x-665)*u,Z=z=>(z-910)*u
+ function slab(x,z,w,d,y,m,h=.015){block(X(x),y,Z(z),w*u,h,d*u,m)}
+ function strip(x,z,a,b,w,y,m){
+ let l=Math.hypot(a-x,b-z),dx=(b-z)*w/l/2,dz=(x-a)*w/l/2
+ quad([X(x-dx),y,Z(z-dz)],[X(x+dx),y,Z(z+dz)],[X(a+dx),y,Z(b+dz)],[X(a-dx),y,Z(b-dz)],[0,1,0],m)
+ }
+ slab(673,906,578,369,.01,7)
+ for(let x of [475,558,656,847,899,950])strip(x,718,x,1093,7,.06,4)
+ for(let z of [758,810,880,939,1008,1058])strip(405,z,944,z,z===939?10:6,.066,4)
+ slab(805,909,255,43,.07,6)
+ strip(802,690,692,1120,17,.093,12)
+ slab(730,909,89,16,.095,12)
+ for(let j of pair){
+ strip(768,909+j*17,948,909+j*10,6,.1,2)
+ strip(678,909+j*20,765,909+j*20,4,.12,4)
+ }
+ for(let i=0;i<7;i++)slab(786+i*20,909,16,12,.095,7)
+ slab(656.5,980,17,5,.99,0,.4)
+ slab(656.5,979,17,4,1.51,1,.7)
+ slab(656.5,979,17,4,2.21,6,.08)
+ for(let x of [651,662])slab(x,980,1.25,4,.1,0,1)
+ for(let j of pair)for(let i=0;i<29;i++)slab(770+6*i,909+j*(17-7*(2+6*i)/180),2,.33,.114,6)
+ for(let x of [558,847])strip(x,1070,x,1120,8,.08,4)
+ for(let j of pair)for(let i=0;i<40;i++){
+ let p=k=>[750+2.15*k,993+j*(6+2.1*Math.sin(.4*k))]
+ strip(...p(i),...p(i+1),2.3,.11,11)
+ }
+ function tree(x,z,k){
+ let y=.87+.18*Math.cos(k*3),r=.55+.19*Math.sin(k)
+ block(X(x),0,Z(z),.095,y,.095,8)
+ for(let j=0;j<3;j++)for(let i=0;i<7;i++){
+ let pt=(a,b)=>[X(x)+r*Math.sin(b*Math.PI/3)*Math.cos(a*.898),y+r*(b-1.5)*.87,Z(z)+r*Math.sin(b*Math.PI/3)*Math.sin(a*.898)]
+ quad(pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),[.7*Math.cos(i*.898),j*.65-.5,.7*Math.sin(i*.898)],7)
+ }}
+ for(let j of pair){
+ for(let k=0;k<29;k++){
+ let x=688+k*8
+ if(Math.abs(x-746)>13)tree(x,909+j*14,k)
+ if(k%2===0)block(X(x),.1,Z(909+j*12),.076,.62,.076,16)
+ }
+ for(let i=0;i<43;i++)tree(484+10*i,1008+j*5,i)
+ for(let i=0;i<26;i++)tree(804-3.2*i+j*12,747+i*12,i+2)
+ }
+ for(let i=0;i<16;i++)tree(753+5*i,990+3*Math.cos(i),i)
+ const ranges=[]
+ for(let bld of Object.values(sites)){
+ let {id:k,x,y:z,w,d,h}=bld
+ if(k==='R4'){
+ for(let i=-14;i<14;i++){
+ let e=.22+Math.cos((i+.5)*Math.PI/28)*.5
+ slab(x+i+.5,z,1.08,4,e,4,.09)
+ for(let j of pair)slab(x+i+.5,z+2*j,1.08,.44,e+.1,16,.19)
+ }
+ continue
+ }
+ if(k[0]==='R'){
+ slab(x,z,w,d,.105,4,.17)
+ for(let j of pair)slab(x,z+j*d*.49,w,.42,.27,6,.27)
+ continue
+ }
+ if(k[0]==='G'){
+ if(k==='G1'){
+ slab(x,909,1.3,13,.1,6,.87);slab(939,909,7,12,.1,7,.14);slab(938,909,2,9,.25,11,.07)
+ for(let j of pair)for(let i=0;i<9;i++)slab(933-i*3,909+j*15,1,1,.12,0,2.6)
+ for(let j of pair)slab(921,909+j*15,27,4,2.72,0,.36)
+ }else{slab(x,z,21,4,1.35,2,.2);for(let j of pair)slab(x+j*8,z,2,4,.1,6,1.25)}
+ continue
+ }
+ chosen=k
+ let arr=rebuild(true),turn=['A0','B3','B5','D3','P2','P3'].includes(k),flip=k==='B3'||k==='B5'?-1:1
+ let mx=.1,mz=.1,my=.1
+ for(let i=0;i<arr.length;i+=9){
+ mx=Math.max(mx,Math.abs(arr[i]));mz=Math.max(mz,Math.abs(arr[i+2]));my=Math.max(my,arr[i+1])
+ }
+ let sx=u*(turn?d:w)/(2*mx),sz=u*(turn?w:d)/(2*mz),sy=u*(h||18)/my
+ for(let i=0;i<arr.length;i+=9){
+ let a=arr[i]*sx,b=arr[i+2]*sz
+ if(turn){let t=arr[i+3];arr[i+3]=flip*arr[i+5];arr[i+5]=-flip*t}
+ arr[i]=X(x)+(turn?flip*b:a);arr[i+1]=.125+arr[i+1]*sy;arr[i+2]=Z(z)+(turn?-flip*a:b)
+ }
+ ranges.push(arr)
+ }
+ chosen='ALL'
+ let merged=new Float32Array(ranges.reduce((n,p)=>n+p.length,data.length));merged.set(data);let at=data.length
+ for(let part of ranges){merged.set(part,at);at+=part.length}
+ gl.bufferData(gl.ARRAY_BUFFER,merged,gl.STATIC_DRAW);amount=merged.length/9;return
+ }
  if(id[0]==='R'){
  let d=o.d
  block(0,0,0,24,.12,100,12)
@@ -459,10 +547,11 @@ function rebuild(){
  block(0,0,5.1,15,3,.2,1)
  }else if(id==='P2'||id==='P3'){
  let back=id==='P2'?-5:-6.5
- block(0,0,back-9,32,24,18,4)
+ if(!partial){block(0,0,back-9,32,24,18,4)
  for(let f=0;f<7;f++){
  for(let x=-13;x<=13;x+=3.25)block(x,1.3+f*3.3,back+.03,1.55,1.32,.1,1)
  block(0,f*3.3,back+.06,32,.57,.14,6)
+ }
  }
  if(id==='P3'){
  for(let [x,m,num] of [[-3,6,'4  3'],[0,14,'0  1'],[3,6,'2']]){
@@ -502,8 +591,8 @@ function rebuild(){
  block(x,1,5.36,3,.095,.04,13)
  for(let j of pair)block(x+j*.13,.8,5.4,.045,.62,.08,6)
  }
- block(0,.01,11,70,.03,7,2)
- for(let x=-30;x<=30;x+=5)block(x,.05,11,2,.012,.11,15)
+ if(!partial){block(0,.01,11,70,.03,7,2)
+ for(let x=-30;x<=30;x+=5)block(x,.05,11,2,.012,.11,15)}
  }
  }else {
  function lattice(x,y,z,w,h,n,rows=1){
@@ -674,10 +763,10 @@ function rebuild(){
  for(let k=0;k<6;k++)block(0,17+k*.3,11.2,35,.1,.23,4)
  for(let x=-21;x<=21;x+=1.5)block(x,0,14.12,.1,4.6,.26,2)
  for(let i=0;i<6;i++)block(14,0,19-i*.65,17,.15*(i+1),.72,6)
- block(0,.07,38,96,.04,22,12)
- for(let j of pair)block(0,.08,38+j*11,96,.18,.55,6)
- block(0,.02,59,95,.09,59,12)
- for(let j of pair)for(let i=0;i<10;i++){
+ if(!partial)block(0,.07,38,96,.04,22,12)
+ if(!partial)for(let j of pair)block(0,.08,38+j*11,96,.18,.55,6)
+ if(!partial)block(0,.02,59,95,.09,59,12)
+ if(!partial)for(let j of pair)for(let i=0;i<10;i++){
  block(j*22,.12,30+i*3,.12,1.1,.12,2)
  block(j*22,1.2,30+i*3,.18,.18,.18,16)
  }
@@ -772,7 +861,7 @@ function rebuild(){
  block(0,0,-20-k*.58,42,.36*(k+1),.6,4)
  for(let j of [-15,-5,5,15])block(j,.36*(k+1),-20-k*.58,9,.24,.49,11)
  }
- for(let x of [-17,0,17])wing(x,-40,15,9,17)
+ if(!partial)for(let x of [-17,0,17])wing(x,-40,15,9,17)
  for(let x of [-20,20]){block(x,0,-22,.19,14,.19,2);block(x,14,-22,2,.87,.26,16)}
  }else if(id==='G1'){
  function island(z,w,d,y,m){
@@ -827,7 +916,26 @@ function rebuild(){
  for(let j of pair){block(j*12,0,0,2,6,4);block(j*8,0,0,4,3,4,1)}
  block(0,5,0,id==='G1'?34:27,1,6,2)
  for(let i=-5;i<=5;i++)block(i,0,0,.15,1,.15,6)
- }else if(['A6','A7','B1','B2','B5'].includes(id)){
+ }else if(id==='B5'){
+ wing(0,-13,44,12,20,0,true);wing(-16,5,12,24,20)
+ wing(15,2,13,21,20)
+ block(15,10,15,13,10,7)
+ block(18.7,0,15,5.6,10,7)
+ for(let x of [9,14.6])block(x,0,18,.76,10,.82)
+ for(let x of [11.8,15,18.2]){lattice(x,11,18.6,2.1,7,2,4);block(x,14.1,18.8,2.2,.84,.22,2)}
+ lattice(18.6,6.4,18.63,4.3,2.7,4)
+ block(14.9,9,18.82,13.3,.4,.64,2)
+ }else if(id==='A6'){
+ wing(0,-14,48,11,21,0,true);wing(-18,2,12,21,21)
+ wing(18,2,12,21,21);wing(0,14,48,8,12,4)
+ for(let x=-22;x<=22;x+=4){
+ block(x,0,18.6,.83,12.5,1.25)
+ lattice(x+1.9,4.6,18.15,2.99,7,3,4)
+ }
+ block(0,12,14,49,.67,10)
+ if(!partial){block(0,.01,28,70,.03,21,6)
+ for(let x=-32;x<=32;x+=8)block(x,.05,28,1,.04,21,4)}
+ }else if(['A7','B1','B2'].includes(id)){
  let h=id==='A7'?16:20
  for(let j of pair)wing(j*16,0,11,40,h,0,true)
  wing(0,-14,21,12,h);if(id!=='B1')wing(0,14,21,8,id==='B2'?8:12,4)
@@ -840,6 +948,13 @@ function rebuild(){
  for(let j of [-1,1]){
  wing(j*19,0,11,36,21,0,true)
  block(j*21.4,1,18.72,3.3,19,1.4,1)
+ block(j*24.65,0,16.6,.38,20,4.7,1)
+ for(let k=0;k<5;k++){
+ lattice(j*21.4,.6+4*k,19.52,3.45,3.47,4,3)
+ block(j*24.91,4*k,16.5,.45,.34,5,2)
+ }
+ for(let k=0;k<6;k++)block(j*24.96,0,14.35+k*.8,.15,20,.08,2)
+ block(j*18.7,0,18.63,1.38,21.8,1.77,0)
  for(let k=1;k<5;k++)block(j*21.4,4.2*k,19.5,3.5,.35,.35,2)
  for(let k of [-1,1])block(j*21.4+k*2.1,0,19,.83,21,2)
  }
@@ -849,7 +964,12 @@ function rebuild(){
  block(0,6.8,17,26,.85,2,6);block(0,7.8,16.8,27,1.4,1.2);block(0,14.8,16.6,27,1.3,1.6)
  }
  }
+ if(id==='B3'&&!partial){
+ block(-26,1,25,12,5,.53,9)
+ for(let x of [-30,-22])block(x,0,25,.34,1.2,.33,2)
+ }
  if(id==='B3')for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
+ if(partial)return new Float32Array(data.slice(648))
  if(rich&&id!=='G1'){
  let seed=26,random=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<98;i++){
@@ -877,12 +997,12 @@ function rebuild(){
 }
 function render3(){
  if(detail.hidden||!gl||!program)return
- let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,2)
+ let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,chosen==='ALL'?1.35:2)
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=chosen==='ALL'?Math.min(245,Math.max(136,190*h/w))/scale3:Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
- uniform('eye',s*u*radius,Math.max(1,target3()+v*radius),c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
+ uniform('eye',fx+s*u*radius,Math.max(1,target3()+v*radius),fz+c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
  gl.uniform1f(gl.getUniformLocation(program,"dusk"),night?1:0)
  gl.uniform1f(gl.getUniformLocation(program,'snow'),snowy?1:0)
@@ -898,26 +1018,34 @@ function render3(){
  }
 }
 function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
-function target3(){if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
+function target3(){if(chosen==='ALL')return anchor?3:0;if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
 function street(){yaw=extra&&chosen!=='P1'?Math.PI:.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
-function pose(i){yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
+function pose(i){if(chosen==='ALL'){pitch=i?1.33:.28;yaw=.24;render3();return}yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
+let fx=0,fz=0,anchor=''
+function flyTo(k){
+ anchor=k;let b=sites[k]
+ fx=b?(b.x-665)*.255:0;fz=b?(b.y-910)*.255:0
+ scale3=b?5:1;pitch=b?.52:.82;yaw=b&&['A0','P2','P3'].includes(k)?1.47:.45;render3()
+}
 function inspect3(id){
+ fx=fz=0;anchor=''
  document.getElementById('snowBtn').textContent=snowy?'无雪':'雪景';document.getElementById('skyBtn').textContent=night?'日景':'夜景';clearInterval(timer);extra=false;joined=false;chosen=id;detail.hidden=false
  if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
  builds.innerHTML='<select aria-label="选择建筑" style="max-width:38%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
+ if(id==='ALL')builds.innerHTML='<select aria-label="航拍定位" style="padding:8px;color:white;background:#163349;border-radius:6px;max-width:47%" onchange="flyTo(this.value)"><option value="">全校三维鸟瞰</option>'+Object.values(sites).map(b=>'<option value="'+b.id+'">'+b.id+' · '+b.n+'</option>').join('')+'</select> <button onclick="inspect3(anchor||&quot;A0&quot;)">建筑近景</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+ '内院入口' +'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
  if(/^P[23]$/.test(id))builds.innerHTML+='<button onclick="inspect3(&quot;'+(id==='P2'?'P3':'P2')+'&quot;)">'+(id==='P2'?'七号楼快递柜':'九号楼新站')+'</button>'
  caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
+ yaw=id==='ALL'?.46:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.84:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
 }
 function leaveDetail(){detail.hidden=true;touch3.clear()}
 const touch3=new Map()
 scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);touch3.set(e.pointerId,e)}
 scene.onpointerup=scene.onpointercancel=e=>touch3.delete(e.pointerId)
-function zoom3(v){scale3=Math.min(1.85,Math.max(.51,v));render3()}
+function zoom3(v){scale3=Math.min(chosen==='ALL'?10:1.85,Math.max(chosen==='ALL'?.91:.51,v));render3()}
 scene.onpointermove=e=>{
  let prev=touch3.get(e.pointerId);if(!prev)return
  let other=[...touch3.values()].find(f=>f.pointerId!==e.pointerId)
