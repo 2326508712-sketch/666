@@ -7,7 +7,7 @@
 <header><svg viewBox="0 0 40 44" fill=none stroke=currentColor stroke-width=2><path d="M20 2 38 12V32L20 42 2 32V12Z"/><path fill=currentColor stroke=none d="M24 6 9 25H19L15 38 31 18H21Z"/></svg><div><b>上海电力大学</b><small>临港校区 · DIGITAL TWIN</small></div><nav><button class=on onclick="mode(0)">校园总览</button><button onclick="mode(1)">能耗模拟</button><button onclick="mode(2)">校园漫游</button></nav><time id=clock></time><a id="official" aria-label="上海电力大学官网（新标签页打开）" href="https://www.shiep.edu.cn/" target="_blank" rel="noopener noreferrer"><span>上海电力大学</span>官网 ↗</a></header>
 <section>⌕<input id=q placeholder="搜索楼宇、校门或编号" type=search></section><article id=info></article>
 <button id=comp title="朝北" onclick="ang=0;draw()">N<br>▲</button>
-<aside><button title="四栋楼 · 简化与还原" style="font-size:13px;color:#ffdb91" onclick="inspect3(sel&&buildingNames[sel.id]?sel.id:'B3')">还原</button><button style="font-size:13px" title="从1号门看向图文中心" onclick="axisView()">中轴</button><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
+<aside><button title="全校 · 简化与还原" style="font-size:13px;color:#ffdb91" onclick="inspect3(sel&&buildingNames[sel.id]?sel.id:'B3')">还原</button><button style="font-size:13px" title="从1号门看向图文中心" onclick="axisView()">中轴</button><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
 <footer id=filters></footer><div id=hint>拖动旋转　 ·　 滚轮缩放　 ·　 右键平移　 ·　 点击建筑查看详情</div>
 <details><summary>2026 更新 · 模型说明</summary><a href="https://jjc.shiep.edu.cn/23/b7/c351a205751/page.htm" target="_blank">校方航拍</a> · <a href="https://www.shgbc.org/xiangmujijin/202106041032182090.html" target="_blank">建筑实景</a><br>实景色按照片近似绘制，缺少影像处采用同类楼宇示意。右侧可切换蓝图，点「中轴」从正门看向图文中心。<br>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>新楼位置依规划示意，编号仅供检索。其余沿用旧图，未逐栋实测。用电为本地时段模拟，无实时传感器接入。</details>
 <script>
@@ -193,7 +193,7 @@ used.push([u,y,w]);g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(u,v);g
 function filter(k){if(k===4){mode(0);panel('<strong>校门通行 · 试行时段</strong>'+gates.map(([x,y,addr],i)=>'<button onclick="focusOn(B.find(o=>o.id===&quot;G'+(i+1)+'&quot;))">'+(i+1)+'号门　'+addr+'</button>').join('')+'<p>选择校门查看人车通行时间</p>')}else if(cat===4)info.innerHTML='';cat=k;filters.innerHTML=cats.map((n,i)=>'<button class="'+(k==i?'on':'')+'" onclick="filter('+i+')">'+n+'</button>').join('');draw()}
 function zoom(f){z=Math.min(7,Math.max(.55,z*f));draw()}
 function panel(s){info.innerHTML='<i onclick="mode(0)">✕</i>'+s}
-function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3>'+(['B3','A1','A2','A3'].includes(o.id)?'<button id="restore" onclick="inspect3(&quot;'+o.id+'&quot;)">查看建筑还原 ↗</button>':'')+'<p>'+(notes[o.id]||'')+'</p>'+feature(o)+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
+function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3>'+(buildingNames[o.id]?'<button id="restore" onclick="inspect3(&quot;'+o.id+'&quot;)">查看建筑还原 ↗</button>':'')+'<p>'+(notes[o.id]||'')+'</p>'+feature(o)+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
 function next(){focusOn(B.find(o=>o.id==['G1','科技','宿10','A0','A1','D3','D2','C10','B3','A7'][step++%7]))}
 function energy(){panel('<strong>模拟用电 · '+hour+':00</strong><h2 id=total></h2><input aria-label="模拟小时" type=range min=0 max=23 value='+hour+' onchange="hour=+this.value;energy()"><p>按建筑体量和时段估算<br>🟢 ≤ 50　🟡 ≤ 110　🔴 > 110 kW</p>');total.textContent=B.reduce((s,o)=>s+power(o),0)+' kW';draw()}
 function mode(i){clearInterval(timer);view=i;document.querySelectorAll('nav button').forEach((e,j)=>e.className=i==j?'on':'');q.value='';reset();filter(0);if(i==1)energy();if(i==2){step=0;next();timer=setInterval(next,5500)}}
@@ -221,9 +221,9 @@ tick();setInterval(tick,1000);mode(0)
 <div id="detail" hidden><canvas id="scene"></canvas>
 <div id="switcher"><button onclick="quality(false)">简化</button><button onclick="quality(true)">还原</button><button onclick="pose(0)">正面</button><button onclick="pose(1)">鸟瞰</button></div>
 <button id="leave" onclick="leaveDetail()">返回校园 ×</button>
-<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 未实测的背面及尺寸为推定</p></div></div>
+<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 参数化模型 · 未实测部分为推定</p></div></div>
 <script>
-const buildingNames={B3:'电计楼',A1:'一教',A2:'二教',A3:'三教'}
+const buildingNames=Object.fromEntries(B.map(o=>[o.id,o.n])),sites=Object.fromEntries(B.map(o=>[o.id,o]))
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 function initGL(){
@@ -269,7 +269,7 @@ function initGL(){
  }else if(m<6.5){col=vec3(.73,.74,.72);}
  else if(m<7.5){col=vec3(.22,.30,.135)+noise(uv*3.)*.15;}
  else if(m<8.5){col=vec3(.32,.26,.195);}
- else if(m<9.5){col=vec3(.13,.15,.16);}
+ else if(m>10.5){col=vec3(.64,.29,.2);}else if(m<9.5){col=vec3(.13,.15,.16);}
  else{
  float k=clamp(d.y*2.+.05,0.,1.);vec3 cloud=mix(vec3(.88,.92,.94),vec3(.24,.54,.82),sqrt(k));
  vec2 v=d.xz/(max(.05,d.y)+.1)*2.;
@@ -336,7 +336,58 @@ function rebuild(){
  else block(x+i*2.7,h+.12,z,2.25,1.21,1.7,6)
  }}
  }
- if(B){
+ const id=chosen,o=sites[id],pair=[-1,1]
+ if(id==='A0'){
+ block(0,0,0,51,5,32,9)
+ block(0,0,16,19,3,1,1)
+ for(let j of pair)wing(j*17,0,11,28,47,5)
+ wing(0,0,23,28,13,5)
+ block(0,13,0,23,31,17,1)
+ for(let i=0;i<7;i++)block(0,13+i*4.4,10,23,.58,6,2)
+ for(let j of pair)for(let i=-9;i<=9;i+=3)block(i,13,j*8.6,.2,31,.32,2)
+ block(0,42,0,23,2,26,1)
+ }else if(id==='科技'){
+ for(let i of [-1,0,1]){wing(i*18,0,13,40,32);block(i*18,32.3,0,10,.2,34,7)}
+ for(let j of pair)wing(j*9,0,5,11,24,4)
+ wing(0,17,50,8,8)
+ }else if(id==='宿10'){
+ for(let j of pair){wing(0,j*11,51,12,51);block(j*15,0,j*18,6,52,3,2)}
+ wing(0,0,15,10,8)
+ }else if(/^C[1-9]$/.test(id)){
+ let w=o.w>40?57:40
+ for(let z of o.d>15?[-10,10]:[0]){
+ wing(0,z,w,11,24,0,true)
+ if(rich)for(let i=0;i<6;i++)for(let x=-w/2+3;x<w/2-1;x+=5)block(x,i*4+.3,z+6,4,.92,1.4,6)
+ }
+ if(o.d>15)wing((+id[1]%2?1:-1)*15,0,9,9,16)
+ }else if(id==='B4'){
+ block(0,0,0,41,5,28,1)
+ for(let j of pair){block(j*10,5,j*4,20,11+j*3,24,11)
+ for(let i=0;i<2;i++)block(j*10,7+i*4,j*4,20.1,1.7,24.1,1)}
+ }else if(id==='D2'){
+ block(0,0,0,54,14,32,1)
+ for(let i=-14;i<=14;i++){block(i*2,14,0,2,4-i*i*.016,36,4)
+ if(rich)for(let j of pair)block(i*1.9,0,j*16,.45,14,.8,6)}
+ }else if(id==='D3'){
+ block(0,0,0,58,.04,36,7)
+ for(let i=0;i<100;i++){
+ let p=(n,r)=>{let a=n*Math.PI/50;return [Math.sign(Math.cos(a)+1e-9)*11+r*Math.cos(a),.09,r*Math.sin(a)]}
+ for(let k=0;k<6;k++){let r=12+k;quad(p(i,r),p(i+1,r),p(i+1,r+.94),p(i,r+.94),[0,1,0],11)}}
+ for(let j of pair)block(0,.07,j*10,36,.04,.17,6)
+ }else if(id[0]==='G'){
+ for(let j of pair){block(j*12,0,0,2,6,4);block(j*8,0,0,4,3,4,1)}
+ block(0,5,0,id==='G1'?34:27,1,6,2)
+ for(let i=-5;i<=5;i++)block(i,0,0,.15,1,.15,6)
+ }else if(['A6','A7','B1','B2','B5'].includes(id)){
+ let h=id==='A7'?16:20
+ for(let j of pair)wing(j*16,0,11,40,h,0,true)
+ wing(0,-14,21,12,h);if(id!=='B1')wing(0,14,21,8,id==='B2'?8:12,4)
+ }else if(!descriptions[id]){
+ let w=o.w*1.36,l=o.d*.95,h=Math.round(o.h/4)*4
+ wing(0,0,w,l,h,0,id==='E2')
+ block(0,0,l/2+1,w*.45,h*.72,2,1);block(0,4,l/2+2,w*.6,.42,5,2)
+ if(id==='E3')for(let j of pair)block(j*8,15,-15,3,6,4,4)
+ }else if(B){
  for(let j of [-1,1]){
  wing(j*19,0,11,36,21,0,true)
  block(j*21.4,1,18.72,3.3,19,1.4,1)
@@ -358,7 +409,7 @@ function rebuild(){
  for(let j of [-1,1])block(j*5.75,0,20,.44,4.3,.44,0)
  if(!A){let j=C?1:-1;block(j*(w/2-.5),0,11,3.1,21,14,0);block(j*(w/2+1.12),1,11,.2,19,4,1)}
  }
- for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
+ if(descriptions[id]||id==='A0')for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
  if(rich){
  let seed=26,random=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<98;i++){
@@ -390,18 +441,22 @@ function render3(){
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,Math.max(76,80*h/w)/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
- uniform('eye',s*u*radius,7+v*radius,c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
+ uniform('eye',s*u*radius,Math.max(1,target3()+v*radius),c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
  gl.drawArrays(gl.TRIANGLES,0,amount)
 }
 function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
+function target3(){return chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
+function street(){yaw=.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
 function pose(i){yaw=i?.58:.22;pitch=i?.69:.14;scale3=1;render3()}
 function inspect3(id){
  clearInterval(timer);chosen=id;detail.hidden=false
  if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
- builds.innerHTML=Object.entries(buildingNames).map(([k,v])=>'<button class="'+(k===id?'on':'')+'" onclick="inspect3(&quot;'+k+'&quot;)">'+v+'</button>').join('')
- caption.textContent=buildingNames[id]+' · '+descriptions[id]
- yaw=id==='B3'?-.32:.38;pitch=.24;scale3=1;quality(rich)
+ builds.innerHTML='<select aria-label="选择建筑" style="max-width:59%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
+ caption.textContent=buildingNames[id]+' · '+(descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
+ let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
+ caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
+ yaw=id==='B3'?-.32:.38;pitch=id==='D3'?1.12:.24;scale3=1;quality(rich)
 }
 function leaveDetail(){detail.hidden=true;touch3.clear()}
 const touch3=new Map()
@@ -413,7 +468,7 @@ scene.onpointermove=e=>{
  let other=[...touch3.values()].find(f=>f.pointerId!==e.pointerId)
  touch3.set(e.pointerId,e)
  if(other){let measure=p=>Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY);return zoom3(scale3*measure(e)/Math.max(1,measure(prev)))}
- yaw-=(e.clientX-prev.clientX)*.009;pitch=Math.max(.018,Math.min(1.49,pitch+(e.clientY-prev.clientY)*.006));render3()
+ yaw-=(e.clientX-prev.clientX)*.009;pitch=Math.max(Math.asin((1-target3())/Math.max(41,Math.max(76,80*scene.height/scene.width)/scale3)),Math.min(1.49,pitch+(e.clientY-prev.clientY)*.006));render3()
 }
 scene.onwheel=e=>{e.preventDefault();zoom3(scale3*Math.exp(-e.deltaY*.001))}
 addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail()})
