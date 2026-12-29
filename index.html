@@ -13,10 +13,10 @@
 <script>
 const g=c.getContext('2d'),cats=['全部区域','教学科研','生活服务','体育运动','校门'],B=[],colors=['','#6ddcff','#6cfad1','#96bdff','#ffce75']
 function add(id,n,x,y,w,d,h,k=1){B.push({id,n,x,y,w,d,h,k})}
-add('A0','图文信息中心',660,910,46,35,39)
+add('A0','图文信息中心',660,910,46,35,44.5)
 ;[585,630,683].forEach((x,i)=>add('A'+(i+1),'一二三'[i]+'号公共教学楼',x,968,36,25,22))
 add('A6','能机楼',630,853,34,34,24);add('A7','学术交流及学生事务中心',683,852,35,34,20,2);add('A8','二号食堂',729,848,28,24,13,2)
-;[['经外楼',870,875],['数理楼',870,944],['电计楼',817,954],['学生活动中心',774,946],['环化楼',871,808],['B6 · 用途待核',829,790]].forEach(([n,x,y],i)=>add('B'+(i+1),n,x,y,32,33,23,i==3?2:1))
+;[['经外楼',870,875],['数理楼',870,944],['电计楼',817,954],['学生活动中心',774,946],['环化楼',871,808],['B6 · 用途待核',829,790]].forEach(([n,x,y],i)=>add('B'+(i+1),n,x,y,32,33,i===3?19:23,i==3?2:1))
 ;[[590,1035],[630,1035],[608,1070],[670,1070],[746,1070],[780,1070],[820,1070],[774,1035],[812,1035]].forEach(([x,y],i)=>add('C'+(i+1),'一二三四五六七八九'[i]+'号学生公寓',x,y,i==2?76:30,y==1070?12:25,26,2))
 add('C10','一号食堂',679,1032,31,27,13,2);add('C11','卫生所',741,1040,12,17,9,2);add('D2','综合体育馆',504,1065,46,25,17,3);add('D3','田径场',523,999,60,94,0,3)
 add('E1','E1 · 用途待核',412,965,23,24,10,2);add('E2','创新创业工程训练中心',417,929,27,31,15);add('E3','能源中心',446,872,20,46,15,2)
@@ -106,7 +106,7 @@ for(let j of [-1,1]){part(0,j*12,32,8,22,'frame');part(15,j*12,3,6,21,'glass')}
 part(-12,0,8,16,13,'frame');part(9,0,8,16,21,'frame',8);part(14,0,3,15,8,'stone',7)
 }
 else if(id==='科技'){part(0,0,w,d,6);part(0,15,w,10,17,'frame',6);for(let i of [-15,0,15])part(i,-5,12,34,h,'frame',6)}
-else if(id==='B4'){part(0,0,30,27,6,'glass');part(-6,-2,18,28,20,'red',6);part(9,4,12,21,14,'red',6)}
+else if(id==='B4'){part(0,0,30,27,6,'glass');part(0,0,32,29,17,'red',5);part(0,0,24,20,19,'frame',17)}
 else if(dorm){let twin=d>18
 for(let i of twin?[-1,1]:[0])part(0,i*d*.31,w,twin?d*.36:d,h,'dorm')
 if(twin)part(0,0,5,d*.36,6,'glass')}
@@ -242,9 +242,12 @@ tick();setInterval(tick,1000);mode(0)
 <div id="detail" hidden><canvas id="scene"></canvas>
 <div id="switcher"><button onclick="quality(false)">简化</button><button onclick="quality(true)">还原</button><button onclick="pose(0)">正面</button><button onclick="pose(1)">鸟瞰</button></div>
 <button id="leave" onclick="leaveDetail()">返回校园 ×</button>
-<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 参数化模型 · 未实测部分为推定</p></div></div>
+<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 高度按照片比例估算 · 未实测部分为推定</p></div></div>
 <script>
 const buildingNames=Object.fromEntries(B.map(o=>[o.id,o.n])),sites=Object.fromEntries(B.map(o=>[o.id,o]))
+let joined=false
+function joinView(){joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
+const survey={A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 双塔连廊左翼，部分细节参照三教',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，楼名待核'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 function initGL(){
@@ -290,7 +293,7 @@ function initGL(){
  }else if(m<6.5){col=vec3(.73,.74,.72);}
  else if(m<7.5){col=vec3(.22,.30,.135)+noise(uv*3.)*.15;}
  else if(m<8.5){col=vec3(.32,.26,.195);}
- else if(m>11.5){col=vec3(.09,.42,.54)+noise(uv*vec2(1.,9.))*.09;}else if(m>10.5){col=vec3(.64,.29,.2);}else if(m<9.5){col=vec3(.13,.15,.16);}
+ else if(m>11.5){col=vec3(.09,.42,.54)+noise(uv*vec2(1.,9.))*.09;}else if(m>10.5){col=vec3(.68,.325,.245)+.045*rand(floor(uv*vec2(2.,.74)))-.09*seam(uv*vec2(2.,.74),.018);}else if(m<9.5){col=vec3(.13,.15,.16);}
  else{
  float k=clamp(d.y*2.+.05,0.,1.);vec3 cloud=mix(vec3(.88,.92,.94),vec3(.24,.54,.82),sqrt(k));
  vec2 v=d.xz/(max(.05,d.y)+.1)*2.;
@@ -378,15 +381,126 @@ function rebuild(){
  block(j*8.5,0,6.5,10,3.5,1,2)
  if(rich)for(let i=0;i<10;i++)for(let k=0;k<5;k++)block(j*(4+i),.1+k*.68,7,.95,.62,.1,k===4?11:6)
  }
- }else if(id==='A0'){
- block(0,0,0,51,5,32,9)
- block(0,0,16,19,3,1,1)
- for(let j of pair)wing(j*17,0,11,28,47,5)
- wing(0,0,23,28,13,5)
- block(0,13,0,23,31,17,1)
- for(let i=0;i<7;i++)block(0,13+i*4.4,10,23,.58,6,2)
- for(let j of pair)for(let i=-9;i<=9;i+=3)block(i,13,j*8.6,.2,31,.32,2)
- block(0,42,0,23,2,26,1)
+ }else {
+ function lattice(x,y,z,w,h,n,rows=1){
+ block(x,y,z,w,h,.16,1)
+ if(!rich)return
+ for(let i=0;i<=n;i++)block(x-w/2+w*i/n,y,z+.1,.075,h,.12,2)
+ for(let i=0;i<=rows;i++)block(x,y+h*i/rows,z+.1,w,.09,.13,2)
+ }
+ if(id==='A0'){
+ block(0,0,0,49,5,46,9)
+ block(0,5,0,40,1.5,40,1)
+ for(let j of pair){
+ for(let i=0;i<10;i++){
+ let y=i*.49
+ for(let x=-23;x<=23;x+=2){
+ let u=x+(i%2)*.85
+ if(j===1&&(y>3.1||Math.abs(u)>9))block(u,y,23.1,1.96,.28,.48,2)
+ if(j===1&&rich&& (y>3.1||Math.abs(u)>9))block(u-.54,y+.28,23.1,.87,.22,.48,2)
+ if(y>3.1||Math.abs(x)>9)block(j*24.6,y,x*.91, .46,.28,1.81,2)
+ }
+ }
+ block(j*16,6.5,0,11,38,44,0)
+ }
+ lattice(0,.25,23.15,17,3,12,2)
+ block(0,6.5,0,21,8,44,0)
+ block(0,14.5,0,21,29,38,1)
+ for(let f=0;f<10;f++){
+ let y=6.5+f*3.8
+ for(let j of pair){
+ for(let i=0;i<4;i++){
+ let x=j*(11.97+i*2.57)
+ lattice(x,y+.34,22.1,1.84,3.03,2)
+ if(rich)block(x-.35,y+.34,22.28,.13,3.1,.38,6)
+ }
+ for(let i=-8;i<=8;i++){
+ let z=i*2.54
+ if(Math.abs(i)<=1&&f<7)continue
+ block(j*21.56,y+.34,z,.18,3.04,1.86,1)
+ if(rich)block(j*21.7,y+.34,z,.38,3.04,.13,6)
+ }
+ if(f<7){
+ block(j*21.58,y+.15,0,.19,3.54,7.52,1)
+ block(j*21.79,y,0,.48,.42,7.6,2)
+ if(rich)for(let k=-4;k<=4;k++)block(j*21.7,y, k*.82,.15,3.7,.065,2)
+ }
+ }
+ if(f<2)for(let i=-3;i<=3;i++)lattice(i*2.83,y+.34,22.1,2.14,3.03,2)
+ else if(f<9)block(0,y,19.45,21,.32,1.1,2)
+ }
+ for(let i=-48;i<=48;i+=rich?1:6)block(i*.216,14.5,19.75,.095,25.3,.4,2)
+ lattice(0,39.8,19.86,21,3.7,14,2)
+ for(let i=0;i<14;i++)block(-15,0,29-i*.39,8,(i+1)*.34,.43,4)
+ for(let i=0;i<4;i++)block(0,0,25-i*.48,18,.1*(i+1),.56,6)
+ }else if(/^A[123]$/.test(id)){
+ let start=data.length,sign=id==='A3'?-1:1
+ wing(0,-12,50,10,20,0,A)
+ wing(-sign*20,0,10,14,20)
+ block(0,0,11,50,12,10)
+ block(-sign*3,12,11,44,8.6,10)
+ block(sign*22,0,8,6,22,19)
+ block(sign*19,19,10,6,1.2,10)
+ for(let f=0;f<5;f++){
+ let y=.62+f*4
+ lattice(sign*22,y,17.65,3.95,3.36,4,4)
+ block(sign*22,y-.18,17.85,4.38,.18,.76,2)
+ if(f===2){lattice(0,y,16.16,30,2.58,26,2);block(0,y-.1,16.25,30.3,.16,.69,2)}
+ if(f<3)for(let i=-6;i<=5;i++){
+ let x=sign*(i*3.21-1)
+ if(f===2&&Math.abs(x)<15.7)continue
+ lattice(x,y,16.1,1.94,2.76,2)
+ }
+ }
+ for(let i=0;i<7;i++)block(sign*22,20.1+i*.29,17.86,4.46,.25,.83,8)
+ block(-sign*2,12.05,16.12,38,7.24,.19,1)
+ for(let i=0;i<=24;i++){
+ let x=-sign*2-19+i*38/24
+ block(x,12,16.44,.47,7.49,.97,0)
+ if(i===24)break
+ block(x+.79,15.05,16.31,1.13,1.4,.34,8)
+ if(rich)for(let k=0;k<3;k++)block(x+.79,15.27+k*.17,16.54,1.12,.06,.18,2)
+ }
+ block(sign*6,4.25,18,40,1.24,5)
+ for(let i of [-12,0,12,24])block(sign*i,0,19,.95,4.3,2)
+ lattice(-sign*9,.48,17.35,16,3.4,12,2)
+ block(sign*30,4.25,17,10,1.24,7)
+ lattice(sign*30,5.5,16,10,2.65,8,2)
+ block(sign*35,0,15,1,8,5);block(sign*30,8.12,15,10,.38,4,2)
+ if(rich)for(let x of [-15,12])block(x,20,10,.065,4,.065,6)
+ if(joined){
+ let end=data.length
+ for(let k=start;k<end;k+=9){
+ data[k]-=35*sign;data[k+6]=data[k+3]?data[k+2]:data[k]
+ data.push(-data[k],data[k+1],data[k+2],-data[k+3],...data.slice(k+4,k+9))
+ }
+ }
+ }else if(id==='B4'){
+ block(0,0,0,44,15,28,1)
+ block(0,15,0,46,2,30,11)
+ block(0,4.6,14.6,46,5.5,1.2,11)
+ block(0,10,14.02,42,4,.14,1)
+ for(let j of pair)block(j*21.9,10,14.7,2.2,5.2,1.4,11)
+ for(let x=-20;x<=20;x+=1.25)block(x,10,14.2,.09,5,.21,2)
+ for(let x of [-11,0,11])block(x,10,14.45,1.1,5,.86,8)
+ block(0,14,14.8,46,1,1.7,11)
+ for(let x of [-16,-6,5,15]){
+ quad([x-4,8,15.23],[x+3,8,15.23],[x+4,6.4,15.23],[x-3,6.4,15.23],[0,0,1],1)
+ }
+ for(let j of pair){
+ quad([23*j,.12,-15],[23*j,8.9,15.2],[23*j,17,15.2],[23*j,17,-15],[j,0,0],11)
+ quad([23*j,.12,-15],[23*j,8.9,15.2],[22*j,8.9,15.2],[22*j,.12,-15],[0,-1,0],9)
+ for(let i=-13;i<=13;i++)block(j*22.08,0,i,.15,9,.074,2)
+ for(let y of [2.5,5,7.5])block(j*22.1,y,0,.16,.095,28,2)
+ }
+ block(0,0,-14.5,46,16,1,11)
+ block(0,17,0,35,1.8,22,2)
+ for(let i=-16;i<=16;i+=4)block(i,17,11.1,.42,1.9,.45,6)
+ for(let k=0;k<6;k++)block(0,17+k*.3,11.2,35,.1,.23,4)
+ for(let x=-21;x<=21;x+=1.5)block(x,0,14.12,.1,4.6,.26,2)
+ for(let i=0;i<6;i++)block(14,0,19-i*.65,17,.15*(i+1),.72,6)
+ block(0,.02,38,96,.04,22,12)
+ for(let j of pair)block(0,.08,38+j*11,96,.18,.55,6)
  }else if(id==='科技'){
  for(let i of [-1,0,1]){wing(i*18,0,13,40,32);block(i*18,32.3,0,10,.2,34,7)}
  for(let j of pair)wing(j*9,0,5,11,24,4)
@@ -401,10 +515,6 @@ function rebuild(){
  if(rich)for(let i=0;i<6;i++)for(let x=-w/2+3;x<w/2-1;x+=5)block(x,i*4+.3,z+6,4,.92,1.4,6)
  }
  if(o.d>15)wing((+id[1]%2?1:-1)*15,0,9,9,16)
- }else if(id==='B4'){
- block(0,0,0,41,5,28,1)
- for(let j of pair){block(j*10,5,j*4,20,11+j*3,24,11)
- for(let i=0;i<2;i++)block(j*10,7+i*4,j*4,20.1,1.7,24.1,1)}
  }else if(id==='D2'){
  block(0,0,0,54,14,32,1)
  for(let i=-14;i<=14;i++){block(i*2,14,0,2,4-i*i*.016,36,4)
@@ -439,29 +549,20 @@ function rebuild(){
  block(0,0,6,24,8,1,1);block(0,7.65,14,27,.45,9,2)
  for(let j of [-10,-6,6,10])block(j,0,15,.75,8,.75)
  block(0,6.8,17,26,.85,2,6);block(0,7.8,16.8,27,1.4,1.2);block(0,14.8,16.6,27,1.3,1.6)
- }else{
- let w=A?49:C?47:51,h=20
- wing(0,12,w,10,h,0,true);wing(0,-12,w,10,h,0,A)
- for(let j of [-1,1]){
- let tall=A||j===(C?1:-1)
- wing(j*(w/2-5),0,10,13.9,tall?h:11.8,tall?0:4.1)
  }
- block(0,0,17.65,10,4.25,1.05,1);block(0,4.27,19,13,.36,5,6)
- for(let j of [-1,1])block(j*5.75,0,20,.44,4.3,.44,0)
- if(!A){let j=C?1:-1;block(j*(w/2-.5),0,11,3.1,21,14,0);block(j*(w/2+1.12),1,11,.2,19,4,1)}
  }
- if(descriptions[id]||id==='A0')for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
+ if(id==='B3')for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
  if(rich){
  let seed=26,random=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<98;i++){
- let a=i*.064,r=66+random()*19,x=Math.cos(a)*r,z=Math.sin(a)*r
+ let a=i*.064,r=(joined?92:66)+random()*19,x=Math.cos(a)*r,z=Math.sin(a)*r
  let h=5+random()*10
  block(x,0,z,.55,h*.7,.55,8)
  for(let j=0;j<105;j++){
  let theta=random()*6.28,q=random()*4.8,X=x+q*Math.sin(theta),Z=z+q*Math.cos(theta),Y=h*.75+random()*5-q*.8
  quad([X-1.3,Y,Z],[X,Y+1.6,Z+.7],[X+1.3,Y,Z],[X,Y-1.5,Z-.4],[Math.sin(theta),random(),Math.cos(theta)],7)
  }}
- if(id[0]!=='R')for(let j of [-1,1])for(let i=0;i<12;i++){
+ if(!survey[id]&&id[0]!=='R')for(let j of [-1,1])for(let i=0;i<12;i++){
  let x=j*(8+i*3.9),z=26+random()*2
  block(x,0,z,3.7,.68,1.65,7)
  if(i%2===0)continue
@@ -480,7 +581,7 @@ function render3(){
  let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,2)
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,Math.max(76,80*h/w)/scale3)
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,Math.max(76,(joined?143:80)*h/w)/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
  uniform('eye',s*u*radius,Math.max(1,target3()+v*radius),c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
@@ -489,15 +590,16 @@ function render3(){
 function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
 function target3(){return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
 function street(){yaw=.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
-function pose(i){yaw=i?.58:.22;pitch=i?.69:.14;scale3=1;render3()}
+function pose(i){yaw=i?.58:0;pitch=i?.69:.08;scale3=joined?.73:1;render3()}
 function inspect3(id){
- clearInterval(timer);chosen=id;detail.hidden=false
+ clearInterval(timer);joined=false;chosen=id;detail.hidden=false
  if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
- builds.innerHTML='<select aria-label="选择建筑" style="max-width:59%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
- caption.textContent=buildingNames[id]+' · '+(descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
+ builds.innerHTML='<select aria-label="选择建筑" style="max-width:45%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
+ if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
+ caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='B3'?-.32:.38;pitch=id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=/^[RP]/.test(id)?1.55:1;quality(rich)
+ yaw=id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=/^[RP]/.test(id)?1.55:id==='A0'?.84:1;quality(rich)
 }
 function leaveDetail(){detail.hidden=true;touch3.clear()}
 const touch3=new Map()
@@ -513,5 +615,6 @@ scene.onpointermove=e=>{
 }
 scene.onwheel=e=>{e.preventDefault();zoom3(scale3*Math.exp(-e.deltaY*.001))}
 addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail()})
+if(survey[location.hash.slice(1)]){inspect3(location.hash.slice(1));if(location.hash==='#A2'&&program)joinView()}
 </script>
 </html>
