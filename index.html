@@ -25,7 +25,7 @@ add('宿10','十号学生公寓',747,780,50,33,52,2)
 const notes={'科技':'2026 年 9 月 30 日交付 · 图文信息中心西侧。地上 8 层、地下 1 层，设实验平台和智慧教室。','宿10':'2025 年 9 月启用 · 北环路东北片区。三期公寓按两栋 13 层体量绘制。',A6:'能源与机械工程学院 · A320',B1:'经济与管理学院 · A502 ｜ 文科学部 · B410',B2:'数理学院 · A320 ｜ 马克思学院 · B209（a）',B3:'人工智能学部（临港） · B401',B5:'环境与化学工程学院 · A202',D2:'体育学院 · 112A',C10:'旧图 C10 为一号食堂。三期宿舍另设索引。'}
 const alias={C3:"3号宿舍楼 三号宿舍楼 3号公寓 3号楼",A0:'图书馆 图文中心',A1:'一教 1号教学楼 一号教学楼',A2:'二教 2号教学楼 二号教学楼',A3:'三教 3号教学楼 三号教学楼',A7:'学术楼',C10:'一食堂',A8:'二食堂','宿10':'十号公寓 10号公寓 10号学生公寓 10号楼 十号楼 三期宿舍','科技':'三期 科技楼 电科楼'}
 add('P1','近邻宝快递站',540,1071,20,10,5,2)
-alias.P1='快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
+alias.P1='快递柜 自提柜 上海电力大学快递服务中心 快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
 notes.P1='校方确认近邻宝快递服务中心位于体育馆附近，具体入口为示意。<br><a style="color:#75ead4" target="_blank" href="https://www.shiep.edu.cn/3f/16/c6425a278294/page.htm">校方通知 ↗</a>'
 ;[758,810,880,939,1008,1058].forEach((y,i)=>{
  let id='R'+(i+1)
@@ -187,7 +187,7 @@ if(id[0]==='R'){
  }
  for(let i=-12;i<=12;i+=6)line([[x+i,y,1.3],[x+i+3,y,1.3]],'#ffe4a6',.6)
 }else if(id==='P1'){
- box(x,y,w,d,h,col);rect(x,y,w+2,d+2,h+.2,'#ea973a',col)
+ box(x,y,w,d,h,col);rect(x,y,w+2,d+2,h+.2,'#087bc7',col)
  for(let i=-8;i<=8;i+=4)rect(x+i,y,3,7,h+.3,'#255672')
 }else if(id==='G1'&&natural&&view!==1){architecture(o)}
 else if(k===4){
@@ -245,9 +245,19 @@ tick();setInterval(tick,1000);mode(0)
 <div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 高度按照片比例估算 · 未实测部分为推定</p></div></div>
 <script>
 const buildingNames=Object.fromEntries(B.map(o=>[o.id,o.n])),sites=Object.fromEntries(B.map(o=>[o.id,o]))
+let extra=false
+function extraView(){
+ if(joined)joinView()
+ extra=!extra
+ let parcel=chosen==='P1'
+ yaw=extra?(parcel?-.39:Math.PI+(chosen==='A3'?-.18:.18)):.19
+ pitch=extra?(parcel?.14:-.115):.11;scale3=1
+ document.getElementById('extraBtn').textContent=extra?(parcel?'服务大厅':'外立面'):(parcel?'自提柜':'内院入口')
+ quality(rich)
+}
 let joined=false
-function joinView(){joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
-const survey={A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 双塔连廊左翼，部分细节参照三教',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，楼名待核'}
+function joinView(){if(extra)extraView();joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
+const survey={P1:'蓝色弧形门头与双入口 · 自提柜单独展示，位置待核',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，楼名待核'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 function initGL(){
@@ -293,7 +303,7 @@ function initGL(){
  }else if(m<6.5){col=vec3(.73,.74,.72);}
  else if(m<7.5){col=vec3(.22,.30,.135)+noise(uv*3.)*.15;}
  else if(m<8.5){col=vec3(.32,.26,.195);}
- else if(m>11.5){col=vec3(.09,.42,.54)+noise(uv*vec2(1.,9.))*.09;}else if(m>10.5){col=vec3(.68,.325,.245)+.045*rand(floor(uv*vec2(2.,.74)))-.09*seam(uv*vec2(2.,.74),.018);}else if(m<9.5){col=vec3(.13,.15,.16);}
+ else if(m>14.5){col=vec3(.99,.98,.95);}else if(m>13.5){col=vec3(.86,.114,.054);}else if(m>12.5){col=vec3(.02,.36,.73);}else if(m>11.5){col=vec3(.09,.42,.54)+noise(uv*vec2(1.,9.))*.09;}else if(m>10.5){col=vec3(.68,.325,.245)+.045*rand(floor(uv*vec2(2.,.74)))-.09*seam(uv*vec2(2.,.74),.018);}else if(m<9.5){col=vec3(.13,.15,.16);}
  else{
  float k=clamp(d.y*2.+.05,0.,1.);vec3 cloud=mix(vec3(.88,.92,.94),vec3(.24,.54,.82),sqrt(k));
  vec2 v=d.xz/(max(.05,d.y)+.1)*2.;
@@ -318,6 +328,18 @@ function initGL(){
 }
 function rebuild(){
  let data=[],B=chosen==='B3',A=chosen==='A1',C=chosen==='A3'
+ function lettering(label,x,y,z,h,side,m){
+ if(!rich||!document.createElement)return
+ let c=document.createElement('canvas'),w=c.width=label.length*40;c.height=44
+ let ctx=c.getContext('2d');ctx.font='bold 36px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,w/2,22)
+ let d=ctx.getImageData(0,0,w,44).data,r=h/40
+ for(let j=0;j<44;j++)for(let i=0;i<w;){
+ if(d[(j*w+i)*4+3]<100){i++;continue}
+ let a=i++;while(i<w&&d[(j*w+i)*4+3]>=100)i++
+ let l=x+side*(a-w/2)*r,b=x+side*(i-w/2)*r,t=y+(22-j)*r
+ quad([l,t,z],[b,t,z],[b,t-r,z],[l,t-r,z],[0,0,side],m)
+ }
+ }
  function quad(a,b,c,d,n,m){
  for(let v of [a,b,c,a,c,d])data.push(...v,...n,n[0]?v[2]:v[0],n[1]?v[2]:v[1],m)}
  function block(x,y,z,w,h,l,m=0){
@@ -374,12 +396,46 @@ function rebuild(){
  block(0,1.55,0,32,.56,d,4)
  for(let x=-14;x<16;x+=4)block(x,2.11,0,2,.03,.12,6)
  }else if(id==='P1'){
- block(0,0,0,28,5,12,6);block(0,5,1,30,.4,16,2)
- block(0,4,6,28,.95,1,11);block(0,0,6,6,3.9,.3,1)
- for(let j of pair){
- block(j*12,0,8,.25,5,.25,2)
- block(j*8.5,0,6.5,10,3.5,1,2)
- if(rich)for(let i=0;i<10;i++)for(let k=0;k<5;k++)block(j*(4+i),.1+k*.68,7,.95,.62,.1,k===4?11:6)
+ if(extra){
+ for(let [x,m,num] of [[-3,6,'4  3'],[0,14,'0  1'],[3,6,'2']]){
+ block(x,0,0,1,2.35,13,2)
+ block(x,2.35,0,1.35,.09,13.5,m)
+ block(x,0,6.56,1,2.35,.1,13)
+ block(x,1.56,6.63,.92,.46,.04,15)
+ lettering(num,x,1.8,6.67,.31,1,14)
+ for(let j of pair)for(let i=0;i<26;i++){
+ let z=i*.5-6.25
+ if(!rich){block(x+j*.52,0,z,.1,2.3,.48,m);continue}
+ for(let k=0;k<10;k++){
+ let open=m===6&&(i*17+k*13)%41===0
+ if(!open)block(x+j*.53,.025+k*.23,z,.065,.217,.483,m)
+ else block(x+j*.72,.025+k*.23,z-.22,.43,.218,.035,m)
+ }
+ }
+ }
+ for(let x of [-3.6,3.6])block(x,0,6.8,.32,.74,.33,14)
+ }else{
+ block(-1,0,0,26,3.8,10,1);block(12,0,-1,4,3.8,8,1)
+ block(-1,3.8,0,26,1.2,10.2,13);block(12,3.8,-1,4,1.2,8,13)
+ for(let i=0;i<12;i++){
+ let p=(k,y)=>[12+2*Math.sin(k*Math.PI/24),y,3+2*Math.cos(k*Math.PI/24)]
+ for(let [a,b,m] of [[0,3.8,1],[3.8,5,13]])quad(p(i,a),p(i+1,a),p(i+1,b),p(i,b),[Math.sin(i*Math.PI/24),0,Math.cos(i*Math.PI/24)],m)
+ quad([12,5,3],p(i,5),p(i+1,5),[12,5,3],[0,1,0],4)
+ }
+ lettering('上海电力大学快递服务中心',-1,4.41,5.13,.76,1,15)
+ for(let i=-14;i<=12;i++){
+ block(i,0,5.06,.068,3.8,.13,2)
+ if(Math.abs(Math.abs(i)-5)>1)block(i+.45,0,5.13,.96,.52,.19,6)
+ }
+ for(let x of [-5,5]){
+ block(x,2.86,5.54,3.73,.13,1.28,2)
+ block(x,0,5.18,3,2.86,.12,1)
+ for(let j=-2;j<=2;j++)block(x+j*.75,0,5.3,.085,2.86,.1,2)
+ block(x,1,5.36,3,.095,.04,13)
+ for(let j of pair)block(x+j*.13,.8,5.4,.045,.62,.08,6)
+ }
+ block(0,.01,11,70,.03,7,2)
+ for(let x=-30;x<=30;x+=5)block(x,.05,11,2,.012,.11,15)
  }
  }else {
  function lattice(x,y,z,w,h,n,rows=1){
@@ -435,7 +491,47 @@ function rebuild(){
  for(let i=0;i<4;i++)block(0,0,25-i*.48,18,.1*(i+1),.56,6)
  }else if(/^A[123]$/.test(id)){
  let start=data.length,sign=id==='A3'?-1:1
- wing(0,-12,50,10,20,0,A)
+ if(A)wing(0,-12,50,10,20,0,A)
+ else{
+ let tx=22*sign
+ block(tx,0,-9,6,23,15)
+ block(tx,0,2.25,6,22,7.5);block(tx,22,2.25,6,1,7.5)
+ for(let f=0;f<6;f++){
+ let y=.48+f*3.52
+ block(tx,y,-16.65,4.28,3.45,.26,1)
+ block(tx,y-.1,-16.91,4.68,.16,.84,2)
+ if(rich)for(let k=0;k<=4;k++){
+ block(tx-2.1+k*1.05,y,-16.86,.09,3.48,.16,2)
+ block(tx,y+k*.854,-16.86,4.3,.085,.16,2)
+ }
+ }
+ for(let k=0;k<7;k++)block(tx,21.46+k*.24,-16.9,4.7,.207,.82,2)
+ wing(-sign*20,-12,10,10,19)
+ block(2*sign,4.25,-13,34,1.25,6)
+ for(let x of [-7,6,15])block(sign*x,.55,-14,1.08,3.7,1.28)
+ block(sign*2,0,-13,34,.55,6.1,4)
+ for(let i=0;i<4;i++)block(sign*2,0,-17.5+i*.4,34,.139*(i+1),.5,4)
+ lettering(id==='A3'?'三号教学楼':'二号教学楼',sign*1.5,4.9,-16.04,.78,-1,15)
+ block(sign*2,6.55,-15.9,34,.065,.08,2)
+ for(let i=0;i<=136;i+=rich?1:8)block(sign*(-15+i*.25),5.5,-15.9,.038,1.07,.05,2)
+ for(let f of [5.5,9.25]){
+ block(30*sign,f,-6,10,.55,5)
+ block(30*sign,f+.55,-8.45,10,.86,.15)
+ block(34*sign,0,-6,1,9.3,1)
+ }
+ for(let f=0;f<5;f++)for(let k=-5;k<=5;k++){
+ let x=k*3.25
+ block(x,f*4+.5,5.88,2,2.75,.28,1)
+ block(x,f*4+.5,5.7,.09,2.75,.14,2)
+ block(x,f*4+3.25,5.64,2.35,.24,.83,8)
+ }
+ for(let j of pair){
+ block(j*9,.04,-2,6,.41,8,4)
+ block(j*9,.45,-2,5.7,.36,7.7,7)
+ block(j*9,.75,-2,.29,3.5,.29,8)
+ for(let k=0;k<4;k++)block(j*9,3+k*.6,-2,3.5-k*.45,.76,3.5-k*.45,7)
+ }
+ }
  wing(-sign*20,0,10,14,20)
  block(0,0,11,50,12,10)
  block(-sign*3,12,11,44,8.6,10)
@@ -581,25 +677,26 @@ function render3(){
  let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,2)
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,Math.max(76,(joined?143:80)*h/w)/scale3)
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,(chosen==="P1"?(extra?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
  uniform('eye',s*u*radius,Math.max(1,target3()+v*radius),c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
  gl.drawArrays(gl.TRIANGLES,0,amount)
 }
 function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
-function target3(){return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
-function street(){yaw=.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
-function pose(i){yaw=i?.58:0;pitch=i?.69:.08;scale3=joined?.73:1;render3()}
+function target3(){if(extra&&chosen==="P1")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
+function street(){yaw=extra&&chosen!=='P1'?Math.PI:.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
+function pose(i){yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
 function inspect3(id){
- clearInterval(timer);joined=false;chosen=id;detail.hidden=false
+ clearInterval(timer);extra=false;joined=false;chosen=id;detail.hidden=false
  if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
- builds.innerHTML='<select aria-label="选择建筑" style="max-width:45%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
+ builds.innerHTML='<select aria-label="选择建筑" style="max-width:38%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
+ if(/^A[23]$/.test(id)||id==='P1')builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+(id==='P1'?'自提柜':'内院入口')+'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
  caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=/^[RP]/.test(id)?1.55:id==='A0'?.84:1;quality(rich)
+ yaw=id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='P1'?1:/^[RP]/.test(id)?1.55:id==='A0'?.84:1;quality(rich)
 }
 function leaveDetail(){detail.hidden=true;touch3.clear()}
 const touch3=new Map()
@@ -615,6 +712,6 @@ scene.onpointermove=e=>{
 }
 scene.onwheel=e=>{e.preventDefault();zoom3(scale3*Math.exp(-e.deltaY*.001))}
 addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail()})
-if(survey[location.hash.slice(1)]){inspect3(location.hash.slice(1));if(location.hash==='#A2'&&program)joinView()}
+if(survey[location.hash.slice(1)]){inspect3(location.hash.slice(1));if(program&&new URLSearchParams(location.search).has('close')&&document.getElementById('extraBtn'))extraView();else if(location.hash==='#A2'&&program)joinView()}
 </script>
 </html>
