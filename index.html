@@ -24,8 +24,15 @@ add('科技','电力科技大楼',586,905,46,44,32)
 add('宿10','十号学生公寓',747,780,50,33,52,2)
 const notes={'科技':'2026 年 9 月 30 日交付 · 图文信息中心西侧。地上 8 层、地下 1 层，设实验平台和智慧教室。','宿10':'2025 年 9 月启用 · 北环路东北片区。三期公寓按两栋 13 层体量绘制。',A6:'能源与机械工程学院 · A320',B1:'经济与管理学院 · A502 ｜ 文科学部 · B410',B2:'数理学院 · A320 ｜ 马克思学院 · B209（a）',B3:'人工智能学部（临港） · B401',B5:'环境与化学工程学院 · A202',D2:'体育学院 · 112A',C10:'旧图 C10 为一号食堂。三期宿舍另设索引。'}
 const alias={C3:"3号宿舍楼 三号宿舍楼 3号公寓 3号楼",A0:'图书馆 图文中心',A1:'一教 1号教学楼 一号教学楼',A2:'二教 2号教学楼 二号教学楼',A3:'三教 3号教学楼 三号教学楼',A7:'学术楼',C10:'一食堂',A8:'二食堂','宿10':'十号公寓 10号公寓 10号学生公寓 10号楼 十号楼 三期宿舍','科技':'三期 科技楼 电科楼'}
-add('P1','近邻宝快递站',540,1071,20,10,5,2)
-alias.P1='快递柜 自提柜 上海电力大学快递服务中心 快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
+add('P1','体育馆旁近邻宝（旧站）',540,1071,20,10,5,2)
+for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',9,24,5],['P3','C7','快递柜',6,12,2.45]]){
+ let o=B.find(e=>e.id===dorm)
+ add(id,n,o.x+(o.w+w)/2,o.y,w,d,h,2)
+ let num=dorm.slice(1)
+ notes[id]=(id==='P2'?'上海电力大学快递服务中心':'室外自提柜')+' · 紧贴'+o.n+'东墙，位于二号门道路西侧。'
+ alias[id]=num+'号公寓 '+num+'号宿舍楼 '+(id==='P2'?'九号公寓 新快递站 快递服务中心 驿站 寄件 取件':'七号公寓 自提柜 取件柜 快递柜')
+}
+alias.P1='旧站 快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
 notes.P1='校方确认近邻宝快递服务中心位于体育馆附近，具体入口为示意。<br><a style="color:#75ead4" target="_blank" href="https://www.shiep.edu.cn/3f/16/c6425a278294/page.htm">校方通知 ↗</a>'
 ;[758,810,880,939,1008,1058].forEach((y,i)=>{
  let id='R'+(i+1)
@@ -52,7 +59,7 @@ function rect(x,y,w,d,h,f,l){return path([[x-w/2,y-d/2,h],[x+w/2,y-d/2,h],[x+w/2
 let natural=true
 function feature(o){
 let id=o.id
-if(id[0]==='R'||id==='P1')return '<p>'+notes[id].split('<br>')[0]+'</p>'
+if(id[0]==='R'||id[0]==='P')return '<p>'+notes[id].split('<br>')[0]+'</p>'
 if(o.k===4||id==='D3')return ''
 let desc={B1:'正门北侧 · 航拍可见向西开口的庭院及蓝色屋顶光伏板。',B2:'正门南侧 · 三面围合庭院与低层门廊相接。',B3:'双翼围合庭院，沿中轴广场一侧设置架空入口和玻璃转角。',A0:'校方照片参考 · 浅灰双侧框架、中央深色玻璃幕墙。',科技:'三期设计图参考 · 三列楼翼、连廊及绿化屋面，实建细节待核。',B4:'按滨水建筑照片推定 · 砖红色错层体量及深色玻璃基座。',宿10:'根据三期资料绘制双栋体量，外墙颜色待核。',D2:'大跨度金属屋顶示意，颜色待核。'}
 return '<p style="font-size:12px;color:#90b8c8">'+(desc[id]||(/^A[123]$/.test(id)?'教学区实拍参考 · 浅色框架与竖向窗带，庭院为示意。':/^C[1-9]$/.test(id)?'公寓区航拍参考 · 浅色墙面、错列窗格。光伏阵列分布为示意。':'同类建筑示意 · 当前轮廓与颜色仍待逐栋核对。'))+'</p>'
@@ -186,6 +193,15 @@ if(id[0]==='R'){
  line([[x-14,f,3],[x+14,f,3]],active?col:'#def1ec',1)
  }
  for(let i=-12;i<=12;i+=6)line([[x+i,y,1.3],[x+i+3,y,1.3]],'#ffe4a6',.6)
+}else if(id==='P2'){
+ box(x,y,w,d,h,active?col:'#397697')
+ rect(x,y,w,d,h,'#0b85cd',col)
+ for(let j of [-1,1])rect(x+w/2-.65,y+j*5,1.3,3,h+.1,'#c0ebff')
+}else if(id==='P3'){
+ for(let j of [-1,0,1]){
+ box(x,y+j*4,w,2.6,h,j?'#d4e2eb':'#cf3d31')
+ rect(x+w/2-.45,y+j*4,.9,2.6,h+.12,'#1257b3',active?col:null)
+ }
 }else if(id==='P1'){
  box(x,y,w,d,h,col);rect(x,y,w+2,d+2,h+.2,'#087bc7',col)
  for(let i=-8;i<=8;i+=4)rect(x+i,y,3,7,h+.3,'#255672')
@@ -205,16 +221,16 @@ else box(x,y,w,d,h,col)}
 g.globalAlpha=1
 if(cat&&cat!=k)continue
 let [u,v]=P(x,y,h);hit.push([u,v+S*h*.28,o,Math.max(14,S*w*.56),Math.max(15,S*(d*t+h)*.56)])
-if(k===4||active||z>2.3&&Math.abs(ang-Math.PI/2)>.001||cat||['P1','科技','宿10','A0','D3','B3','C8','E3'].includes(id))labels.push([u,v,o,col])}
+if(k===4||active||z>2.3&&Math.abs(ang-Math.PI/2)>.001||cat||['P2','P3','P1','科技','宿10','A0','D3','B3','C8','E3'].includes(id))labels.push([u,v,o,col])}
 let used=[]
 for(let [u,v,o,col] of labels.sort((m,n)=>Number(n[2]===sel)-Number(m[2]===sel))){
-let str=view==1&&o.k!==4?o.id+' '+power(o)+' kW':o.n;g.font='bold '+(W<650?10:13)+'px system-ui';let w=g.measureText(str).width+20,y=v-34
+let str=view==1&&o.k!==4?o.id+' '+power(o)+' kW':o.n;g.font='bold '+(W<650?10:13)+'px system-ui';let w=g.measureText(str).width+20,y=v-(o.id==='P2'?69:34)
 if(used.some(([i,j,r])=>Math.abs(i-u)<(r+w)/2+4&&Math.abs(j-y)<31))continue
 used.push([u,y,w]);g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(u,v);g.lineTo(u,y);g.stroke();g.fillStyle=col;g.beginPath();g.arc(u,v,3,0,7);g.fill();g.beginPath();g.roundRect(u-w/2,y-13,w,26,6);g.fillStyle='#071e30f5';g.fill();g.stroke();g.fillStyle='#edffff';g.textAlign='center';g.textBaseline='middle';g.fillText(str,u,y);hit.push([u,y,o,w/2,13])}}
 function filter(k){if(k===4){mode(0);panel('<strong>校门通行 · 试行时段</strong>'+gates.map(([x,y,addr],i)=>'<button onclick="focusOn(B.find(o=>o.id===&quot;G'+(i+1)+'&quot;))">'+(i+1)+'号门　'+addr+'</button>').join('')+'<p>选择校门查看人车通行时间</p>')}else if(cat===4)info.innerHTML='';cat=k;filters.innerHTML=cats.map((n,i)=>'<button class="'+(k==i?'on':'')+'" onclick="filter('+i+')">'+n+'</button>').join('');draw()}
 function zoom(f){z=Math.min(7,Math.max(.55,z*f));draw()}
 function panel(s){info.innerHTML='<i onclick="mode(0)">✕</i>'+s}
-function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3>'+(buildingNames[o.id]?'<button id="restore" onclick="inspect3(&quot;'+o.id+'&quot;)">查看建筑还原 ↗</button>':'')+'<p>'+(notes[o.id]||'')+'</p>'+(o.id[0]==='R'||o.id==='P1'?'':feature(o))+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
+function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3>'+(buildingNames[o.id]?'<button id="restore" onclick="inspect3(&quot;'+o.id+'&quot;)">查看建筑还原 ↗</button>':'')+'<p>'+(notes[o.id]||'')+'</p>'+(['C7','C9'].includes(o.id)?'<button onclick="focusOn(sites.'+(o.id==='C7'?'P3':'P2')+')">'+(o.id==='C7'?'东侧快递柜':'东侧新快递站')+' ↗</button>':'')+(o.id[0]==='R'||o.id[0]==='P'?'':feature(o))+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
 function next(){focusOn(B.find(o=>o.id==['G1','科技','宿10','A0','A1','D3','D2','C10','B3','A7'][step++%7]))}
 function energy(){panel('<strong>模拟用电 · '+hour+':00</strong><h2 id=total></h2><input aria-label="模拟小时" type=range min=0 max=23 value='+hour+' onchange="hour=+this.value;energy()"><p>按建筑体量和时段估算<br>🟢 ≤ 50　🟡 ≤ 110　🔴 > 110 kW</p>');total.textContent=B.reduce((s,o)=>s+power(o),0)+' kW';draw()}
 function mode(i){clearInterval(timer);view=i;document.querySelectorAll('nav button').forEach((e,j)=>e.className=i==j?'on':'');q.value='';reset();filter(0);if(i==1)energy();if(i==2){step=0;next();timer=setInterval(next,5500)}}
@@ -249,15 +265,14 @@ let extra=false
 function extraView(){
  if(joined)joinView()
  extra=!extra
- let parcel=chosen==='P1'
- yaw=extra?(parcel?-.39:Math.PI+(chosen==='A3'?-.18:.18)):.19
- pitch=extra?(parcel?.14:-.115):.11;scale3=1
- document.getElementById('extraBtn').textContent=extra?(parcel?'服务大厅':'外立面'):(parcel?'自提柜':'内院入口')
+ yaw=extra?(Math.PI+(chosen==='A3'?-.18:.18)):.19
+ pitch=extra?-.115:.11;scale3=1
+ document.getElementById('extraBtn').textContent=extra?'外立面':'内院入口'
  quality(rich)
 }
 let joined=false
 function joinView(){if(extra)extraView();joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
-const survey={P1:'蓝色弧形门头与双入口 · 自提柜单独展示，位置待核',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，楼名待核'}
+const survey={P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，楼名待核'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 function initGL(){
@@ -396,7 +411,16 @@ function rebuild(){
  block(0,1.55,0,32,.56,d,4)
  for(let x=-14;x<16;x+=4)block(x,2.11,0,2,.03,.12,6)
  }else if(id==='P1'){
- if(extra){
+ block(0,0,0,20,4,10,6);block(0,4,0,21,.3,11,4)
+ block(0,0,5.1,15,3,.2,1)
+ }else if(id==='P2'||id==='P3'){
+ let back=id==='P2'?-5:-6.5
+ block(0,0,back-9,32,24,18,4)
+ for(let f=0;f<7;f++){
+ for(let x=-13;x<=13;x+=3.25)block(x,1.3+f*3.3,back+.03,1.55,1.32,.1,1)
+ block(0,f*3.3,back+.06,32,.57,.14,6)
+ }
+ if(id==='P3'){
  for(let [x,m,num] of [[-3,6,'4  3'],[0,14,'0  1'],[3,6,'2']]){
  block(x,0,0,1,2.35,13,2)
  block(x,2.35,0,1.35,.09,13.5,m)
@@ -677,26 +701,27 @@ function render3(){
  let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,2)
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,(chosen==="P1"?(extra?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
  uniform('eye',s*u*radius,Math.max(1,target3()+v*radius),c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
  gl.drawArrays(gl.TRIANGLES,0,amount)
 }
 function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
-function target3(){if(extra&&chosen==="P1")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
+function target3(){if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
 function street(){yaw=extra&&chosen!=='P1'?Math.PI:.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
 function pose(i){yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
 function inspect3(id){
  clearInterval(timer);extra=false;joined=false;chosen=id;detail.hidden=false
  if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
  builds.innerHTML='<select aria-label="选择建筑" style="max-width:38%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
- if(/^A[23]$/.test(id)||id==='P1')builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+(id==='P1'?'自提柜':'内院入口')+'</button>'
+ if(/^A[23]$/.test(id))builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+ '内院入口' +'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
+ if(/^P[23]$/.test(id))builds.innerHTML+='<button onclick="inspect3(&quot;'+(id==='P2'?'P3':'P2')+'&quot;)">'+(id==='P2'?'七号楼快递柜':'九号楼新站')+'</button>'
  caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='P1'?1:/^[RP]/.test(id)?1.55:id==='A0'?.84:1;quality(rich)
+ yaw=id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?.84:1;quality(rich)
 }
 function leaveDetail(){detail.hidden=true;touch3.clear()}
 const touch3=new Map()
@@ -712,6 +737,7 @@ scene.onpointermove=e=>{
 }
 scene.onwheel=e=>{e.preventDefault();zoom3(scale3*Math.exp(-e.deltaY*.001))}
 addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail()})
+if(location.hash==='#P1'&&location.search.includes('4428fd9'))location.hash=location.search.includes('close')?'P3':'P2'
 if(survey[location.hash.slice(1)]){inspect3(location.hash.slice(1));if(program&&new URLSearchParams(location.search).has('close')&&document.getElementById('extraBtn'))extraView();else if(location.hash==='#A2'&&program)joinView()}
 </script>
 </html>
