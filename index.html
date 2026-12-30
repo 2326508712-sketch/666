@@ -9,23 +9,28 @@
 <button id=comp title="朝北" onclick="ang=0;draw()">N<br>▲</button>
 <aside><button style="font-size:13px;color:#8df8db" onclick="inspect3('ALL')">全校</button><button title="全校 · 简化与还原" style="font-size:13px;color:#ffdb91" onclick="inspect3(sel&&buildingNames[sel.id]?sel.id:'B3')">还原</button><button style="font-size:13px" title="从1号门看向图文中心" onclick="axisView()">中轴</button><button id="skin" style="font-size:13px;color:#71f7db" title="切换建筑配色" onclick="natural=!natural;this.textContent=natural?'实景色':'蓝图';draw()">实景色</button><button title="放大" onclick="zoom(1.25)">＋</button><button title="缩小" onclick="zoom(.8)">−</button><button title="复位" onclick="mode(0)">⌂</button><button id=flat onclick="plan=!plan;draw()" style="font-size:15px">2D</button></aside>
 <footer id=filters></footer><div id=hint>拖动旋转　 ·　 滚轮缩放　 ·　 右键平移　 ·　 点击建筑查看详情</div>
-<details><summary>2026 更新 · 模型说明</summary><a href="https://jjc.shiep.edu.cn/23/b7/c351a205751/page.htm" target="_blank">校方航拍</a> · <a href="https://www.shgbc.org/xiangmujijin/202106041032182090.html" target="_blank">建筑实景</a><br>实景色按照片近似绘制，缺少影像处采用同类楼宇示意。右侧可切换蓝图，点「中轴」从正门看向图文中心。<br>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>新楼位置依规划示意，编号仅供检索。其余沿用旧图，未逐栋实测。用电为本地时段模拟，无实时传感器接入。</details>
+<details><summary>2026 更新 · 模型说明</summary><a href="https://jjc.shiep.edu.cn/23/b7/c351a205751/page.htm" target="_blank">校方航拍</a> · <a href="https://www.shgbc.org/xiangmujijin/202106041032182090.html" target="_blank">建筑实景</a><br>实景色按照片近似绘制，缺少影像处采用同类楼宇示意。右侧可切换蓝图，点「中轴」从正门看向图文中心。<br>非官方校园可视化 · 沪城环路 1851 号。<br>底图取自<a href="https://news.shiep.edu.cn/_upload/article/files/0d/cb/3aa3dc414a44bb5271867ed74a99/c04208b1-16bd-4dba-b356-97e351726e08.pdf" target=_blank>校方 2023 年平面图</a>。<br><a href="https://www.shiep.edu.cn/4d/a0/c6407a282016/page.htm" target="_blank">科技楼交付</a> · <a href="https://xxgk.shiep.edu.cn/03/7e/c543a263038/page.htm" target="_blank">三期层数</a> · <a href="https://energy.shiep.edu.cn/51/bd/c6666a283069/page.htm" target="_blank">2026 学院办事地点</a><br>按<a href='https://lgxq.shiep.edu.cn/378/list.htm' target='_blank'>建设总图和三期效果图</a>校准相对位置。楼高、道路和桥位为估计值，编号用于检索。用电为本地时段模拟，无实时传感器接入。</details>
 <script>
 const g=c.getContext('2d'),cats=['全部区域','教学科研','生活服务','体育运动','校门'],B=[],colors=['','#6ddcff','#6cfad1','#96bdff','#ffce75']
 function add(id,n,x,y,w,d,h,k=1){B.push({id,n,x,y,w,d,h,k})}
-add('A0','图文信息中心',660,910,46,35,44.5)
-;[585,630,683].forEach((x,i)=>add('A'+(i+1),'一二三'[i]+'号公共教学楼',x,968,36,25,22))
-add('A6','能机楼',630,853,34,34,24);add('A7','学术交流及学生事务中心',683,852,35,34,20,2);add('A8','二号食堂',729,848,28,24,13,2)
-;[['经外楼',870,875],['数理楼',870,944],['电计楼',817,954],['大学生文化活动中心',774,946],['环化楼',871,808],['B6 · 用途待核',829,790]].forEach(([n,x,y],i)=>add('B'+(i+1),n,x,y,32,33,i===3?19:23,i==3?2:1))
-;[[590,1035],[630,1035],[608,1070],[670,1070],[746,1070],[780,1070],[820,1070],[774,1035],[812,1035]].forEach(([x,y],i)=>add('C'+(i+1),'一二三四五六七八九'[i]+'号学生公寓',x,y,i==2?76:30,y==1070?12:25,26,2))
-add('C10','一号食堂',679,1032,31,27,13,2);add('C11','卫生所',741,1040,12,17,9,2);add('D2','综合体育馆',504,1065,46,25,17,3);add('D3','田径场',523,999,60,94,0,3)
-add('E1','E1 · 用途待核',412,965,23,24,10,2);add('E2','创新创业工程训练中心',417,929,27,31,15);add('E3','能源中心',446,872,20,46,15,2)
-add('科技','电力科技大楼',586,905,46,44,32)
-add('宿10','十号学生公寓',747,780,50,33,52,2)
+const meters=1.86
+add('A0','图文信息中心',660,909,31,31,44.5)
+;[585,632,681].forEach((x,i)=>add('A'+(i+1),'一二三'[i]+'号公共教学楼',x,968,34,30,22))
+add('A6','能机楼',630,853,34,34,23);add('A7','学术交流及学生事务中心',683,852,35,34,19,2);add('A8','二号食堂',729,848,28,24,13,2)
+;[['经外楼',870,875,32,32,21],['数理楼',870,944,32,32,21],['电计楼',817,954,36,37,22],['大学生文化活动中心',774,945,30,29,19],['环化楼',870,808,32,31,22],['留学生及教师宿舍',829,790,30,23,22]].forEach(([n,x,y,w,d,h],i)=>add('B'+(i+1),n,x,y,w,d,h,i==3||i==5?2:1))
+;[[590,1035],[630,1035],[608,1070],[670,1070],[746,1070],[780,1070],[820,1070],[774,1035],[812,1035]].forEach(([x,y],i)=>add('C'+(i+1),'一二三四五六七八九'[i]+'号学生公寓',x,y,i==2?76:30,y==1070?10:30,[22,22,23,39,39,22,22,22,22][i],2))
+add('C10','一号食堂',679,1032,31,27,13,2);add('C11','卫生所',741,1040,12,17,9,2);add('D2','综合体育馆',507,1065,52,25,17,3);add('D3','田径场',520,998,61,95.22,0,3)
+add('D1','室外球场',530,879,43,103,0,3)
+add('E1','西区附属用房',407,965,22,19,9,2);add('E2','创新创业工程训练中心',417,929,27,31,15);add('E3','能源中心',446,872,22,46,15,2)
+add('科技','电力科技大楼',583,881,39,106,34)
+add('宿10','十号学生公寓',724,749,74,9,43,2)
+const routeLines=[
+[[558,1087],[557,816],[557,734]],[[461,939],[610,939],[610,817]],[[557,816],[847,816]],[[605,880],[847,880]],[[610,939],[754,939]],[[557,1008],[847,1008],[847,734]],[[474,939],[474,1081],[557,1081]],[[656,728],[656,880]],[[656,939],[656,1057]],[[620,759],[847,759]],[[557,1057],[847,1057]],[[754,881],[754,1008]],[[795,887],[795,1008]],[[899,765],[899,1009],[847,1009]],[[847,1087],[847,1008]],[[847,845],[898,845]],[[898,978],[847,978]],[[460,917],[435,917],[435,950],[379,950]],[[475,729],[469,789],[464,906],[445,1017],[430,1114],[425,1166]]]
+
 const notes={'科技':'2026 年 9 月 30 日交付 · 图文信息中心西侧。地上 8 层、地下 1 层，设实验平台和智慧教室。','宿10':'2025 年 9 月启用 · 北环路东北片区。三期公寓按两栋 13 层体量绘制。',A6:'能源与机械工程学院 · A320',B1:'经济与管理学院 · A502 ｜ 文科学部 · B410',B2:'数理学院 · A320 ｜ 马克思学院 · B209（a）',B3:'人工智能学部（临港） · B401',B5:'环境与化学工程学院 · A202',D2:'体育学院 · 112A',C10:'旧图 C10 为一号食堂。三期宿舍另设索引。'}
 const alias={B3:'人工智能学部 人工智能学院 电计楼',B5:'环化学院 环境与化学工程学院',B4:'红楼 学生活动中心 大活',C3:"3号宿舍楼 三号宿舍楼 3号公寓 3号楼",A0:'图书馆 图文中心',A1:'一教 1号教学楼 一号教学楼',A2:'二教 2号教学楼 二号教学楼',A3:'三教 3号教学楼 三号教学楼',A7:'学术楼',C10:'一食堂',A8:'二食堂','宿10':'十号公寓 10号公寓 10号学生公寓 10号楼 十号楼 三期宿舍','科技':'三期 科技楼 电科楼'}
-add('P1','体育馆旁近邻宝（旧站）',540,1071,20,10,5,2)
-for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',9,24,5],['P3','C7','快递柜',6,12,2.45]]){
+add('P1','体育馆旁近邻宝（旧站）',543,1071,13,6,4.5,2)
+for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',5.7,15.05,5],['P3','C7','快递柜',7.2,4.2,2.45]]){
  let o=B.find(e=>e.id===dorm)
  add(id,n,o.x+(o.w+w)/2,o.y,w,d,h,2)
  let num=dorm.slice(1)
@@ -34,7 +39,7 @@ for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',9,24,5],['P3','C7','快�
 }
 alias.P1='旧站 快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
 notes.P1='校方确认近邻宝快递服务中心位于体育馆附近，具体入口为示意。<br><a style="color:#75ead4" target="_blank" href="https://www.shiep.edu.cn/3f/16/c6425a278294/page.htm">校方通知 ↗</a>'
-;[758,810,880,939,1008,1058].forEach((y,i)=>{
+;[759,816,880,939,1008,1057].forEach((y,i)=>{
  let id='R'+(i+1)
  add(id,['北侧','北区','二食堂旁','教学区','生活区','南侧'][i]+'桥（示意）',802-(y-690)*110/430,y,28,y===939?13:9,3,2)
  notes[id]='按地图中道路与河道交点推定。桥名为方位描述，实际位置、数量及通行情况待核实。'
@@ -117,9 +122,9 @@ part(9,side*17,28,4,8,'stone')
 for(let j of [-1,1]){part(0,j*12,32,8,22,'frame');part(15,j*12,3,6,21,'glass')}
 part(-12,0,8,16,13,'frame');part(9,0,8,16,21,'frame',8);part(14,0,3,15,8,'stone',7)
 }
-else if(id==='科技'){part(0,0,w,d,6);part(0,15,w,10,17,'frame',6);for(let i of [-15,0,15])part(i,-5,12,34,h,'frame',6)}
+else if(id==='科技'){part(0,0,w,d,6);part(w*.35,0,10,d,17,'frame',6);for(let i of [-33,0,33])part(0,i,32,11,h,'frame',6)}
 else if(id==='B4'){part(0,0,30,27,6,'glass');part(0,0,32,29,17,'red',5);part(0,0,24,20,19,'frame',17)}
-else if(dorm){let twin=d>18
+else if(id==='宿10'){for(let j of [-1,1])part(19*j,0,34,9,h,'dorm')}else if(dorm){let twin=d>18
 for(let i of twin?[-1,1]:[0])part(0,i*d*.31,w,twin?d*.36:d,h,'dorm')
 if(twin)part(0,0,5,d*.36,6,'glass')}
 else if(teach||['B1','B2','B3','B5','A6'].includes(id)){
@@ -151,7 +156,7 @@ else for(let i=0;i<N;i++){let u=dorm&&((j+i)%3===1)?.36:.14;pane((i+u)/N,(i+.84)
 if(dx)pane(0,1,base,h,'#0b223852')
 }
 rect(x,y,w,d,h,red?'#d86844':hall?'#becacf':glass?'#567988':'#deded5','#8b9ba3')
-if(id==='科技'&&h===32)rect(x,y,w-3,d-4,h,'#809852','#acc188')
+if(id==='科技'&&h===34)rect(x,y,w-3,d-4,h,'#809852','#acc188')
 else if((id==='B1'&&h===23||id==='B3'&&type==='frame'&&h>19||teach&&type==='frame'&&y>o.y)){for(let i=-1;i<=1;i++)rect(x+(w<d?i*2:0),y+(w>d?i*2:0),w<d?1.6:w-3,w>d?1.6:d-3,h,'#40597d','#7e97b4')}
 else if(hall){for(let i=-20;i<=20;i+=3)line([[x+i,y-d/2,h],[x+i,y+d/2,h]],'#84979f',.5)}
 else if(type==='dorm'&&id!=='宿10'){for(let j of [-1,1])for(let i=0;i<Math.floor(w/6);i++)rect(x-w/2+3+i*6,y+j*d*.18,5.5,d*.27,h,'#344d73','#6883a5')}
@@ -177,11 +182,9 @@ g.fillStyle=i%2?'#16857d99':'#26bb9b77';g.beginPath();g.arc(...P(x,y),S*(1+rand(
 line([[802,690],[692,1120]],'#10749c',19);line([[660,909],[780,909]],'#10749c',18)
 for(let i=0;i<90;i++){let y=730+rand()*355,x=802-(y-690)*.256+rand()*12-6;line([[x,y],[x+3,y]],'#43d9ff',.5)}
 function road(p,w=7){line(p,'#50859a',w+1);line(p,'#203d52',w);g.setLineDash([4*S,5*S]);line(p,'#9abac9',.45);g.setLineDash([])}
-for(let x of [475,558,656,847,899])road([[x,727],[x,1088]])
-for(let y of [758,810,880,939,1008,1058])road([[y==939?370:477,y],[940,y]],y==939?11:6)
-road([[558,939],[613,939],[633,917],[633,899],[612,881]])
-road([[940,909],[800,909],[800,939]],12)
-for(let i=0;i<6;i++){let x=510+i%3*15,y=893+Math.floor(i/3)*24;rect(x,y,14,23,0,'#176274','#83cac9');rect(x,y,10,19,0,null,'#8fcadc');line([[x-5,y],[x+5,y]],'#87ccd0',.5)}
+for(let p of routeLines)road(p,5)
+for(let j of [-1,1])road([[847,909+10*j],[936,909+10*j]],6)
+for(let i=0;i<12;i++){let x=514+i%4*10,y=886+Math.floor(i/4)*18;rect(x,y,9,17,0,'#206575','#83cac9');rect(x,y,8,15,0,null,'#8fcadc');line([[x-4,y],[x+4,y]],'#87ccd0',.5)}
 if(natural&&view!==1)avenue(road);g.restore()
 road([[235,703],[472,713],[951,713],[958,1189],[230,1189]],15);road([[469,713],[384,882],[276,1189]],13)
 for(let [x] of gates.slice(1))road([[x,1079],[x,1189]],8)
@@ -215,7 +218,7 @@ else if(k===4){
 col='#ffce75'
 for(let j of [-1,1])box(x+(w>d?9*j:0),y+(w>d?0:9*j),5,5,8,col)
 rect(x,y,w,d,9,'#98632c',col);rect(x,y,w-2,d-2,9,col,col)
-}else if(!h){for(let j=0;j<6;j++){let pts=[];for(let r=0;r<64;r++){let l=r*Math.PI/32;pts.push([x+(29-j*1.6)*Math.cos(l),y+(29-j*1.6)*Math.sin(l)+(r<32?17:-17)])}path(pts,j==5?'#136253':'#984859','#ffc1ae',.45)}rect(x,y,31,60,0,null,'#adecd8');line([[x-16,y],[x+16,y]],'#adecd8',.6);box(490,999,6,53,8,col)}
+}else if(id==='D1'){rect(x,y-27,39,47,0,'#136253','#98eacc');line([[x-19,y-27],[x+19,y-27]],'#fff',.55)}else if(!h){for(let j=0;j<6;j++){let pts=[];for(let r=0;r<64;r++){let l=r*Math.PI/32;pts.push([x+(29-j*1.6)*Math.cos(l),y+(29-j*1.6)*Math.sin(l)+(r<32?17:-17)])}path(pts,j==5?'#136253':'#984859','#ffc1ae',.45)}rect(x,y,31,60,0,null,'#adecd8');line([[x-16,y],[x+16,y]],'#adecd8',.6);box(490,999,6,53,8,col)}
 else{
 rect(x,y,w+6,d+5,0,'#071928',col+'70')
 if(natural&&view!==1){architecture(o);if(active)rect(x,y,w+6,d+5,0,null,'#ffdd77')}else if(id=='宿10'){box(x,y-10,46,12,52,col);box(x,y+10,46,12,52,col)}
@@ -236,7 +239,7 @@ function filter(k){if(k===4){mode(0);panel('<strong>校门通行 · 试行时段
 function zoom(f){z=Math.min(7,Math.max(.55,z*f));draw()}
 function panel(s){info.innerHTML='<i onclick="mode(0)">✕</i>'+s}
 function focusOn(o){sel=o;X=o.x;Y=o.y-o.h*.42;z=W<650?5:3.6;filter(0);panel('<strong>'+o.id+' · '+cats[o.k]+'</strong><h3>'+o.n+'</h3>'+(buildingNames[o.id]?'<button id="restore" onclick="inspect3(&quot;'+o.id+'&quot;)">查看建筑还原 ↗</button>':'')+'<p>'+(notes[o.id]||'')+'</p>'+(['C7','C9'].includes(o.id)?'<button onclick="focusOn(sites.'+(o.id==='C7'?'P3':'P2')+')">'+(o.id==='C7'?'东侧快递柜':'东侧新快递站')+' ↗</button>':'')+(o.id[0]==='R'||o.id[0]==='P'?'':feature(o))+(view==1&&o.k!==4?'模拟功率 '+power(o)+' kW<br>':'')+(view==2?'<button onclick="next()">下一站 →</button>':'<button onclick="mode(0)">返回全景 ↗</button>'));q.value=''}
-function next(){focusOn(B.find(o=>o.id==['G1','科技','宿10','A0','A1','D3','D2','C10','B3','A7'][step++%7]))}
+function next(){focusOn(B.find(o=>o.id==['G1','科技','宿10','A0','A1','D3','D2','C10','B3','A7'][step++%10]))}
 function energy(){panel('<strong>模拟用电 · '+hour+':00</strong><h2 id=total></h2><input aria-label="模拟小时" type=range min=0 max=23 value='+hour+' onchange="hour=+this.value;energy()"><p>按建筑体量和时段估算<br>🟢 ≤ 50　🟡 ≤ 110　🔴 > 110 kW</p>');total.textContent=B.reduce((s,o)=>s+power(o),0)+' kW';draw()}
 function mode(i){clearInterval(timer);view=i;document.querySelectorAll('nav button').forEach((e,j)=>e.className=i==j?'on':'');q.value='';reset();filter(0);if(i==1)energy();if(i==2){step=0;next();timer=setInterval(next,5500)}}
 q.onfocus=q.oninput=()=>{clearInterval(timer);let list=B.filter(o=>(o.n+o.id+(notes[o.id]||'')+(alias[o.id]||'')).includes(q.value.trim().toUpperCase()));panel('<strong>校园索引 · '+list.length+'</strong>'+list.map(o=>'<button onclick="focusOn(B['+B.indexOf(o)+'])">'+o.id+'　'+o.n+'</button>').join('')+(list.length?'':'<p>未找到匹配建筑</p>'))}
@@ -257,13 +260,22 @@ tick();setInterval(tick,1000);mode(0)
 #leave{position:absolute;right:3%;top:23px;background:#071b2eea}
 #tour3{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:min(94%,620px);text-align:center;padding:9px 12px;background:#081c2dee;border-radius:14px}
 #tour3 p{font-size:12px;line-height:1.6;margin:5px;color:#c9dde4}#tour3 button{padding:9px 12px}
+#immersive{position:absolute;top:23px;left:3%;border-radius:8px;color:white;background:#071b2eea;font-size:13px}
+#detail.clean #switcher,#detail.clean #leave,#detail.clean #tour3{display:none}
+#detail.clean #immersive{opacity:.34}#detail.clean #immersive:hover{opacity:1}
+@media(max-width:880px){#immersive{left:12px;top:auto;bottom:184px;font-size:11px;padding:7px}#detail.clean #immersive{bottom:14px}}
+@media(max-height:500px){#immersive{bottom:10px;left:1%}}
+#views{display:flex;align-items:center;justify-content:center;gap:4px;margin:7px 0 4px}#views button{background:#113347;color:#99e1d9;border-radius:6px;padding:6px 11px}#views button:hover,#builds button:hover{background:#22625d}
+#tour3{backdrop-filter:blur(9px);border:1px solid #aac8ce45}
+@media(max-width:660px){#views{gap:2px}#views button{padding:6px 5px}#tour3{bottom:10px;width:97%}#tour3 p{font-size:11px}#tour3 p:last-child{display:none}#builds select{font-size:12px}#switcher button{min-width:36px}#leave{right:2%}}
+@media(max-height:540px){#tour3{bottom:4px;padding:3px 4px}#tour3 p{display:none}#views{margin:3px 0}#switcher,#leave{top:5px}#switcher button,#leave,#tour3 button{font-size:12px;padding:6px 8px}}
 #restore{width:100%;color:#67ffe2;border-top:1px solid #305662}
 @media(max-width:660px){#switcher{left:3%;transform:none;top:12px}#switcher button,#tour3 button{padding:7px 5px;font-size:12px;white-space:nowrap}#leave{top:13px;padding:10px;font-size:12px}}
 </style>
 <div id="detail" hidden><canvas id="scene"></canvas>
 <div id="switcher"><button onclick="quality(false)">简化</button><button onclick="quality(true)">还原</button><button onclick="pose(0)">正面</button><button onclick="pose(1)">鸟瞰</button><button id="skyBtn" onclick="lightMode()">夜景</button><button id="snowBtn" onclick="snowMode()">雪景</button></div>
-<button id="leave" onclick="leaveDetail()">返回校园 ×</button>
-<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 高度按照片比例估算 · 未实测部分为推定</p></div></div>
+<button id="immersive" onclick="cleanView()">隐藏面板</button><button id="leave" onclick="leaveDetail()">返回校园 ×</button>
+<div id="tour3"><div id="builds"></div><p id="caption"></p><p>拖动旋转 · 滚轮或双指缩放 · 全校模式右键平移 · H 隐藏面板 · 尺寸估算</p></div></div>
 <script>
 const buildingNames={ALL:'全校三维鸟瞰',...Object.fromEntries(B.map(o=>[o.id,o.n]))},sites=Object.fromEntries(B.map(o=>[o.id,o]))
 let snowy=new URLSearchParams(location.search).has('snow')
@@ -281,25 +293,72 @@ function extraView(){
 }
 let joined=false
 function joinView(){if(extra)extraView();joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
-const survey={ALL:'43 个点位 · 位置和比例按校园图与照片估算',B3:'人工智能学部 · 转角玻璃窗、深色窗框与入口展示屏',B5:'环化楼 · 架空端部、三列高窗与横向连窗',A6:'能机楼 · 广场侧柱廊及玻璃窗带，背面推定',A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥与远处红色廊桥 · 相对位置示意',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
+const survey={ALL:Object.keys(sites).length+' 个点位 · 临港校区外景重建',D1:'室外球场 · 分区及数量参照航拍推定',科技:'电力科技大楼 · 三道横翼、浅色挑檐、空中花园与多层裙房',B3:'人工智能学部 · 转角玻璃窗、深色窗框与入口展示屏',B5:'环化楼 · 架空端部、三列高窗与横向连窗',A6:'能机楼 · 广场侧柱廊及玻璃窗带，背面推定',A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥与远处红色廊桥 · 相对位置示意',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
+let shadowTex,shadowFB,shadowSize=0,blankTex
+function makeShade(){
+ const target=gl.TEXTURE_2D
+ function tex(w){
+ let t=gl.createTexture();gl.bindTexture(target,t)
+ gl.texImage2D(target,0,gl.RGBA,w,w,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+ for(let k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(target,k,gl.NEAREST)
+ for(let k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(target,k,gl.CLAMP_TO_EDGE)
+ return t}
+ gl.disable(gl.DITHER)
+ shadowSize=Math.min(innerWidth<700?1536:3072,gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))
+ blankTex=tex(1);shadowTex=tex(shadowSize)
+ shadowFB=gl.createFramebuffer()
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB)
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,target,shadowTex,0)
+ const depth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,depth)
+ gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,shadowSize,shadowSize)
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth)
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)shadowSize=0
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(target,blankTex)
+}
+function bake(){
+ function set(name,v){gl.uniform1f(gl.getUniformLocation(program,name),v)}
+ set('campus',chosen==='ALL'?1:0);set('texel',shadowSize&&rich?1/shadowSize:0)
+ if(!shadowSize||!rich)return
+ gl.bindTexture(gl.TEXTURE_2D,blankTex);gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB)
+ set('shadows',1);gl.viewport(0,0,shadowSize,shadowSize);gl.clearColor(0,0,0,1)
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,72,amount-72)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,shadowTex);set('shadows',0)
+}
 function initGL(){
  gl=scene.getContext('webgl',{antialias:true,alpha:false})
  if(!gl)return false
  const vs=`attribute vec3 pos,normal;attribute vec2 coord;attribute float mat;
- uniform vec3 eye,right,up,forward;uniform vec2 screen;uniform highp float reflected;
+ uniform vec3 eye,right,up,forward;uniform vec2 screen;uniform highp float reflected;uniform highp float shadows,campus;
  varying vec3 p,n;varying vec2 uv;varying float m;
- void main(){vec3 d=vec3(pos.x,mix(pos.y,.22-pos.y,reflected),pos.z)-eye;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*screen.x,dot(d,up)*screen.y,z*1.0002-.20002,z);p=pos;n=normal;uv=coord;m=mat;}`
+ void main(){vec3 d=vec3(pos.x,mix(pos.y,.22-pos.y,reflected),pos.z)-eye;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*screen.x,dot(d,up)*screen.y,z*1.00044-.44010,z);p=pos;n=normal;uv=coord*mix(1.,7.2941,campus);m=mat;gl_Position.y+=campus*.085*z;
+ if(shadows>.5){
+ vec2 xy=(pos.xz-pos.y*vec2(.8173,.4423)-campus*vec2(-10.,6.))/mix(vec2(76.),vec2(95.,72.),campus);
+ gl_Position=vec4(xy,.95-pos.y*.027,1.);}}`
  const fs=`precision highp float;
- varying vec3 p,n;varying vec2 uv;varying float m;uniform vec3 eye;uniform float dusk;uniform float snow;uniform highp float reflected;uniform vec3 pond;
+ varying vec3 p,n;varying vec2 uv;varying float m;uniform vec3 eye;uniform float dusk;uniform float snow;uniform highp float reflected;uniform highp float shadows,campus;uniform vec3 pond;
+ uniform sampler2D atlas;uniform float texel;
+ float sampleShade(vec2 q,float h){
+ vec2 enc=texture2D(atlas,q).rg;
+ float e=dot(enc,vec2(255.,1.));return smoothstep(.0,.03,e/3.-.2-h);}
+ float shade(vec3 pos,float lam){
+ if(texel<.000001||lam<.001)return 0.;
+ vec2 q=.5+.5*(pos.xz-pos.y*vec2(.8173,.4423)-campus*vec2(-10.,6.))/mix(vec2(76.),vec2(95.,72.),campus);
+ if(max(abs(q.x-.5),abs(q.y-.5))>.499)return 0.;
+ float h=pos.y+mix(.055,.02,campus)+texel*68.*(1.-lam);
+ vec2 t=vec2(.52,.31)*texel;
+ return .25*(sampleShade(q+t,h)+sampleShade(q-t,h)+sampleShade(q+vec2(-t.y,t.x),h)+sampleShade(q+vec2(t.y,-t.x),h));}
  float rand(vec2 a){return fract(sin(dot(mod(a,1000.),vec2(12.9898,78.233)))*43758.5453);}
  float noise(vec2 a){vec2 u=fract(a);u=u*u*(3.-2.*u);vec2 i=floor(a);return mix(mix(rand(i),rand(i+vec2(1,0)),u.x),mix(rand(i+vec2(0,1)),rand(i+1.),u.x),u.y);}
  float seam(vec2 f,float w){vec2 a=fract(f);return step(min(min(a.x,a.y),min(1.-a.x,1.-a.y)),w);}
  void main(){
+ if(shadows>.5){
+ if(abs(m-10.)<.45||abs(m-32.)<.45||p.y<.001)discard;
+ float h=clamp((p.y+.2)*3.,0.,254.99);gl_FragColor=vec4(floor(h)/255.,fract(h),0.,1.);return;}
  if(reflected>.5 && (p.y<.12||abs(m-5.)<.45||abs(m-12.)<.45||abs(m-10.)<.45))discard;
  
- vec3 d=normalize(p-eye);vec3 light=normalize(vec3(-.48,.86,.43));
+ vec3 d=normalize(p-eye);vec3 light=normalize(vec3(.85,1.04,.46));
  float lam=max(dot(n,light),0.);vec3 col=vec3(.85,.825,.765);
  if(m<.5){
  float grain=rand(floor(uv*64.))*.04;
@@ -321,14 +380,33 @@ function initGL(){
  if(q.y<27.&&q.x<33.||q.x<5.)col=vec3(.66,.65,.62)+l*.45-.09*seam(p.xz/1.6,.012);
  if(q.y>30.&&q.y<38.)col=vec3(.27,.28,.29)+l;
  if(abs(q.y-34.)<.075&&mod(q.x,5.)<2.5)col=vec3(.95);
- float shadow=smoothstep(0.,3.,length(max(q-vec2(25.,18.),0.)));col*=mix(.54,1.,shadow);
+ if(texel<.000001){float shadow=smoothstep(0.,3.,length(max(q-vec2(25.,18.),0.)));col*=mix(.54,1.,shadow);
  float shadeX=smoothstep(30.,30.5,abs(p.x-5.5));
  col*=.69+.31*max(shadeX,smoothstep(23.,23.5,abs(p.z+5.)));
  float treex=mod(abs(p.x)-2.,7.8)-3.9;
- col*=.67+.33*smoothstep(1.3,2.6,length(vec2(treex,q.y-24.7))+.4*noise(q*4.));
+ col*=.67+.33*smoothstep(1.3,2.6,length(vec2(treex,q.y-24.7))+.4*noise(q*4.));}
  }else if(m<6.5){col=vec3(.73,.74,.72);}
  else if(m<7.5){col=vec3(.22,.30,.135)+noise(uv*3.)*.15;}
  else if(m<8.5){col=vec3(.32,.26,.195);}
+ else if(m>33.5){col=vec3(0.980,0.757,0.200);}
+ else if(m>32.5){col=vec3(1.000,0.945,0.729);}
+ else if(m>31.5){col=vec3(0.718,0.769,0.796);}
+ else if(m>30.5){col=vec3(0.204,0.227,0.259);}
+ else if(m>29.5){col=vec3(0.463,0.482,0.506)-.055*seam(uv*vec2(2.,2.4),.014);}
+ else if(m>28.5){col=vec3(0.761,0.745,0.702);}
+ else if(m>27.5){col=vec3(0.824,0.533,0.392);}
+ else if(m>26.5){col=vec3(0.263,0.557,0.588);}
+ else if(m>25.5){col=vec3(0.600,0.212,0.306);}
+ else if(m>24.5){col=vec3(0.518,0.216,0.208);}
+ else if(m>23.5){col=vec3(0.773,0.322,0.251);}
+ else if(m>22.5){col=vec3(0.635,0.675,0.298)+.052*noise(uv*6.);}
+ else if(m>21.5){col=vec3(0.361,0.541,0.227)+.047*noise(uv*6.);}
+ else if(m>20.5){col=vec3(0.196,0.412,0.259)+.046*noise(uv*6.);}
+ else if(m>19.5){col=vec3(0.400,0.580,0.310)+.08*(noise(uv*1.7)-.5);}
+ else if(m>18.5){col=vec3(0.541,0.655,0.392)+.11*(noise(uv*1.4)-.5);}
+ else if(m>17.5){col=vec3(0.392,0.427,0.459)+.035*(rand(floor(uv*89.))-.5);}
+ else if(m>16.5){col=vec3(0.808,0.796,0.753)-.059*seam(uv*3.7,.014)+.025*noise(uv*8.);}
+ else if(m>15.5){col=vec3(1.000,0.945,0.702);}
  else if(m>14.5){col=vec3(.99,.98,.95);}else if(m>13.5){col=vec3(.86,.114,.054);}else if(m>12.5){col=vec3(.02,.36,.73);}else if(m>11.5){col=vec3(.09,.42,.54)+noise(uv*vec2(1.,9.))*.09;}else if(m>10.5){col=vec3(.68,.325,.245)+.045*rand(floor(uv*vec2(2.,.74)))-.09*seam(uv*vec2(2.,.74),.018);}else if(m<9.5){col=vec3(.13,.15,.16);}
  else{
  float k=clamp(d.y*2.+.05,0.,1.);vec3 cloud=mix(vec3(.88,.92,.94),vec3(.24,.54,.82),sqrt(k));
@@ -336,10 +414,11 @@ function initGL(){
  float e=.55*noise(v)+.28*noise(v*3.)+.17*noise(v*9.);
  vec3 skyColor=mix(cloud,vec3(.99,.98,.96),smoothstep(.52,.8,e)*.63*smoothstep(.03,.16,d.y));
  gl_FragColor=vec4(mix(skyColor,mix(vec3(.025,.046,.13),vec3(.55,.31,.37),exp(-max(0.,d.y)*9.)),dusk),1.);return;}
- col*=vec3(.73,.78,.85)+vec3(.39,.34,.27)*lam;
- if(m<1.5&&abs(n.y)<.1)col*=.74+.26*smoothstep(0.,.95,mod(p.y,4.));col*=.85+.15*smoothstep(0.,2.4,p.y+.4);
- if(m>4.5&&m<5.5)col=mix(col,vec3(.74,.81,.83),smoothstep(50.,190.,length(p.xz)));
- col=mix(col,vec3(.84,.89,.93),smoothstep(165.,580.,distance(eye,p))*.95);
+ col*=vec3(.734,.778,.831)+vec3(.49,.44,.364)*lam;
+ col*=mix(vec3(1.),vec3(.59,.667,.737),shade(p,lam)*(1.-dusk*.8));
+ if(m<1.5&&abs(n.y)<.1){float level=p.y*mix(1.,7.294,campus);col*=.80+.20*smoothstep(0.,.95,mod(level,4.));col*=.85+.15*smoothstep(0.,2.4,level+.4);}
+ if(abs(m-32.)<.45)col=mix(vec3(.76,.816,.838),vec3(.93,.95,.96),smoothstep(40.,160.,length(p.xz)));if(m>4.5&&m<5.5)col=mix(col,vec3(.74,.81,.83),smoothstep(50.,190.,length(p.xz)));
+ col=mix(col,vec3(.84,.89,.93),smoothstep(165.,580.,distance(eye,p))*.89*mix(1.,.32,campus));
  if(snow>.5 && n.y>.75 && abs(m-12.)>.5 && abs(m-1.)>.5){
  float cover=smoothstep(.15,.57,noise(p.xz*.53)+.2*noise(p.xz*3.));
  col=mix(col,vec3(.90,.94,.98),cover*(abs(m-5.)<.5?.64:.94));
@@ -350,14 +429,34 @@ function initGL(){
  float litPane=step(.46,rand(floor(uv/vec2(2.8,3.9))));
  col+=litPane*vec3(.89,.675,.39)*(1.-.83*seam(uv/vec2(1.4,1.95),.025));}
  if(abs(m-11.)<.4)col+=vec3(.49,.082,.019)*exp(-p.y*.068);
+ if(campus>.5){
+ vec2 k=p.xz/.255+vec2(665.,910.);
+ vec2 al=vec2(mod(k.x-695.+3.38,6.76)-3.38,abs(k.y-909.)-12.5);
+ float inside=step(691.,k.x)*step(k.x,847.)*max(step(k.x,717.),step(768.,k.x));
+ float surf=1.-smoothstep(.01,.47,p.y);
+ float halo=exp(-dot(al,al)*.32)*inside;
+ vec2 house=vec2(mod(k.x-564.+7.32,14.63)-7.32,k.y-1013.);
+ halo+=exp(-dot(house,house)*.16)*step(561.,k.x)*step(k.x,845.);
+ vec2 road=vec2(min(abs(k.x-551.7),abs(k.x-853.)),mod(k.y-823.+7.45,14.9)-7.45);
+ halo+=exp(-dot(road,road)*.14)*step(818.,k.y);
+ col+=vec3(.91,.59,.22)*surf*halo;
+ if(abs(m-12.)<.4){
+ float ripple=noise(p.xz*vec2(1.2,32.));
+ float shine=noise(vec2(p.z*3.+ripple*.53,2.2));
+ float cue=(1.-smoothstep(7.,45.,abs(k.x-703.)))*step(abs(k.y-909.),12.);
+ col+=vec3(1.,.67,.29)*pow(shine,2.7)*cue*(.41+.58*ripple);
+ }}
  if(abs(m-12.)<.4)col+=vec3(.22,.147,.064)*pow(noise(p.xz*vec2(.32,3.)),3.);
- if(m>15.5)col=vec3(1.,.85,.46);
+ if(abs(m-16.)<.45)col=vec3(1.,.85,.46);
  }
  if(reflected>.5){
  vec3 hit=mix(eye,vec3(p.x,.22-p.y,p.z),(eye.y-.11)/max(.001,eye.y+p.y-.22));
  if(abs(hit.x)>pond.z||abs(hit.z-pond.x)>pond.y)discard;
  col=mix(col,vec3(.08,.17,.25),.24+.44*noise(hit.xz*vec2(1.5,17.)));
  }
+ if(abs(m-32.)<.5){
+ float fog=smoothstep(135.,400.,length(p.xz));
+ col=mix(col,mix(vec3(.87,.92,.95),vec3(.55,.31,.37),dusk),fog);}
  gl_FragColor=vec4(col,1.);}`
  program=gl.createProgram()
  for(const [kind,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
@@ -368,8 +467,9 @@ function initGL(){
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
  for(let [name,count,off] of [['pos',3,0],['normal',3,3],['coord',2,6],['mat',1,8]]){
  let i=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,36,off*4)}
- return true
+ makeShade();return true
 }
+
 function rebuild(partial=false){
  let data=[],B=chosen==='B3',A=chosen==='A1',C=chosen==='A3'
  function lettering(label,x,y,z,h,side,m){
@@ -385,7 +485,7 @@ function rebuild(partial=false){
  }
  }
  function quad(a,b,c,d,n,m){
- for(let v of [a,b,c,a,c,d])data.push(...v,...n,n[0]?v[2]:v[0],n[1]?v[2]:v[1],m)}
+ for(let v of [a,b,c,a,c,d])data.push(v[0],v[1],v[2],n[0],n[1],n[2],n[0]?v[2]:v[0],n[1]?v[2]:v[1],m)}
  function block(x,y,z,w,h,l,m=0){
  let L=x-w/2,R=x+w/2,F=z+l/2,K=z-l/2,H=y+h
  for(let j of [-1,1]){
@@ -394,7 +494,7 @@ function rebuild(partial=false){
  quad([e,y,K],[e,y,F],[e,H,F],[e,H,K],[j,0,0],m)}
  quad([L,H,K],[R,H,K],[R,H,F],[L,H,F],[0,1,0],m)
  quad([L,y,K],[R,y,K],[R,y,F],[L,y,F],[0,-1,0],m)}
- block(0,-260,0,580,520,580,10);block(0,-.2,0,490,.2,490,5)
+ block(0,-430,0,880,860,880,10);block(0,chosen==='ALL'?-1:-.2,0,820,.2,820,chosen==='ALL'?32:5)
  function wing(x,z,w,l,h,base=0,pv=false){
  block(x,base,z,w,h-base,l,rich?0:6)
  for(let side of [-1,1])for(let turn of [0,1]){
@@ -428,93 +528,340 @@ function rebuild(partial=false){
  }
  const id=chosen,o=sites[id],pair=[-1,1]
  if(id==='ALL'){
- const u=.255,X=x=>(x-665)*u,Z=z=>(z-910)*u
- function slab(x,z,w,d,y,m,h=.015){block(X(x),y,Z(z),w*u,h,d*u,m)}
+ const u=.255,V=u/meters,X=x=>(x-665)*u,Z=z=>(z-910)*u,items=Object.values(sites),tau=2*Math.PI
+ let state=79673,rnd=()=>((state=state*16807%2147483647)/2147483647)
+ const chunks=[],idx=[],up=[0,1,0]
+ function mark(name){if(data.length){chunks.push(new Float32Array(data));data=[]}idx.push([name,chunks.length])}
+ function vec(x,z,h){return [X(x),h*V,Z(z)]}
+ function slab(x,z,w,d,y,m,h=.015){block(X(x),y*V,Z(z),w*u,h*V,d*u,m)}
+ function flat(x,z,w,d,y,m){y+=.0021*Math.sin(x*.847+z*.919+w*.44);quad(vec(x-w/2,z-d/2,y),vec(x+w/2,z-d/2,y),vec(x+w/2,z+d/2,y),vec(x-w/2,z+d/2,y),up,m)}
  function strip(x,z,a,b,w,y,m){
- let l=Math.hypot(a-x,b-z),dx=(b-z)*w/l/2,dz=(x-a)*w/l/2
- quad([X(x-dx),y,Z(z-dz)],[X(x+dx),y,Z(z+dz)],[X(a+dx),y,Z(b+dz)],[X(a-dx),y,Z(b-dz)],[0,1,0],m)
+ let l=Math.hypot(a-x,b-z)||1,dx=(b-z)*w/l/2,dz=(x-a)*w/l/2
+ y+=.004*Math.sin(x*.883+z*.441+a+b*.39)
+ quad(vec(x-dx,z-dz,y),vec(x+dx,z+dz,y),vec(a+dx,b+dz,y),vec(a-dx,b-dz,y),up,m)}
+ function oval(x,z,w,d,h,m,N=36){let p=i=>vec(x+w*Math.sin(i*tau/N),z+d*Math.cos(i*tau/N),h);for(let i=0;i<N;i+=2)quad(vec(x,z,h),p(i),p(i+1),p(i+2),up,m)}
+ function curve(P,w,h,m){for(let i=1;i<P.length;i++)strip(...P[i-1],...P[i],w,h,m)}
+ function signboard(s,x,z,h,k,m){
+ let st=data.length;lettering(s,0,h,0,k,1,m)
+ for(let i=st;i<data.length;i+=9){let l=data[i];data[i]=X(x);data[i+1]*=V;data[i+2]=Z(z)-l*V;data[i+3]=1;data[i+5]=0}
  }
- slab(673,906,578,369,.01,7)
- for(let x of [475,558,656,847,899,950])strip(x,718,x,1093,7,.06,4)
- for(let z of [758,810,880,939,1008,1058])strip(405,z,944,z,z===939?10:6,.066,4)
- slab(805,909,255,43,.07,6)
- strip(802,690,692,1120,17,.093,12)
- slab(730,909,89,16,.095,12)
- for(let j of pair){
- strip(768,909+j*17,948,909+j*10,6,.1,2)
- strip(678,909+j*20,765,909+j*20,4,.12,4)
- }
- for(let i=0;i<7;i++)slab(786+i*20,909,16,12,.095,7)
- slab(656.5,980,17,5,.99,0,.4)
- slab(656.5,979,17,4,1.51,1,.7)
- slab(656.5,979,17,4,2.21,6,.08)
- for(let x of [651,662])slab(x,980,1.25,4,.1,0,1)
- for(let j of pair)for(let i=0;i<29;i++)slab(770+6*i,909+j*(17-7*(2+6*i)/180),2,.33,.114,6)
- for(let x of [558,847])strip(x,1070,x,1120,8,.08,4)
- for(let j of pair)for(let i=0;i<40;i++){
- let p=k=>[750+2.15*k,993+j*(6+2.1*Math.sin(.4*k))]
- strip(...p(i),...p(i+1),2.3,.11,11)
- }
- function tree(x,z,k){
- let y=.87+.18*Math.cos(k*3),r=.55+.19*Math.sin(k)
- block(X(x),0,Z(z),.095,y,.095,8)
- for(let j=0;j<3;j++)for(let i=0;i<7;i++){
- let pt=(a,b)=>[X(x)+r*Math.sin(b*Math.PI/3)*Math.cos(a*.898),y+r*(b-1.5)*.87,Z(z)+r*Math.sin(b*Math.PI/3)*Math.sin(a*.898)]
- quad(pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),[.7*Math.cos(i*.898),j*.65-.5,.7*Math.sin(i*.898)],7)
+ function road(P,w){
+ curve(P,w+2.5,.122,17);curve(P,w,.149,18)
+ for(let i=1;i<P.length;i++){
+ let [x,z]=P[i-1],[a,b]=P[i],l=Math.hypot(a-x,b-z),dx=(a-x)/l,dz=(b-z)/l
+ for(let j of pair){let o=j*(w/2-.36);strip(x-dz*o,z+dx*o,a-dz*o,b+dx*o,.083,.173,6)}
+ for(let t=1;t<l-1.8;t+=4.4)strip(x+dx*t,z+dz*t,x+dx*(t+1.7),z+dz*(t+1.7),.095,.18,15)
  }}
+ function crosswalk(x,z,t=0){for(let j=-6;j<=6;j++)flat(x+(t?0:j*.51),z+(t?j*.51:0),t?2.65:.27,t?.27:2.65,.207,15)}
+ mark('地形 · 校界与底座')
+ let edge=[[475,725],[924,725],[938,1087],[455,1087],[432,1167],[288,1167],[394,884]]
+ for(let i=0;i<edge.length;i++){
+ let a=edge[i],b=edge[(i+1)%edge.length],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)
+ quad(vec(462,1051,0),vec(...a,0),vec(...b,0),vec(462,1051,0),up,19)
+ quad(vec(...a,-3.5),vec(...a,0),vec(...b,0),vec(...b,-3.5),[dz/L,0,-dx/L],29)
+ quad(vec(462,1051,-3.5),vec(...a,-3.5),vec(...b,-3.5),vec(462,1051,-3.5),[0,-1,0],30)
+ strip(...a,...b,1.25,.061,21)}
+ mark('铺装 · 建筑前场与步道')
+ for(let {x,y:z,w,d,id:k} of items){
+ if(/^[RGP]|^D[13]$/.test(k))continue
+ flat(x,z,w+4.2,d+4,.054,17)
+ if(/^A[1-3]$|^B[1235]$|A6|A7/.test(k)){
+ flat(x,z,w*.4,d*.39,.065,19);flat(x,z,2,d+15,.078,17);flat(x,z,w+10,1.95,.075,17)}
+ if(/^C[1289]$/.test(k))flat(x,z,w*.78,9,.064,20)}
+ for(let [x,z,w,d] of [[647,987,122,9],[655,996,10,19],[580,1016,22,5],[713,865,54,3],[615,907,7,52],[609,965,4,51],[604,841,4,51],[539,941,35,7],[837,935,3,143],[854,910,6,100],[782,1016,135,3],[812,1053,72,3],[614,1024,4,57],[727,761,87,13],[790,781,11,95],[746,970,3,54],[442,917,47,6],[468,948,33,5],[429,953,5,30],[593,1081,79,4],[832,1035,13,26]])flat(x,z,w,d,.083,17)
+ for(let [a,b,c,d] of [[345,1110,415,1144],[405,993,373,1121],[388,1069,431,1091],[402,1004,444,964],[383,1084,331,1123],[387,1068,380,1022],[547,777,486,784],[676,800,716,772],[668,767,732,802],[719,780,766,797],[805,861,839,863],[856,1037,913,1072],[870,1070,891,1013],[803,848,834,826]])strip(a,b,c,d,1.75,.074,17)
+ for(let [x,z] of [[381,1085],[406,998],[704,783],[877,1050],[519,780],[817,849]]){oval(x,z,6,6,.083,17);oval(x,z,4,4,.104,21);oval(x,z,2.7,2.7,.113,20)}
+ mark('道路 · 校园环路与人行横道')
+ for(let p of routeLines)road(p,p[0][0]===475?7.35:5.45)
+ for(let x of [558,656,748,797,847])crosswalk(x,1008)
+ for(let x of [610,656,807,850])crosswalk(x,816)
+ for(let x of [557,636,673,755,847])crosswalk(x,939,1)
+ for(let z of [1013,1053,1078])crosswalk(847,z)
+ function river(z){return 802-(z-690)*110/430}
+ mark('水系 · 河道与景观水院')
+ for(let j of pair)for(let [k,w,h,m] of [[13,2,.093,27],[10.3,2,.11,17],[9.3,.38,.165,6]])strip(river(726)+j*k,726,river(1086)+j*k,1086,w,h,m)
+ strip(river(727),727,river(1085),1085,17.4,.19,12)
+ flat(741,909,71,23,.194,12)
+ mark('中轴 · 水庭台阶与几何草坪')
+ flat(793,909,234,42,.095,17);flat(705,909,67,47,.112,17)
  for(let j of pair){
- for(let k=0;k<29;k++){
- let x=688+k*8
- if(Math.abs(x-746)>13)tree(x,909+j*14,k)
- if(k%2===0)block(X(x),.1,Z(909+j*12),.076,.62,.076,16)
+ let dy=909+j*18
+ for(let i=0;i<6;i++){
+ let x=693+i*5.1
+ for(let k=0;k<6;k++)flat(x,909+j*(11.8+k*1.43),4.9,1.37,.126+k*.006,i%2?20:19)
+ for(let k=0;k<3;k++)flat(x-2.35+.18*k,909+j*15,.14,8.4,.185,6)}
+ if(j>0)for(let i=0;i<4;i++)slab(681+i*.81,909,.83,24,.105,29,.72-i*.15)
+ if(j>0)for(let x of [706,776])for(let k=0;k<5;k++)slab(x+(x===706?-1:1)*k*.46,909,.45,21,.11,29,.18+.085*k)
+ for(let z of [896.95,921.05]){
+ let start=j===1?river(z)+9.3:706,end=j===1?776:river(z)-9.3
+ strip(start,z,end,z,.86,.217,6)
+ for(let i=start;i<end;i+=2.6)slab(i,z,.13,.13,.178,2,1.02)
+ strip(start,z,end,z,.062,1.113,2)}
+ flat(779,dy,15,3.9,.124,20);flat(813,dy,47,3.8,.124,19)
+ for(let x of [788,798,808,818,828])flat(x,dy,1.1,4.1,.147,17)
+ road([[844,909+j*11],[926,909+j*11],[935,909+j*9.5]],6)
+ flat(930,909+j*16.5,14,4,.119,17)
+ for(let i=0;i<23;i++){
+ let x=695+i*6.76;if(x>715&&x<771)continue
+ slab(x,909+j*12.5,.16,.16,.12,2,2.18);slab(x,909+j*12.5,.21,.21,2.24,16,.62)}
+ for(let x of [786,798,810,822])for(let k=-1;k<2;k++)slab(x+k*3.35,909+j*19.7,3.18,1.03,.134,21,.32)
+ for(let x of [788,805,822,870,887,905])slab(x,909+j*14.58,10,.6,.162,20,.31)
+ flat(830,909+j*15,8,4.4,.18,12)}
+ for(let i=0;i<4;i++){
+ let x=781+i*11.2;flat(x,909,10.1,16.4,.15,i%2?20:19)
+ for(let j of pair)strip(x-4.95,909+8.15*j,x+4.98,909+5.22*j,.39,.174,17)}
+ oval(831,909,8.3,9,.18,21);oval(831,909,7.4,8.2,.2,26);oval(831,909,6.62,7.27,.22,19)
+ for(let i=0;i<10;i++)slab(831,909,2.3-i*.07,8.7-i*i*.052,.23+i*.22,4,.23)
+ signboard('务实致用　明理致远',832.22,909,1.03,1.14,25)
+ flat(886,909,60,13,.187,19)
+ for(let j of pair){
+ let P=Array.from({length:36},(_,k)=>[858+1.56*k,909+j*(3+.93*Math.sin(k*.245)+.95*Math.cos(k*.38))])
+ curve(P,1.2,.217,21);curve(P,.37,.225,26)}
+ oval(860,909,6.5,6.5,.2,19);oval(860,909,4.7,4.7,.23,21);oval(860,909,3.3,3.3,.24,19)
+ for(let x of [858,890,920])for(let j of pair)crosswalk(x,909+j*11,1)
+ // 石材铺地、跌级草坪与水际驳岸
+ for(let j of pair){
+ for(let k=0;k<6;k++){
+ let X=691.4+k*5.27
+ for(let s=0;s<7;s++)slab(X,909+j*(12.2+s*1.365),4.39,1.375,.121,s===0?29:(k%2?20:19),.24+s*.202)
+ for(let s=0;s<11;s++)slab(X+2.61,909+j*(11.99+s*.861),.87,.88,.12,29,.16+s*.124)
+ for(let s of [-1,1])slab(X+2.626*s,909+j*21.5,.98,1.45,.124,29,1.41)}
+ slab(706,909+j*21.8,34.7,1.27,.143,17,1.38)
+ for(let x=706;x<=776;x+=1.25){
+ if(Math.abs(x-river(909+j*12.1))<9.41)continue
+ slab(x,909+j*11.82,1.243,.84,.145,29,.2)}
+ for(let x of [709.7,716.5,759,769.5])slab(x,909+j*10.26,5.9,.76,.176,6,.17)
+ for(let x of [687,695,703,714,765,783,796,812,822]){
+ let z=909+j*13.15
+ if(x>711&&x<757)continue
+ slab(x,z,.22,.22,.15,2,2.55);slab(x,z,.25,.25,.75,16,1.38)}
+ for(let i=0;i<17;i++){
+ let x=790+i*2.68,z=909+j*7.79
+ slab(x,z,2.15,.61,.154,21,.39)}
+ for(let x of [693,704,785,800,815]){
+ let z=909+j*23.85
+ slab(x,z,5.3,1.03,.13,4,.71);slab(x,z,5.19,.94,.84,21,.53)}
  }
- for(let i=0;i<43;i++)tree(484+10*i,1008+j*5,i)
- for(let i=0;i<26;i++)tree(804-3.2*i+j*12,747+i*12,i+2)
+ for(let x of [705.4,776.23]){
+ for(let k=0;k<18;k++)slab(x,899+k*1.18,.66,1.173,.12,6,.31)
+ for(let j of pair){
+ let X=x+(x<720?3:-3),Z=909+j*6.8
+ slab(X,Z,5.23,6.5,.18,21,.065)
+ if(rich)for(let i=0;i<65;i++){
+ let a=X+2.42*Math.cos(i*.95428)*Math.sin(i*.71),b=Z+2.86*Math.sin(i*6.785)
+ let Y=.43+.37*Math.sin(9.92*i)**2
+ for(let k=-1;k<=1;k++)quad(vec(a-.036,b,.232),vec(a+.036,b,.232),vec(a+.16*k,b+.14,Y),vec(a+.16*k,b+.14,Y),[0,.43,1],i%3===1?23:7)}
+ }}
+ for(let i=0;i<11;i++)slab(682.5+i*.41,909,.419,19.8,.13,29,.176*(11-i))
+ for(let j of pair){
+ for(let i=0;i<5;i++)slab(682.5+i*.61,909+j*12,.615,3.4,.16,19,.5*(5-i))
+ for(let k=-2;k<=2;k++)slab(688,909+k*4.3,.16,.16,.13,31,1.06)
+ for(let x of [688,694.5,701])for(let i=-5;i<=5;i++)flat(x,909+i*1.99,6.4,1.951,.132+(j+1)*.002,17)
  }
- for(let i=0;i<16;i++)tree(753+5*i,990+3*Math.cos(i),i)
- const ranges=[]
- for(let bld of Object.values(sites)){
+ for(let i=0;i<21;i++)strip(685,898.5+i,704,898.5+i,.027,.157,4)
+ for(let i=0;i<19;i++)strip(685+i,898.5,685+i,919.5,.022,.157,4)
+ // 主轴两旁行道树与健身步道
+ for(let j of pair)for(let z of [881,938]){
+ if(j===-1)continue
+ for(let x=700;x<810;x+=5.3){
+ if(Math.abs(x-river(z))<17)continue
+ slab(x,z+(z<900?5:-4),2.8,.59,.182,21,.62)}}
+
+
+ mark('生活区 · 曲线花园与滨河跑道')
+ for(let j of pair){
+ let P=Array.from({length:75},(_,i)=>[750+i*1.21,992+j*(6.35+2.22*Math.sin(i*.36)+.9*Math.cos(i*.46))])
+ curve(P,2.8,.124,17);curve(P,1.87,.151,24)
+ for(let i=0;i<72;i+=5)oval(...P[i],.94,.94,.153,24,12)}
+ for(let i=0;i<2;i++){oval(778+i*28,992,9,2.5,.11,20);oval(778+i*28,992,4,2,.14,19)}
+ mark('公共教学楼 · 中庭及双塔连廊')
+ for(let x of [608.4,656.5]){
+ for(let [y,m,h,w,z] of [[4.35,0,1.21,6,980],[5.56,1,3.11,5.5,980],[8.67,0,.5,6,980],[5.08,0,.49,3.8,962],[9.05,6,.6,3.8,962]])slab(x,z,16,w,y,m,h)
+ for(let j of pair)for(let z of [979,962])slab(x+j*5,z,.78,2.4,.18,0,9)
+ for(let k=-8;k<=8;k++)slab(x+k*.85,982.78,.048,.13,5.53,2,3.1)}
+ mark('生态能源 · 风力发电装置')
+ for(let i=0;i<10;i++){
+ let a=tau*i/10,p=(a,y,w)=>vec(478+w*Math.cos(a),805+w*Math.sin(a),y)
+ quad(p(a,0,.58),p(a+.62832,0,.58),p(a+.62832,31,.26),p(a,31,.26),[Math.cos(a),0,Math.sin(a)],6)}
+ slab(478,805,2.5,.85,30.6,6,1.3)
+ for(let j=0;j<3;j++){
+ let a=tau*j/3+.18,p=(l,w)=>vec(479.3,805+(Math.cos(a)*l+Math.sin(a)*w)/meters,31+Math.sin(a)*l-Math.cos(a)*w)
+ quad(p(0,.13),p(3.4,1.4),p(13,.4),p(4.4,-.51),[1,0,0],15)}
+ mark('景观 · 路灯、座椅与停车位')
+ if(rich){
+ for(let [x0,z0,x1,z1] of [[551.7,818,551.7,1080],[853,823,853,1079],[564,1013,842,1013],[564,810,735,810],[663,819,750,819],[780,874,840,874],[606,885,717,885],[625,934,711,934]]){
+ let n=Math.ceil(Math.hypot(x1-x0,z1-z0)/15)
+ for(let i=0;i<=n;i++){
+ let x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n
+ if(Math.abs(x-river(z))<11||items.some(b=>Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.y)<b.d/2))continue
+ slab(x,z,.1,.1,.14,2,4.6);slab(x,z,.22,.22,4.65,16,.67)}}
+ for(let x of [690,707,781,793,805,817])for(let j of pair){
+ let z=909+j*10;slab(x,z,1.8,.35,.44,8,.13);for(let k of pair)slab(x+k*.72,z,.1,.32,.09,2,.36)}
+ for(let [x,z,n] of [[912,846,19],[910,947,20],[576,785,14],[382,949,10],[592,751,18],[792,767,11],[662,1050,9]]){
+ flat(x,z,7.1,n*1.65,.107,18)
+ for(let i=0;i<n;i++){
+ let a=z-n*.825+i*1.65;flat(x-1.7,a,3,.064,.122,6)
+ if(rnd()>.35){slab(x-1.73,a+.8,2.4,1.1,.11,rnd()>.42?6:2,.81);slab(x-1.75,a+.8,1.45,1,.91,1,.53)}}}}
+ // 生活区路缘、柜前广场、取件小车及单车
+ flat(839.1,1070,9.86,12.56,.111,17);flat(837.89,1035,12.02,21.5,.112,17)
+ for(let [x,z,len] of [[837.73,1035,29.42],[844,1070,14.3]]){
+ strip(x-2.31,z-len*.5,x-2.31,z+len*.5,.32,.144,29)
+ strip(x,z-len*.5,x,z+len*.5,4.17,.151,18)
+ for(let i=-len*.5;i<len*.5;i+=3.1)flat(x,z+i,.067,1.41,.171,15)
+ for(let j of pair)strip(x+1.96*j,z-len/2,x+1.96*j,z+len/2,.065,.169,6)}
+ if(rich){
+ for(let j of pair){
+ for(let k=0;k<5;k++){
+ let z=1035+(6.15+k*.8)*j
+ slab(834.19,z,1.48,.765,.116,31,.51)
+ slab(834.19,z,1.32,.738,.621,21,.43)
+ for(let i=0;i<3;i++)slab(833.81+i*.36,z,.33,.65,.996,(i+k)%2?22:7,.21+.22*Math.sin(k+i)**2)
+ }
+ for(let z of [1065,1075]){slab(838+j*1.36,z,2.67,.61,.112,0,.47);slab(838+j*1.36,z,2.63,.55,.58,21,.43)}}
+ for(let i=0;i<=13;i++)strip(836.62,1065.6+i*.67,840.8,1065.6+i*.67,.013,.128,4)
+ for(let i=0;i<5;i++)strip(834.44,1024+i*5.4,835.37,1024+i*5.4,.059,.149,6)
+ for(let i=0;i<5;i++)slab(835.33,1025.85+i*4.5,.07,.07,.13,2,.81)
+ function bike(x,z,paint){
+ let p=(t,y,l=0)=>vec(x+t/meters,z+l/meters,y+.16)
+ function bar(a,b,c,d,w,m){
+ let q=Math.hypot(c-a,d-b),u=(d-b)*w/q,v=(a-c)*w/q
+ quad(p(a-u,b-v),p(a+u,b+v),p(c+u,d+v),p(c-u,d-v),[0,0,1],m)
+ quad(p(a,b,-w),p(a,b,w),p(c,d,w),p(c,d,-w),[0,1,0],m)}
+ for(let j of pair)for(let i=0;i<18;i++){
+ let c=(q,r)=>p(.54*j+r*Math.cos(q*tau/18),.34+r*Math.sin(q*tau/18))
+ quad(c(i,.332),c(i,.304),c(i+1,.304),c(i+1,.332),[0,0,1],9)
+ if(i%2===0)quad(c(i,.323),c(i+.12,.323),c(i,.01),c(i,.01),[0,0,1],30)}
+ for(let args of [[-.54,.33,-.26,.74],[-.54,.33,.06,.29],[.06,.29,-.33,.86],[.06,.29,.344,.62],[.54,.34,.31,1.01],[-.26,.71,.37,.67]])bar(...args,.023,paint)
+ slab(x-.17,z,.172,.102,1.009,9,.043);slab(x+.166,z,.035,.31,1.165,31,.033)
+ slab(x+.296,z,.18,.152,.91,paint,.24);slab(x+.296,z,.143,.128,1.151,8,.009)}
+ for(let i=0;i<7;i++)bike(834.39+Math.sin(i)*.117,1044.5+.48*i,i===2?2:34)
+ for(let i=0;i<6;i++)bike(833.92,1025.06+.414*i,i===3?13:34)
+ for(let i=0;i<5;i++)bike(837.62,1076.1+.44*i,34)
+ for(let [x,z] of [[833.52,1035.33],[833.54,1036.44],[839.3,1066.64],[840.24,1066.65]]){
+ slab(x,z,.51,.901,.34,2,.088)
+ for(let j of pair){
+ for(let k of pair){slab(x+j*.21,z+k*.41,.072,.092,.146,9,.2);slab(x+j*.237,z+k*.433,.023,.024,.387,31,.88)}
+ for(let k=0;k<5;k++){slab(x+j*.241,z,.014,.878,.44+.204*k,31,.021);slab(x,z+j*.431,.48,.015,.44+.204*k,31,.021)}
+ for(let i=0;i<12;i++)slab(x+j*.24,z-.404+i*.074,.009,.012,.39,31,.85)}
+ slab(x,z-.17,.36,.32,.43,8,.46);slab(x,z+.199,.316,.314,.43,0,.27)}
+ }
+
+
+ function tree(x,z,size=1){
+ let r=(1.34+.83*rnd())*size,h=(4.1+2.9*rnd())*size,Y=h*.85+1,mat=[7,7,21,22,22,20,23][Math.floor(rnd()*7)]
+ if(rich){
+ slab(x,z,.137,.137,.06,8,Y)
+ if((x>630&&x<840&&z>871&&z<1015)||z>1016&&x>765&&x<851){
+ for(let k=0;k<4;k++){
+ let v=x*5+z*.314+k*1.571,X=x+Math.sin(v)*r*.83,Z=z+Math.cos(v)*r*.83,s=r*(.39+.17*Math.cos(v*2)**2),h=Y+.47*r*Math.sin(v*1.4)
+ let p=(i,k)=>vec(X+Math.cos(i*tau/5+k*.28)*s,Z+Math.sin(i*tau/5+k*.28)*s,h+k*.64*s)
+ for(let i=0;i<5;i++){
+ let a=Math.cos(i*tau/5+.628),b=Math.sin(i*tau/5+.628),m=k%3?mat:(mat===22?7:22)
+ quad(p(i,-1),p(i+1,-1),p(i+1,1),p(i,1),[a,.1,b],m)
+ quad(p(i,1),p(i+1,1),vec(X,Z,h+s*1.76),vec(X,Z,h+s*1.76),[a*.56,.83,b*.56],m)
+ quad(p(i,-1),p(i+1,-1),vec(X,Z,h-s*1.66),vec(X,Z,h-s*1.66),[a*.56,-.83,b*.56],m)
+ }}}}
+ let n=rich?7:4,t=rnd()*tau,P=(i,k)=>vec(x+Math.cos(t+(i+k*.23)*tau/n)*r*(k===0?.78:1),z+Math.sin(t+(i+k*.23)*tau/n)*r*(k===0?.78:1),Y+r*(k===0?-.87:.69))
+ for(let i=0;i<n;i++){
+ let a=t+(i+.5)*tau/n,b=Math.cos(a),c=Math.sin(a)
+ quad(P(i,1),P(i+1,1),vec(x+.26*r,z,Y+r*1.8),vec(x+.26*r,z,Y+r*1.8),[b*.53,.85,c*.53],mat)
+ quad(P(i,0),P(i+1,0),P(i+1,1),P(i,1),[b,.09,c],mat)
+ if(rich)quad(P(i,0),P(i+1,0),vec(x,z,Y-r*1.35),vec(x,z,Y-r*1.35),[b*.63,-.77,c*.63],mat)}}
+ function plant(x,z,r){
+ if(x>825&&x<850&&z>1022&&z<1079)return
+ if(x>679&&x<722&&Math.abs(z-909)<22)return
+ if(x>739&&x<788&&Math.abs(z-909)<21)return
+ if(Math.abs(x-river(z))<11||items.some(b=>Math.abs(b.x-x)<b.w/2+1&&Math.abs(b.y-z)<b.d/2+1))return
+ if(Math.abs(z-909)<13&&x>666&&x<945)return
+ for(let P of routeLines)for(let i=1;i<P.length;i++){
+ let [a,b]=P[i-1],dx=P[i][0]-a,dz=P[i][1]-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
+ if((x-a-dx*t)**2+(z-b-dz*t)**2<15)return}
+ tree(x,z,r)}
+ mark('景观 · 林荫道与沿河树阵')
+ for(let j of pair){
+ for(let [a,b,c,d] of [[557,750,557,1084],[847,740,847,1079],[563,1008,839,1008],[564,816,846,816],[610,880,844,880],[657,741,657,870],[754,885,754,1007],[898,768,898,985],[713,940,549,940],[470,832,445,1075]]){
+ let n=Math.round(Math.hypot(c-a,d-b)/(rich?5.6:10))
+ for(let k=0;k<n;k++)plant(a+(c-a)*k/n+(a===c?j*4.88:0),b+(d-b)*k/n+(a!==c?j*4.93:0),.97)}
+ for(let z=733;z<1085;z+=rich?5.8:12)if(Math.abs(z-909)>22)plant(river(z)+j*15,z,.94)
+ for(let x=683;x<928;x+=5.6)if(x<713||x>770)plant(x,909+j*(x<843?16:17.9),1.04)}
+ mark('景观 · 林带与校园花园')
+ let batches=[[478,732,545,814,124],[561,733,650,755,60],[566,760,649,812,64],[664,772,755,808,130],[808,735,899,757,57],[900,732,922,896,93],[901,923,928,1078,116],[853,988,895,1081,112],[791,827,838,872,49],[476,835,504,928,65],[623,884,643,933,41],[681,882,720,891,19],[681,926,715,933,19],[561,988,641,1002,36],[675,989,708,1002,28],[749,983,838,1003,54],[459,1030,470,1073,19],[378,994,429,1153,108],[350,1021,373,1094,62],[421,862,433,902,16],[335,1090,378,1159,56],[320,1120,351,1160,52],[472,912,539,927,28],[600,821,741,873,74],[666,736,757,739,15],[722,1022,838,1080,85],[566,1015,690,1080,97],[825,862,871,978,82],[378,936,418,982,41],[335,1084,418,1158,95],[391,1004,433,1065,41],[486,729,648,739,46],[859,726,918,760,65],[709,783,743,808,19],[610,886,637,931,21],[589,986,649,1000,29],[805,823,820,870,36],[486,960,519,1041,52],[861,824,895,850,17],[471,798,496,933,42],[902,741,919,1049,55]]
+ for(let [a,b,c,d,n] of batches)for(let i=0;i<(rich?n:n*.35);i++){
+ let x=a+rnd()*(c-a),z=b+rnd()*(d-b)
+ if(z>966&&z<1008&&x>754&&x<840&&Math.abs(z-992)<6)continue
+ if(z>880&&z<910&&x>910)continue
+ if(x<470&&x<394-(z-884)*.375+4)continue
+ if((x>576&&x<625&&z<780)||(x>907&&x<918&&z>825&&z<966))continue
+ plant(x,z,.74+rnd()*.78)}
+
+ for(let bld of items){
  let {id:k,x,y:z,w,d,h}=bld
- if(k==='R4'){
- for(let i=-14;i<14;i++){
- let e=.22+Math.cos((i+.5)*Math.PI/28)*.5
- slab(x+i+.5,z,1.08,4,e,4,.09)
- for(let j of pair)slab(x+i+.5,z+2*j,1.08,.44,e+.1,16,.19)
- }
- continue
- }
+ mark(k+' · '+bld.n)
  if(k[0]==='R'){
- slab(x,z,w,d,.105,4,.17)
- for(let j of pair)slab(x,z+j*d*.49,w,.42,.27,6,.27)
- continue
- }
+ let arch=k==='R4',roof=k==='R6',D=arch?3.4:roof?5:6.8,top=i=>.23+(arch?1.79:.46)*Math.sin((i+14)*Math.PI/28)
+ for(let i=-14;i<14;i++){
+ let e=top(i),f=top(i+1)
+ quad(vec(x+i,z-D/2,e),vec(x+i+1,z-D/2,f),vec(x+i+1,z+D/2,f),vec(x+i,z+D/2,e),up,arch||roof?29:18)
+ for(let j of pair){
+ let a=z+D*.5*j
+ quad(vec(x+i,a,e),vec(x+i+1,a,f),vec(x+i+1,a,f-.43),vec(x+i,a,e-.43),[0,0,j],4)
+ slab(x+i,a,.09,.089,e,2,1.04);slab(x+i+.5,a,1.05,.115,(e+f)/2+1,arch?16:6,.106)}
+ if(!arch&&!roof&&i%4===0)slab(x+i,z,1.42,.085,e+.02,6,.02)}
+ for(let j of pair)slab(x+j*5,z,.83,D-.6,.15,29,.45)
+ if(roof){slab(x,z,24,5,4.08,11,.34);for(let j of pair)for(let i=-11;i<=11;i+=3.67)slab(x+i,z+j*2.18,.22,.26,.53,2,3.65)}
+ continue}
  if(k[0]==='G'){
  if(k==='G1'){
- slab(x,909,1.3,13,.1,6,.87);slab(939,909,7,12,.1,7,.14);slab(938,909,2,9,.25,11,.07)
- for(let j of pair)for(let i=0;i<9;i++)slab(933-i*3,909+j*15,1,1,.12,0,2.6)
- for(let j of pair)slab(921,909+j*15,27,4,2.72,0,.36)
- }else{slab(x,z,21,4,1.35,2,.2);for(let j of pair)slab(x+j*8,z,2,4,.1,6,1.25)}
- continue
- }
+ flat(931,909,12,36,.127,18);
+ flat(941.65,909,9.43,35.9,.122,18)
+ for(let j of pair){
+ strip(933,909+j*15.12,946.3,909+j*15.12,.29,.165,17)
+ strip(933,909+j*11.7,946.3,909+j*11.7,.087,.18,15)
+ strip(929,909+j*7,937,909+j*7,.087,.18,15)
+ strip(937,909+j*7,944,909+j*.09,.087,.18,15)
+ for(let i=0;i<7;i++)strip(937+i,909+j*(6.78-i),938+i,909,.084,.19,34)
+ for(let z=0;z<11;z++)flat(934.1,909+j*(7.8+z*.69),1.31,.3,.181,15)
+ for(let x of [929.96,935.36,940.76])flat(x,909+9.81*j,2.42,.084,.18,15)
+ slab(928.7,909+j*13.45,.21,.21,.16,30,6.65)
+ slab(928.7,909+j*12.8,.14,1.43,6.81,30,.12)
+ slab(928.7,909+j*12.2,.39,.59,6.71,16,.11)
+ if(j<0){for(let k=0;k<3;k++)slab(931.96,896.02+.88*(k-1),.15,.15,.19,31,2.78);slab(931,896,2,2.41,.19,6,.94);slab(931,896,2,2.4,2.65,0,.33)}}
+ oval(931,909,5.9,6.8,.184,19);oval(932,909,3.25,5.65,.21,26)
+ slab(929,909,.76,11,.18,6,2.37);slab(929,909,.97,11.39,2.55,4,.17);slab(929,909,.91,11.39,.18,4,.25)
+ signboard('上 海 电 力 大 学',929.39,909,1.42,1.38,9)
+ for(let j of pair){
+ for(let i=0;i<12;i++)slab(929-i*3.54,909+j*15,.72,.77,.12,0,9.72)
+ slab(910,909+j*17,40,4.73,9.8,0,1.75);slab(929,909+j*18.4,2.3,5,.12,0,11.6)
+ for(let i=0;i<4;i++)slab(928,909+j*(16.5+i),2,.35,.18,6,9.7)
+ slab(928.7,909+j*6,.26,.28,.17,11,1.04);slab(928.7,909+j*8.2,.085,4.32,1.21,6,.1)}
+ slab(931,896,1.9,2.36,.19,1,2.9);slab(931,896,2.31,2.61,3.09,2,.3)
+ for(let i=0;i<22;i++)slab(929,915+i*.3,.087,.085,.18,2,1.16)
+ }else{
+ for(let j of pair){slab(x+j*6,z,3,3,.18,1,3.26);slab(x+j*6,z,3.56,3.38,3.44,2,.21);slab(x+j*4.2,z,.65,2.6,.18,0,5)}
+ slab(x,z,16,3.7,5.16,2,.67)
+ for(let j of pair)slab(x+j*2.18,z,3.5,.08,1.03,15,.15)}
+ continue}
  chosen=k
- let arr=rebuild(true),turn=['A0','B3','B5','D3','P2','P3'].includes(k),flip=k==='B3'||k==='B5'?-1:1
- let mx=.1,mz=.1,my=.1
+ let arr=rebuild(true),turn=['A0','B1','B2','B3','B5','科技','P2','P3'].includes(k),flip=['B1','B2','B3','B5'].includes(k)?-1:1,rev=['B4','C10'].includes(k)?-1:1
+ let x0=1e6,x1=-1e6,z0=1e6,z1=-1e6,H=.001
+ for(let i=0;i<arr.length;i+=9){x0=Math.min(x0,arr[i]);x1=Math.max(x1,arr[i]);z0=Math.min(z0,arr[i+2]);z1=Math.max(z1,arr[i+2]);H=Math.max(H,arr[i+1])}
+ let sx=u*(turn?d:w)/(x1-x0),sz=u*(turn?w:d)/(z1-z0),sy=h?V*h/H:V,cx=(x0+x1)/2,cz=(z0+z1)/2
+ if(/^A[23]$/.test(k)){sx=u*34/50;cx=0}
+ if(k==='D3'){sx=sz=V;cx=cz=0}
  for(let i=0;i<arr.length;i+=9){
- mx=Math.max(mx,Math.abs(arr[i]));mz=Math.max(mz,Math.abs(arr[i+2]));my=Math.max(my,arr[i+1])
- }
- let sx=u*(turn?d:w)/(2*mx),sz=u*(turn?w:d)/(2*mz),sy=u*(h||18)/my
- for(let i=0;i<arr.length;i+=9){
- let a=arr[i]*sx,b=arr[i+2]*sz
- if(turn){let t=arr[i+3];arr[i+3]=flip*arr[i+5];arr[i+5]=-flip*t}
- arr[i]=X(x)+(turn?flip*b:a);arr[i+1]=.125+arr[i+1]*sy;arr[i+2]=Z(z)+(turn?-flip*a:b)
- }
- ranges.push(arr)
- }
+ let a=(arr[i]-cx)*sx*rev,b=(arr[i+2]-cz)*sz*rev
+ let nx=arr[i+3]/sx*rev,ny=arr[i+4]/sy,nz=arr[i+5]/sz*rev,L=Math.hypot(nx,ny,nz)||1
+ arr[i+3]=(turn?flip*nz:nx)/L;arr[i+4]=ny/L;arr[i+5]=(turn?-flip*nx:nz)/L
+ arr[i]=X(x)+(turn?flip*b:a);arr[i+1]=.18*V+arr[i+1]*sy;arr[i+2]=Z(z)+(turn?-flip*a:b)}
+ chunks.push(arr)}
  chosen='ALL'
- let merged=new Float32Array(ranges.reduce((n,p)=>n+p.length,data.length));merged.set(data);let at=data.length
- for(let part of ranges){merged.set(part,at);at+=part.length}
+ if(data.length)chunks.push(new Float32Array(data))
+ let merged=new Float32Array(chunks.reduce((n,p)=>n+p.length,0)),at=0,offset=[]
+ for(let part of chunks){offset.push(at/9);merged.set(part,at);at+=part.length}
+ if(typeof exportCampus==='function')exportCampus(merged,idx.map(([n,i])=>[n,offset[i]]))
  gl.bufferData(gl.ARRAY_BUFFER,merged,gl.STATIC_DRAW);amount=merged.length/9;return
  }
+
  if(id[0]==='R'){
  let d=o.d
  block(0,0,0,24,.12,100,12)
@@ -554,6 +901,7 @@ function rebuild(partial=false){
  }
  }
  if(id==='P3'){
+ for(let x of [-3,0,3])block(x,0,-6.59,1,2.36,.32,2)
  for(let [x,m,num] of [[-3,6,'4  3'],[0,14,'0  1'],[3,6,'2']]){
  block(x,0,0,1,2.35,13,2)
  block(x,2.35,0,1.35,.09,13.5,m)
@@ -572,6 +920,7 @@ function rebuild(partial=false){
  }
  for(let x of [-3.6,3.6])block(x,0,6.8,.32,.74,.33,14)
  }else{
+ block(0,0,-5.03,27.96,3.86,.14,2)
  block(-1,0,0,26,3.8,10,1);block(12,0,-1,4,3.8,8,1)
  block(-1,3.8,0,26,1.2,10.2,13);block(12,3.8,-1,4,1.2,8,13)
  for(let i=0;i<12;i++){
@@ -580,6 +929,14 @@ function rebuild(partial=false){
  quad([12,5,3],p(i,5),p(i+1,5),[12,5,3],[0,1,0],4)
  }
  lettering('上海电力大学快递服务中心',-1,4.41,5.13,.76,1,15)
+ if(rich){
+ for(let i=0;i<26;i++){
+ let p=(k,r)=>[-6.1+Math.cos(k*Math.PI/13)*r,4.41+Math.sin(k*Math.PI/13)*r,5.128]
+ for(let r of [.307,.411])quad(p(i,r),p(i+1,r),p(i+1,r-.017),p(i,r-.017),[0,0,1],15)}
+ for(let i=-2;i<=2;i++)block(-6.1+i*.062,4.25,5.139,.027,.32,.019,15)
+ for(let x=-14;x<=12;x+=2)block(x,3.805,5.111,.021,1.19,.014,3)
+ for(let i=0;i<5;i++)block(-13+i,1,5.135,.94,.094,.02,13)
+ lettering('近邻宝',5.16,4.41,5.141,.55,1,15)}
  for(let i=-14;i<=12;i++){
  block(i,0,5.06,.068,3.8,.13,2)
  if(Math.abs(Math.abs(i)-5)>1)block(i+.45,0,5.13,.96,.52,.19,6)
@@ -616,6 +973,26 @@ function rebuild(partial=false){
  }
  block(j*16,6.5,0,11,38,44,0)
  }
+ if(rich){
+ for(let k=0;k<10;k++){
+ let y=6.5+k*3.8
+ for(let i=-8;i<=8;i++){
+ let x=i*2.49,deep=(Math.abs(i)<5&&k>1)?19:22
+ block(x,y+.36,-deep-.11,1.87,3,.24,1)
+ block(x-.44,y+.38,-deep-.25,.126,2.97,.19,2)}
+ if(k>1)block(0,y,-19.26,21,.44,.54,2)}
+ for(let j of pair){
+ block(16*j,44.48,0,10.32,.12,43,4)
+ for(let i=0;i<5;i++)block(16*j,44.68,-13+i*6.3,6.8,.35,5.88,3)}
+ block(0,43.54,0,21,.23,37,30)
+ for(let j of pair)block(0,43.8,17.5*j,21,.55,.59,6)
+ for(let i=-3;i<=3;i++)block(i*2.61,43.8,-1,2.1,.52,17,1)
+ for(let j of pair)for(let i=-2;i<=2;i++){block(i*3.91,43.84,j*12,2.55,1.19,3,6);block(i*3.91,45.04,j*12,1.92,.075,2.35,2)}
+ lettering('上海电力大学',.8,42.5,20.32,2.16,1,16)
+ for(let i=0;i<32;i++){
+ let p=(k,r)=>[-8.41+Math.cos(k*.19635)*r,42.33+Math.sin(k*.19635)*r,20.34]
+ quad(p(i,1.11),p(i+1,1.11),p(i+1,.84),p(i,.84),[0,0,1],16)}
+ for(let i=0;i<8;i++)block(-8.96+i*.148,41.88,20.35,.063,.87,.03,16)}
  lattice(0,.25,23.15,17,3,12,2)
  block(0,6.5,0,21,8,44,0)
  block(0,14.5,0,21,29,38,1)
@@ -721,6 +1098,9 @@ function rebuild(partial=false){
  lattice(sign*30,5.5,16,10,2.65,8,2)
  block(sign*35,0,15,1,8,5);block(sign*30,8.12,15,10,.38,4,2)
  if(rich)for(let x of [-15,12])block(x,20,10,.065,4,.065,6)
+ if(rich)for(let k=0;k<3;k++){
+ block(-sign*3,20.75,7.46+k*3.03,40,.22,2.7,3)
+ for(let i=-8;i<=8;i++)block(-sign*3+i*2.26,20.97,7.46+k*3.03,.045,.03,2.7,6)}
  if(joined){
  let end=data.length
  for(let k=start;k<end;k+=9){
@@ -737,20 +1117,25 @@ function rebuild(partial=false){
  }else if(id==='B4'){
  block(0,0,0,44,15,28,1)
  block(0,15,0,46,2,30,11)
- block(0,4.6,14.6,46,5.5,1.2,11)
+ block(4,4.6,14.6,38,5.5,1.2,11)
+ quad([-23,8.9,15.2],[-15,4.6,15.2],[-15,10.1,15.2],[-23,10.1,15.2],[0,0,1],11)
+ quad([-23,8.9,15.2],[-15,4.6,15.2],[-15,4.6,14],[-23,8.9,14],[0,-1,0],9)
+ block(-20,0,14.08,6,9.4,.23,1);block(-22.41,0,0,1.06,10.6,28.29,1)
+ for(let t=0;t<=8;t++)block(-22.93+t,0,14.29,.085,9.1-.51*t,.16,2)
+ for(let t=0;t<4;t++)block(-19,2*t+1,14.26,8,.076,.18,2)
  block(0,10,14.02,42,4,.14,1)
  for(let j of pair)block(j*21.9,10,14.7,2.2,5.2,1.4,11)
  for(let x=-20;x<=20;x+=1.25)block(x,10,14.2,.09,5,.21,2)
  for(let x of [-11,0,11])block(x,10,14.45,1.1,5,.86,8)
  block(0,14,14.8,46,1,1.7,11)
- for(let x of [-16,-6,5,15]){
+ for(let x of [-12,-3,6,15]){
  quad([x-4,8,15.23],[x+3,8,15.23],[x+4,6.4,15.23],[x-3,6.4,15.23],[0,0,1],1)
  }
  for(let j of pair){
  quad([23*j,.12,-15],[23*j,8.9,15.2],[23*j,17,15.2],[23*j,17,-15],[j,0,0],11)
  quad([23*j,.12,-15],[23*j,8.9,15.2],[22*j,8.9,15.2],[22*j,.12,-15],[0,-1,0],9)
- for(let i=-13;i<=13;i++)block(j*22.08,0,i,.15,9,.074,2)
- for(let y of [2.5,5,7.5])block(j*22.1,y,0,.16,.095,28,2)
+ for(let i=-13;i<=13;i++)block(j*(j===-1?22.96:22.08),0,i,.15,9,.074,2)
+ for(let y of [2.5,5,7.5])block(j*(j===-1?22.98:22.1),y,0,.16,.095,28,2)
  }
  block(0,0,-14.5,46,16,1,11)
  block(0,17,-6,35,1.8,12,2)
@@ -762,10 +1147,21 @@ function rebuild(partial=false){
  for(let i=-16;i<=16;i+=4)block(i,17,11.1,.42,1.9,.45,6)
  for(let k=0;k<6;k++)block(0,17+k*.3,11.2,35,.1,.23,4)
  for(let x=-21;x<=21;x+=1.5)block(x,0,14.12,.1,4.6,.26,2)
- for(let i=0;i<6;i++)block(14,0,19-i*.65,17,.15*(i+1),.72,6)
+ if(rich){
+ for(let j of pair)for(let i=-14;i<15;i++){let y=.2+(i+15)*.292;block(23.035*j,y,i,.068,17-y,.042,25)}
+ for(let i=-44;i<=44;i++){
+ let x=i*.512;block(x,15,15.03,.034,1.99,.051,25)
+ if(Math.abs(x)>20)block(x,10.2,15.44,.039,4.7,.034,25)
+ if(x>-15)block(x,4.62,15.23,.04,1.61,.04,25)}
+ block(0,17.05,7,44,.14,14,29)
+ for(let k=0;k<11;k++)block(0,17.22,1+k*1.2,44,.04,.055,6)
+ for(let x of [-15,0,15])block(x,17.46,8,2.18,.15,1.32,1)}
+ for(let i=0;i<6;i++)block(-13,0,19-i*.65,17,.15*(i+1),.72,6)
+ for(let x of [-14,2,12])block(x,0,14.25,.81,4.6,.65,8)
+ for(let i=0;i<27;i++)block(i*1.66-21.58,0,-15.04,.026,15.92,.09,25)
  if(!partial)block(0,.07,38,96,.04,22,12)
  if(!partial)for(let j of pair)block(0,.08,38+j*11,96,.18,.55,6)
- if(!partial)block(0,.02,59,95,.09,59,12)
+ 
  if(!partial)for(let j of pair)for(let i=0;i<10;i++){
  block(j*22,.12,30+i*3,.12,1.1,.12,2)
  block(j*22,1.2,30+i*3,.18,.18,.18,16)
@@ -806,63 +1202,131 @@ function rebuild(partial=false){
  for(let i=-21;i<9;i+=5)block(i,0,14,.51,3.8,.51,6)
  for(let i=0;i<6;i++)block(-17+i*4,13,.5,3.6,.36,9,3)
  }else if(id==='科技'){
- for(let i of [-1,0,1]){wing(i*18,0,13,40,32);block(i*18,32.3,0,10,.2,34,7)}
- for(let j of pair)wing(j*9,0,5,11,24,4)
- wing(0,17,50,8,8)
- }else if(id==='宿10'){
+ block(0,0,0,105,12.6,36,1)
+ for(let f=0;f<3;f++)for(let j of pair){
+ let y=f*4.2
+ block(0,y,j*18.23,105,.98,.68,f===1?6:0);block(0,y+3.86,j*18.27,105,.32,.68,2)
+ for(let k=-24;k<=24;k++)block(k*2.12,y,j*18.35,rich?.19:.11,4.15,.61,k%3===0?0:2)
+ for(let k=-8;k<9;k++)block(j*52.6,y,k*2.06,.56,4.15,.25,2)
+ block(j*52.8,y,0,.9,.94,37,6)}
+ for(let x of [-35,0,35]){
+ wing(x,0,11.2,35,33.3,12.6);block(x,33.62,0,10.6,.14,34,19)
+ for(let z of [-14.8,14.8])block(x,33.69,z,4,1.05,2.1,6)
+ for(let j of pair){block(x-4.59,12.64,17.82*j,2.04,20.97,.67,0);block(x+4.48,12.64,17.83*j,2.13,21.3,.7,0)}}
  for(let j of pair){
- let z=j*12
- block(0,0,z,49,51,11,9)
- for(let side of pair){
- let face=z+side*6.6
- for(let f=0;f<13;f++){
- let y=4*f
- block(0,y,face,50,1,2.4,6)
- for(let i=0;i<12;i++){
- let x=-22+i*4
- block(x,y+1,z+side*5.54,2.98,2.64,.13,1)
- block(x-1.83,y+1,face,.2,3,2.33,(i+f)%4===0?2:11)
- if(rich){
- block(x,y+2.06,face+side*.98,3.88,.09,.08,2)
- for(let k=-3;k<=3;k++)block(x+k*.51,y+1,face+side*.98,.044,1.1,.07,2)
+ block(j*17.5,12.62,-6.75,23.85,3.86,4.15,1);block(j*17.5,16.45,-6.75,23.85,.36,4.7,6)
+ for(let i=-4;i<=4;i++)block(j*17.5+i*2.6,12.66,-4.64,.14,3.86,.28,2)
+ block(j*46,12.61,0,11,.12,34,19)
+ for(let k=0;k<7;k++)block(j*46.5,12.76,-13+k*4,3.3,1.2,1.74,6)
+ block(j*17,12.62,5,19,.14,15,19);block(j*17,12.62,-12,19,.14,8,30)
+ if(rich)for(let k=0;k<5;k++){block(j*17,12.93,-15+k*1.46,17,.16,1.32,3);block(j*17,12.72,k*2.55,17,.18,.34,29)}}
+ block(0,12.4,17.98,106,.76,1.83,6)
+ for(let x of [-50,-27,20,50])block(x,.3,18.31,3.22,12.72,1.52,0)
+ block(-19,0,19,4,15,2.3,8);block(0,4.21,20,30,.48,5,2);block(0,4.66,19.65,30,1.05,4.5,0)
+ lattice(0,.19,18.82,26.7,3.97,14,2);lettering('电力科技大楼',0,5.18,21.93,.92,1,2)
+ for(let i=0;i<5;i++)block(0,0,23.56-.53*i,26,.1*(i+1),.58,29)
+ if(!partial)for(let i=648;i<data.length;i+=9){data[i]*=.55;data[i+1]*=.81;data[i+2]*=.72}
+ }else if(/^C[1-9]$/.test(id)||id==='B6'||id==='宿10'){
+ let high=id==='宿10',twin=o.d>15,bays=high?16:id==='C3'?32:14,H=high?13:(id==='C4'||id==='C5')?12:6,L=bays*3.6
+ for(let [x0,z] of high?[[-32,0],[32,0]]:twin?[[0,-17],[0,17]]:[[0,0]]){
+ block(x0,0,z,L,3.31*H,12.2,high?9:30)
+ for(let j of pair){
+ let Z=z+6.24*j
+ for(let f=0;f<H;f++){
+ let y=3.31*f;block(x0,y,z+j*6.59,L+.8,high?.53:.29,1.91,high?6:4)
+ for(let i=0;i<bays;i++){
+ let x=x0+3.6*(i-(bays-1)/2),p=Math.floor(f/2),s=(i+p*2+(high?4:Number(id[1])))%7
+ block(x,y+.67,Z,2.43,2.19,.22,1)
+ if(rich){block(x,y+.65,Z+j*.14,.085,2.19,.16,2);block(x-1.64,y+.1,z+j*6.76,.23,3.26,1.51,s===1?6:high?8:4)}
+ if(s===1||s===2||s===5)block(x,y+.24,z+j*7.5,3.62,.91,.25,6)
+ else if(rich){
+ block(x,y+1.22,z+j*7.51,3.58,.075,.093,6)
+ for(let n=-3;n<=3;n++)block(x+n*.47,y+.3,z+j*7.51,.042,.93,.057,6)}
+ if(s===1||s===6)block(x-1.64,y,z+7.53*j,.51,3.32,.36,6)
+ if(s===4&&rich){block(x+1.18,y+2.23,z+6.67*j,.76,.59,.62,6);block(x+1.18,y+2.31,z+7*j,.63,.4,.11,2)}}}
+ block(x0,H*3.31-.1,z+7.37*j,L+1,.69,.39,6)
+ block(x0+j*L*.5,0,z,.87,3.31*H+.62,15.11,6)
+ block(x0+j*(L*.5+.48),0,z-1,.25,3.31*H,3.66,4)
+ for(let i=(id==='C7'&&j===1?1:0);i<H;i++)block(x0+j*(L*.5+.62),i*3.31+.87,z-1,.16,1.58,1.8,1)}
+ block(x0,H*3.31,z,L,.18,14.4,4)
+ for(let i=0;i<4;i++){
+ block(x0,H*3.31+.33,z-4.85+i*3.1,L*.77,.22,2.81,3)
+ if(rich)for(let k=-5;k<=5;k++)block(x0+k*L*.068,H*3.31+.553,z-4.85+i*3.1,.053,.023,2.8,6)}
+ for(let k of pair)block(x0+k*L*.45,H*3.31+.16,z,3.46,1.79,6.85,6)
+ if(z>=0){block(x0,0,z+7.72,8.2,3.7,1.75,1);block(x0,3.25,z+8.27,10,.67,2.78,2);lettering(o.n,x0,3.59,z+9.69,.52,1,15)}}
+ if(id==='C7'||id==='C9'){
+ let X=L/2+.7
+ if(id==='C9'){
+ block(X-.62,0,1.05,1.24,5.7,26.37,4)
+ block(X-.49,5.7,1.05,.98,.34,26.32,6)
+ for(let i=-3;i<=3;i++)block(X-.08,6.04,i*2.35,.16,1.78,.11,2)
+ }else block(X-.185,0,1,.37,2.89,11.63,30)
  }
- if((i+2*Math.floor(f/2))%5===0)block(x,y+1,face+side*1.1,3.94,1.17,.28,6)
- if((i+Math.floor(f/2))%4===0)block(x-1.84,y,face+side*1.1,.55,4,.3,6)
- }
- }
- block(0,51,face,50,1,2.4,6)
- }
- for(let k of pair)block(24.5*k,0,z,1,52,16,6)
- }
- block(0,0,0,16,6,8,11);lattice(0,0,4.1,14,5,7)
- }else if(/^C[1-9]$/.test(id)){
- let w=o.w>40?57:40
- for(let z of o.d>15?[-10,10]:[0]){
- wing(0,z,w,11,24,0,true)
- if(rich)for(let i=0;i<6;i++)for(let x=-w/2+3;x<w/2-1;x+=5)block(x,i*4+.3,z+6,4,.92,1.4,6)
- }
- if(o.d>15)wing((+id[1]%2?1:-1)*15,0,9,9,16)
+ if(twin){let x=(id==='C1'||id==='C8'?-1:1)*(L/2-3.7);block(x,0,0,7.7,4.1,20.14,0);block(x,4.1,0,7.7,.32,20.1,6);block(x,4.4,0,7.32,3.26,20,1);block(x,7.66,0,7.82,.42,20.13,6)}
+ if(high){block(0,0,0,6.4,5,8,11);lattice(0,0,4.1,6,5,5)}
+ if(!partial)for(let i=648;i<data.length;i+=9){data[i]*=id==='C3'||high?.47:.86;data[i+1]*=H>6?.83:1;data[i+2]*=.81}
  }else if(id==='D2'){
- block(0,0,0,53,16,33,4)
- for(let j of pair){
- for(let i=0;i<3;i++)block(0,2+i*4.3,j*16.6,50,1.74,.32,1)
+ block(0,0,0,53,15,33,4)
+ for(let j of pair){for(let i=0;i<3;i++)block(0,2+i*4.3,j*16.6,50,1.74,.32,1)
  for(let x=-24;x<=24;x+=1.6)block(x,0,j*16.8,.076,14,.16,2)
- block(j*26,0,0,1.8,16,35,6)
- }
+ block(j*26,0,0,1.8,16,35,6)}
  for(let i=0;i<5;i++)block(0,14+i*.58,0,54+i*1.3,.59,35+i*.94,6)
- block(0,4.4,18,22,.34,4,2)
- }else if(id==='D3'){
- block(0,0,0,58,.04,36,7)
- for(let i=0;i<100;i++){
- let p=(n,r)=>{let a=n*Math.PI/50;return [Math.sign(Math.cos(a)+1e-9)*11+r*Math.cos(a),.09,r*Math.sin(a)]}
- for(let k=0;k<8;k++){let r=12+k*.75;quad(p(i,r),p(i+1,r),p(i+1,r+.71),p(i,r+.71),[0,1,0],11)}}
- for(let j of pair)block(0,.07,j*10,36,.04,.17,6)
- for(let k=0;k<10;k++){
- block(0,0,-20-k*.58,42,.36*(k+1),.6,4)
- for(let j of [-15,-5,5,15])block(j,.36*(k+1),-20-k*.58,9,.24,.49,11)
- }
- if(!partial)for(let x of [-17,0,17])wing(x,-40,15,9,17)
- for(let x of [-20,20]){block(x,0,-22,.19,14,.19,2);block(x,14,-22,2,.87,.26,16)}
+ block(0,4.4,18,22,.34,4,2);block(0,16.91,0,51,.11,29,27)
+ for(let i=0;i<4;i++){let x=i*11.8-17.7
+ block(x,17.04,0,10.6,.09,25,20)
+ for(let j of pair){block(x+j*4.58,17.16,0,.09,.03,23,15);block(x,17.16,11.5*j,9.18,.03,.11,15);block(x,17.16,6.4*j,9.18,.03,.11,15)}
+ block(x,17.16,0,.11,.03,12.8,15);block(x,17.17,0,10.66,.54,.065,2)}
+ for(let j of pair){block(0,17.04,17.74*j,57,.25,3.8,3);block(j*27.4,17.04,0,3.76,.25,32,3)
+ for(let k=0;k<=24;k++)block(k*2.13-25.56,17,15*j,.09,1.63,.1,2)
+ block(0,18.62,15*j,51.2,.11,.11,2)}
+ }else if(id==='D3'||id==='D1'){
+ function stripe(x,z,a,b,w,y,m=15){
+ let l=Math.hypot(a-x,b-z)||1,dx=(b-z)*w/l/2,dz=(x-a)*w/l/2
+ quad([x-dx,y,z-dz],[x+dx,y,z+dz],[a+dx,y,b+dz],[a-dx,y,b-dz],[0,1,0],m)}
+ function rectline(x,z,w,d,y){for(let j of pair){stripe(x-w/2,z+j*d/2,x+w/2,z+j*d/2,.15,y);stripe(x+j*w/2,z-d/2,x+j*w/2,z+d/2,.15,y)}}
+ function arc(x,z,r,y,a=0,b=Math.PI*2){for(let i=0;i<40;i++){
+ let pt=k=>[x+r*Math.cos(a+(b-a)*k/40),z+r*Math.sin(a+(b-a)*k/40)];stripe(...pt(i),...pt(i+1),.15,y)}}
+ function football(z0,w,d){
+ for(let i=0;i<14;i++)block(0,.015,z0+d*((i+.5)/14-.5),w,.04,d/14,i%2?20:21)
+ rectline(0,z0,w,d,.11);stripe(-w/2,z0,w/2,z0,.17,.12);arc(0,z0,9,.12)
+ for(let j of pair){
+ let a=z0+j*d/2;rectline(0,a-j*8,40,16,.12);rectline(0,a-j*2.7,18.32,5.4,.12)
+ arc(0,a-j*10,9,.125,j>0?3.89:.75,j>0?5.53:2.39)
+ for(let k of pair)block(3.66*k,.06,a,.14,2.44,.14,15)
+ block(0,2.47,a,7.42,.13,.14,15)
+ for(let k=-6;k<=6;k++)block(.57*k,0,a+j*.83,.03,2.4,.03,6)}}
+ if(id==='D3'){
+ block(0,0,0,97,.025,177,20);football(0,67,104)
+ for(let s of pair){for(let lane=0;lane<=8;lane++){
+ let r=36.5+lane*1.22;arc(0,s*42.195,r,.15,s>0?0:Math.PI,s>0?Math.PI:2*Math.PI)
+ stripe(s*r,-42.195,s*r,42.195,.115,.15)
+ if(lane===8)continue
+ for(let i=0;i<48;i++){
+ let p=(a,r)=>[Math.cos(a*Math.PI/48)*r,.1,s*(42.195+Math.sin(a*Math.PI/48)*r)]
+ quad(p(i,r),p(i+1,r),p(i+1,r+1.22),p(i,r+1.22),[0,1,0],24)}
+ stripe(s*(r+.61),-42.195,s*(r+.61),42.195,1.22,.1,24)}
+ stripe(s*36.5,41,s*46.26,41,.37,.19)
+ for(let t of pair){
+ block(s*48.3,0,t*53,.44,19,.44,2);block(s*48.3,18,t*53,.97,2,4.4,2)
+ for(let k=-1;k<=1;k++)block(s*47.78,18.34,t*53+1.33*k,.27,1.44,1.15,16)}}
+ for(let i=0;i<14;i++){
+ block(-51-i*.8,0,0,.83,.37*(i+1),89,29)
+ for(let j=-2;j<=2;j++)block(-51-i*.8,.37*(i+1),j*17.6,.74,.22,16.1,i%3?24:6)}
+ for(let j=-2;j<=2;j++)block(-61,.12,j*19,.43,10.4,.46,6)
+ block(-56.7,10.39,0,11,.51,87,6);block(-56.7,10.9,0,9.6,.14,84,3)
+ }else{
+ block(0,0,-48,78,.03,96,20);football(-48,68,84)
+ block(0,0,49,80,.065,98,28)
+ for(let k=-1;k<=1;k++)for(let i=0;i<4;i++){
+ let x0=(i-1.5)*19.5,z=49+k*31.7
+ block(x0,.06,z,15,.03,28,27);rectline(x0,z,15,28,.114)
+ stripe(x0-7.5,z,x0+7.5,z,.13,.12);arc(x0,z,1.81,.128)
+ for(let j of pair){
+ block(x0,.096,z+11*j,4.9,.014,5.8,28);rectline(x0,z+11*j,4.9,5.8,.131)
+ arc(x0,z+11.85*j,6.54,.127,j>0?Math.PI:0,j>0?Math.PI*2:Math.PI)
+ block(x0,0,z+14.36*j,.12,3.64,.14,6);block(x0,3.1,z+12.83*j,1.89,1.22,.13,15)}}}
+ if(!partial)for(let i=648;i<data.length;i+=9){let x=data[i];data[i]=data[i+2]*.31;data[i+2]=-x*.31;data[i+1]*=.31;let n=data[i+3];data[i+3]=data[i+5];data[i+5]=-n}
+
  }else if(id==='G1'){
  function island(z,w,d,y,m){
  for(let i=0;i<48;i++){
@@ -939,6 +1403,15 @@ function rebuild(partial=false){
  let h=id==='A7'?16:20
  for(let j of pair)wing(j*16,0,11,40,h,0,true)
  wing(0,-14,21,12,h);if(id!=='B1')wing(0,14,21,8,id==='B2'?8:12,4)
+ }else if(id==='E3'){
+ block(0,0,0,22,13,45,1)
+ for(let j of pair){
+ for(let i=0;i<=24;i++)block(11.2*j,0,-22+i*1.83,.58,13,.24,2)
+ for(let k=0;k<=3;k++){block(11.2*j,4.21*k,0,.83,.6,45.8,0);block(0,4.21*k,22.56*j,22.72,.6,.72,6)}
+ for(let i=-7;i<=7;i++)block(i*1.44,0,22.8*j,.23,12.9,.53,2)
+ block(0,0,22.84*j,6,8,1.1,1);block(0,3.9,24*j,9,.39,3.84,0)
+ block(0,13,11*j,20,.34,19.68,3)}
+ for(let i=-2;i<=2;i++){block(i*3.5,13,0,3,1.45,2.83,6);block(i*3.5,14.46,0,2.25,.15,2,2)}
  }else if(!descriptions[id]){
  let w=o.w*1.36,l=o.d*.95,h=Math.round(o.h/4)*4
  wing(0,0,w,l,h,0,id==='E2')
@@ -969,6 +1442,9 @@ function rebuild(partial=false){
  for(let x of [-30,-22])block(x,0,25,.34,1.2,.33,2)
  }
  if(id==='B3')for(let i=0;i<3;i++)block(0,0,21-i,16-i,.13*(i+1),2,6)
+ if(id==='A0'&&!partial){
+ block(0,.02,59,95,.09,59,12)
+ for(let j of pair)for(let i=0;i<10;i++){block(j*46.7,.12,32+i*5,.13,1.16,.14,2);block(j*46.7,1.24,32+i*5,.22,.18,.22,16)}}
  if(partial)return new Float32Array(data.slice(648))
  if(rich&&id!=='G1'){
  let seed=26,random=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -995,12 +1471,16 @@ function rebuild(partial=false){
  }
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);amount=data.length/9
 }
+function totalRadius(w,h){
+ const a=h/Math.max(w,1)
+ return Math.min(437,Math.max(154,202*a))
+}
 function render3(){
  if(detail.hidden||!gl||!program)return
  let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,chosen==='ALL'?1.35:2)
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
  gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=chosen==='ALL'?Math.min(245,Math.max(136,190*h/w))/scale3:Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=chosen==='ALL'?totalRadius(w,h)/scale3:Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
  uniform('eye',fx+s*u*radius,Math.max(1,target3()+v*radius),fz+c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
@@ -1017,45 +1497,99 @@ function render3(){
  gl.uniform1f(mirror,0)
  }
 }
-function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();render3()}
-function target3(){if(chosen==='ALL')return anchor?3:0;if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:chosen==='D3'?0:chosen.startsWith('G')?3:8}
-function street(){yaw=extra&&chosen!=='P1'?Math.PI:.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
-function pose(i){if(chosen==='ALL'){pitch=i?1.33:.28;yaw=.24;render3();return}yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
-let fx=0,fz=0,anchor=''
+function quality(v){if(!program)return;rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();bake();render3()}
+function target3(){if(chosen==='ALL')return aimH;if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:/^D[13]$/.test(chosen)?0:chosen.startsWith('G')?3:8}
+function street(){if(/^P[23]$/.test(chosen)){yaw=chosen==='P2'?.23:-.42;scale3=1.02;pitch=(1.65-target3())/(chosen==='P2'?28:16);render3();return}yaw=extra&&chosen!=='P1'?Math.PI:.07;scale3=1.55;let r=Math.min(224,Math.max(76,80*scene.height/scene.width)/scale3);pitch=Math.asin((1.65-target3())/r);render3()}
+function pose(i){if(chosen==='ALL'){pitch=i?1.53:.235;yaw=i?0:Math.PI/2;render3();return}yaw=(extra&&chosen!=='P1'?Math.PI:0)+(i?.58:0);pitch=i?.69:.08;scale3=joined?.73:1;render3()}
+
+let fx=0,fz=0,anchor='',aimH=.4
 function flyTo(k){
  anchor=k;let b=sites[k]
- fx=b?(b.x-665)*.255:0;fz=b?(b.y-910)*.255:0
- scale3=b?5:1;pitch=b?.52:.82;yaw=b&&['A0','P2','P3'].includes(k)?1.47:.45;render3()
+ fx=b?(b.x-665)*.255:-11;fz=b?(b.y-910)*.255:4.4
+ aimH=b?b.h*.065:.4
+ scale3=b?Math.min(23,Math.max(2.86,379/Math.max(17,b.w+16,b.d+16,b.h*1.15))):.874
+ pitch=b?.51:.924;yaw=b&&['A0','P2','P3','G1','科技'].includes(k)?1.28:.35
+ if(k==='B4'){yaw=2.55;pitch=.32}
+ if(k==='D1'||k==='D3')pitch=1.12
+ if(k==='P2'||k==='P3'){scale3=k==='P2'?26:40;pitch=.19;yaw=1.05}
+ if(k==='A0'){scale3=8.5;pitch=.23;yaw=1.15}
+ if(k==='G1'){scale3=11.6;pitch=.235;yaw=1.54}
+ if(k==='A2'||k==='A3'){scale3=8.2;pitch=.35;yaw=k==='A2'?.32:-.32}
+ let sel3=builds.querySelector('select');if(sel3)sel3.value=k
+ if(chosen==='ALL')caption.textContent=(b?b.n+' · '+(survey[k]||'全校场景中的相对位置'):survey.ALL)
+ render3()
 }
+function vista(i){
+ let [x,z,y,p,m,key,t]=[
+ [766,909,Math.PI/2,.295,2.23,'G1','从一号门向西望 · 中轴与水庭'],
+ [715,918,1.05,.38,3.25,'A0','图文信息中心与大学生文化活动中心'],
+ [656.5,970,.17,.28,5,'A2','公共教学楼 · 双塔连廊'],
+ [520,977,-.49,.75,2.98,'D3','运动场与体育馆'],
+ [762,1045,.69,.61,3,'C9','生活区 · 七号楼与九号楼'],
+ [585,884,-1.22,.43,3.7,'科技','电力科技大楼'] ][i]
+ fx=(x-665)*.255;fz=(z-910)*.255;aimH=.9;anchor=key;scale3=m;yaw=y;pitch=p
+ builds.querySelector('select').value=key;caption.textContent=t;render3()
+}
+
 function inspect3(id){
- fx=fz=0;anchor=''
+ fx=id==='ALL'?-11:0;fz=id==='ALL'?4.4:0;aimH=.4;anchor=''
  document.getElementById('snowBtn').textContent=snowy?'无雪':'雪景';document.getElementById('skyBtn').textContent=night?'日景':'夜景';clearInterval(timer);extra=false;joined=false;chosen=id;detail.hidden=false
- if((!gl||!program)&&!initGL()){caption.textContent='浏览器未启用 WebGL，请返回校园使用平面视图。';return}
+ if(!gl||!program){
+ let ok=false;try{ok=initGL()}catch(e){console.warn(e)}
+ if(!ok){gl=null;program=null;detail.hidden=true
+ if(sites[id])focusOn(sites[id])
+ else panel('<strong>校园总览</strong><p>当前环境未启用 WebGL，已打开轻量地图。使用支持 WebGL 的浏览器可查看完整三维模型。</p>')
+ return}}
  builds.innerHTML='<select aria-label="选择建筑" style="max-width:38%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
  if(id==='ALL')builds.innerHTML='<select aria-label="航拍定位" style="padding:8px;color:white;background:#163349;border-radius:6px;max-width:47%" onchange="flyTo(this.value)"><option value="">全校三维鸟瞰</option>'+Object.values(sites).map(b=>'<option value="'+b.id+'">'+b.id+' · '+b.n+'</option>').join('')+'</select> <button onclick="inspect3(anchor||&quot;A0&quot;)">建筑近景</button>'
+ if(id==='ALL')builds.innerHTML+='<button onclick="flyTo(&quot;&quot;)">复位</button><div id="views">'+['中轴','水庭','教学楼','运动场','公寓','科技楼'].map((t,i)=>'<button onclick="vista('+i+')">'+t+'</button>').join('')+'</div>'
+ else builds.innerHTML+='<button onclick="inspect3(&quot;ALL&quot;);flyTo(&quot;'+id+'&quot;)">在校内看</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+ '内院入口' +'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
  if(/^P[23]$/.test(id))builds.innerHTML+='<button onclick="inspect3(&quot;'+(id==='P2'?'P3':'P2')+'&quot;)">'+(id==='P2'?'七号楼快递柜':'九号楼新站')+'</button>'
  caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='ALL'?.46:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.84:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
+ yaw=id==='ALL'?.35:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.924:/^D[13]$/.test(id)?1.12:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='ALL'?.874:/^D[13]$/.test(id)?.87:id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
 }
-function leaveDetail(){detail.hidden=true;touch3.clear()}
+function cleanView(force){let yes=force===undefined?!detail.classList.contains('clean'):force;detail.classList.toggle('clean',yes);document.getElementById('immersive').textContent=yes?'显示面板':'隐藏面板'}
+function leaveDetail(){cleanView(false);detail.hidden=true;touch3.clear()}
 const touch3=new Map()
+scene.oncontextmenu=e=>e.preventDefault()
+let queued3=false
+function requestFrame3(){
+ if(queued3)return
+ queued3=true;requestAnimationFrame(()=>{queued3=false;render3()})
+}
+scene.addEventListener?.('webglcontextlost',e=>{e.preventDefault();gl=null;program=null;caption.textContent='显存被浏览器回收，正在恢复场景'})
+scene.addEventListener?.('webglcontextrestored',()=>{if(!detail.hidden){rich=false;inspect3(chosen)}})
+
 scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);touch3.set(e.pointerId,e)}
 scene.onpointerup=scene.onpointercancel=e=>touch3.delete(e.pointerId)
-function zoom3(v){scale3=Math.min(chosen==='ALL'?10:1.85,Math.max(chosen==='ALL'?.91:.51,v));render3()}
+function zoom3(v){scale3=Math.min(chosen==='ALL'?56:3.25,Math.max(chosen==='ALL'?.69:.44,v));requestFrame3()}
 scene.onpointermove=e=>{
  let prev=touch3.get(e.pointerId);if(!prev)return
  let other=[...touch3.values()].find(f=>f.pointerId!==e.pointerId)
  touch3.set(e.pointerId,e)
  if(other){let measure=p=>Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY);return zoom3(scale3*measure(e)/Math.max(1,measure(prev)))}
- yaw-=(e.clientX-prev.clientX)*.009;pitch=Math.max(Math.asin((1-target3())/Math.max(41,Math.max(76,80*scene.height/scene.width)/scale3)),Math.min(1.49,pitch+(e.clientY-prev.clientY)*.006));render3()
+ if(chosen==='ALL'&&(e.shiftKey||e.buttons===2||e.buttons===4)){
+ let d=totalRadius(scene.clientWidth,scene.clientHeight)/scale3/(scene.clientHeight*1.04)
+ let a=(prev.clientX-e.clientX)*d,b=(prev.clientY-e.clientY)*d/Math.max(.25,Math.sin(pitch))
+ fx=Math.min(76,Math.max(-96,fx+a*Math.cos(yaw)+b*Math.sin(yaw)))
+ fz=Math.min(66,Math.max(-49,fz-a*Math.sin(yaw)+b*Math.cos(yaw)));requestFrame3();return}
+ yaw-=(e.clientX-prev.clientX)*.009;pitch=Math.max(Math.asin((1-target3())/Math.max(41,Math.max(76,80*scene.height/scene.width)/scale3)),Math.min(1.49,pitch+(e.clientY-prev.clientY)*.006));requestFrame3()
 }
 scene.onwheel=e=>{e.preventDefault();zoom3(scale3*Math.exp(-e.deltaY*.001))}
-addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail()})
+addEventListener('resize',render3);addEventListener('keydown',e=>{if(e.key==='Escape')leaveDetail();else if(!detail.hidden&&e.key.toLowerCase()==='h'&&!e.repeat)cleanView()})
+const openView=new URLSearchParams(location.search)
+if(openView.has('lite'))rich=false
 if(location.hash==='#P1'&&location.search.includes('4428fd9'))location.hash=location.search.includes('close')?'P3':'P2'
-if(survey[decodeURIComponent(location.hash.slice(1))]){inspect3(decodeURIComponent(location.hash.slice(1)));if(program&&new URLSearchParams(location.search).has('close')&&document.getElementById('extraBtn'))extraView();else if(location.hash==='#A2'&&program)joinView()}
+if(Object.hasOwn(buildingNames,decodeURIComponent(location.hash.slice(1)))){inspect3(decodeURIComponent(location.hash.slice(1)));if(program&&new URLSearchParams(location.search).has('close')&&document.getElementById('extraBtn'))extraView();else if(location.hash==='#A2'&&program)joinView()
+ if(program&&chosen==='ALL'){
+ let key=openView.get('spot'),v=openView.get('view')
+ if(Object.hasOwn(sites,key))flyTo(key)
+ else if(v&&/^[1-6]$/.test(v))vista(Number(v)-1)}
+ if(program&&openView.has('clean'))cleanView(true)}
 </script>
 </html>
+
