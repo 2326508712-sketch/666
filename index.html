@@ -318,6 +318,7 @@ function makeShade(){
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(target,blankTex)
 }
 function bake(){
+ if(gl.cpu)return gl.bakeCPU()
  function set(name,v){gl.uniform1f(gl.getUniformLocation(program,name),v)}
  set('campus',chosen==='ALL'?1:0);set('texel',shadowSize&&rich?1/shadowSize:0)
  if(!shadowSize||!rich)return
@@ -326,9 +327,129 @@ function bake(){
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,72,amount-72)
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,shadowTex);set('shadows',0)
 }
+// 无 WebGL 时使用同一份顶点数组。扫描线绘制三角形，倒深度用于遮挡。
+function rasterEngine(canvas){
+ const ctx=canvas.getContext('2d',{alpha:false})
+ if(!ctx)return false
+ const colors='d0c5b7 436880 334155 29497a 9b9c9e c4c0b5 e9e5da 48743a 946146 283040 7692ad bc412a 217d86 135fae df351a fffaf1 fff1b3 cecbc0 646d75 8aa764 66944f 326942 5c8a3a a2ac4c c55240 843735 99364e 438e96 d28864 c2beb3 767b81 343a42 b7c4cb fff1ba fac133'.split(' ').map(v=>parseInt(v,16))
+ const N=1280,shadow=new Float32Array(N*N)
+ let drawRanges=[],vtx,im,buffer,depth,W,H,pix,zbuf,lightMap=false,wide,sx,sy,dx,dy,F,Xc,Yc
+ const pack=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r)
+ function span(x1,y1,z1,x2,y2,z2,x3,y3,z3,rgb){
+ if(x1<0&&x2<0&&x3<0||x1>=W&&x2>=W&&x3>=W||y1<0&&y2<0&&y3<0||y1>=H&&y2>=H&&y3>=H)return
+ let tmp
+ if(y1>y2){tmp=y1;y1=y2;y2=tmp;tmp=x1;x1=x2;x2=tmp;tmp=z1;z1=z2;z2=tmp}
+ if(y2>y3){tmp=y2;y2=y3;y3=tmp;tmp=x2;x2=x3;x3=tmp;tmp=z2;z2=z3;z3=tmp}
+ if(y1>y2){tmp=y1;y1=y2;y2=tmp;tmp=x1;x1=x2;x2=tmp;tmp=z1;z1=z2;z2=tmp}
+ let first=Math.max(0,Math.ceil(y1)),end=Math.min(H,Math.ceil(y3))
+ if(first>=end)return
+ let a=(x3-x1)/(y3-y1),b=(z3-z1)/(y3-y1),den=x2-x1-a*(y2-y1)
+ if(Math.abs(den)<.000001)return
+ let zx=(z2-z1-b*(y2-y1))/den
+ let m1=(x2-x1)/(y2-y1),m2=(x3-x2)/(y3-y2)
+ for(let j=first;j<end;j++){
+ let x=x1+(j-y1)*a,o=j<y2?x1+(j-y1)*m1:x2+(j-y2)*m2
+ let L=Math.max(0,Math.ceil(Math.min(x,o))),R=Math.min(W,Math.ceil(Math.max(x,o)))
+ let z=z1+(j-y1)*b+(L-x)*zx
+ for(let i=L+j*W,k=R+j*W;i<k;i++,z+=zx)if(z>zbuf[i]){zbuf[i]=z;if(!lightMap)pix[i]=rgb}
+ }}
+ const near=.15
+ function cut(x,y,z,a,b,c,u,v,w,rgb){
+ if(z>=near&&c>=near&&w>=near){
+ span(Xc+x/z,Yc+y/z,1/z,Xc+a/c,Yc+b/c,1/c,Xc+u/w,Yc+v/w,1/w,rgb);return}
+ if(z<near&&c<near&&w<near)return
+ let src=[[x,y,z],[a,b,c],[u,v,w]],poly=[]
+ for(let i=0;i<3;i++){
+ let P=src[i],Q=src[(i+1)%3]
+ if(P[2]>=near)poly.push([Xc+P[0]/P[2],Yc+P[1]/P[2],1/P[2]])
+ if((P[2]<near)!==(Q[2]<near)){
+ let k=(near-P[2])/(Q[2]-P[2])
+ poly.push([Xc+(P[0]+k*(Q[0]-P[0]))/near,Yc+(P[1]+k*(Q[1]-P[1]))/near,1/near])}}
+ for(let i=2;i<poly.length;i++)span(...poly[0],...poly[i-1],...poly[i],rgb)
+ }
+ function bakeCPU(){
+ wide=chosen==='ALL'
+ sx=.5*N/(wide?95:76);sy=.5*N/(wide?72:76);dx=N/2+(wide?10*sx:0);dy=N/2-(wide?6*sy:0)
+ if(!rich)return
+ lightMap=true;W=H=N;zbuf=shadow;shadow.fill(0)
+ let t=vtx
+ for(let i=648;i<t.length;i+=27){
+ let y=t[i+1],b=t[i+10],v=t[i+19]
+ if(y<.002&&b<.002&&v<.002)continue
+ span(dx+(t[i]-.8173*y)*sx,dy+(t[i+2]-.4423*y)*sy,y,
+ dx+(t[i+9]-.8173*b)*sx,dy+(t[i+11]-.4423*b)*sy,b,
+ dx+(t[i+18]-.8173*v)*sx,dy+(t[i+20]-.4423*v)*sy,v,0)}
+ lightMap=false
+ }
+ function draw(c,s,U,V,R){
+ W=canvas.width;H=canvas.height
+ if(!im||im.width!==W||im.height!==H){im=ctx.createImageData(W,H);buffer=new Uint32Array(im.data.buffer);depth=new Float32Array(W*H)}
+ pix=buffer;zbuf=depth;zbuf.fill(0);F=1.04*H;Xc=W*.5;Yc=H*(wide?.4575:.5)
+ const X=fx+s*U*R,Y=Math.max(1,target3()+V*R),Z=fz+c*U*R
+ const C=c*F,S=s*F
+ for(let j=0;j<H;j++){
+ let u=(Yc-j)/F*U-V,s=Math.min(1,Math.sqrt(Math.max(0,u)*1.74)),v=Math.min(1,Math.max(0,-u)*4)
+ let color=night?pack(29+49*(1-s)*(1-v),37+19*(1-s),66+25*(1-s)):u>0?pack(222-137*s,235-77*s,245-26*s):wide?pack(222-31*v,235-29*v,245-34*v):snowy?pack(219,231,242):pack(197,195,184)
+ pix.fill(color,j*W,(j+1)*W)}
+ let t=vtx
+ for(const [start,stop,cx,cy,cz,br] of drawRanges){
+ if(br!==Infinity){
+ let ox=cx-X,oy=cy-Y,oz=cz-Z,proj=ox*s+oz*c,az=-U*proj-V*oy
+ if(az+br<near||Math.abs(ox*c-oz*s)>az*Xc/F+br*Math.hypot(1,Xc/F)||Math.abs(proj*V-oy*U)>az*.55+br*1.19)continue}
+ for(let i=start;i<stop;i+=27){
+ let x=t[i]-X,y=t[i+1]-Y,z=t[i+2]-Z,b=s*x+c*z,a=-U*b-V*y
+ if(t[i+3]*x+t[i+4]*y+t[i+5]*z>0&&t[i+8]!==7&&t[i+8]!==21&&t[i+8]!==22&&t[i+8]!==23)continue
+ let l=t[i+9]-X,m=t[i+10]-Y,n=t[i+11]-Z,d=s*l+c*n,e=-U*d-V*m
+ let o=t[i+18]-X,p=t[i+19]-Y,q=t[i+20]-Z,f=s*o+c*q,g=-U*f-V*p
+ if(a<near&&e<near&&g<near)continue
+ let xx=x*C-z*S,ll=l*C-n*S,oo=o*C-q*S
+ if(xx<-Xc*a&&ll<-Xc*e&&oo<-Xc*g||xx>Xc*a&&ll>Xc*e&&oo>Xc*g)continue
+ let yy=F*(b*V-y*U),mm=F*(d*V-m*U),pp=F*(f*V-p*U)
+ if(yy< -Yc*a&&mm< -Yc*e&&pp< -Yc*g||yy>(H-Yc)*a&&mm>(H-Yc)*e&&pp>(H-Yc)*g)continue
+ let nx=t[i+3],ny=t[i+4],nz=t[i+5],mat=t[i+8]|0,col=colors[mat]
+ let lam=Math.max(0,.599*nx+.733*ny+.325*nz)
+ let light=.711+.427*lam,k=Math.floor(i/54)*16373%729*.00137
+ if(mat===1)light*=.81+.26*k+Math.min(.26,Math.max(0,-y/R))
+ if(mat===7||mat===22||mat===21)light*=.91+.18*k
+ if(snowy&&ny>.7&&mat!==12&&mat!==1)col=0xdbe8ef
+ let red=(col>>16)*light,green=(col>>8&255)*(light+.018),blue=(col&255)*(light+.05)
+ if(night){
+ red*=.23;green*=.31;blue*=.47
+ if(mat===1&&k>.48){red+=203*k;green+=158*k;blue+=89*k}
+ if(mat===11){red+=131;green+=24}
+ if(mat===16){red=255;green=220;blue=144}}
+ let rgb=pack(red,green,blue)
+ if(a>=near&&e>=near&&g>=near)span(Xc+xx/a,Yc+yy/a,1/a,Xc+ll/e,Yc+mm/e,1/e,Xc+oo/g,Yc+pp/g,1/g,rgb)
+ else cut(xx,yy,a,ll,mm,e,oo,pp,g,rgb)}
+ }
+ if(rich&&!night)for(let j=0;j<H;j++){
+ let y=(Yc-j)/F,vy=y*U-V,vz=-y*V-U
+ for(let i=0,k=j*W;i<W;i++,k++){
+ let z=zbuf[k];if(z<=0)continue
+ let D=1/z,t=(i-Xc)/F,h=Y+vy*D
+ let a=Math.round(dx+(X+(c*t+s*vz)*D-.8173*h)*sx),b=Math.round(dy+(Z+(c*vz-s*t)*D-.4423*h)*sy)
+ if(a<1||a>=N-1||b<1||b>=N-1)continue
+ let pos=a+b*N,lim=h+(wide?.069:.22)
+ let occ=(shadow[pos]>lim)+(shadow[pos+1]>lim)+(shadow[pos+N]>lim)+(shadow[pos+N+1]>lim)
+ if(occ){let col=pix[k];pix[k]=pack((col&255)*(1-.088*occ),(col>>8&255)*(1-.075*occ),(col>>16&255)*(1-.059*occ))}}}
+ ctx.putImageData(im,0,0)
+ }
+ function ranges(idx){
+ drawRanges=[]
+ for(let i=0;i<idx.length;i++){
+ let [name,from]=idx[i],to=i+1===idx.length?vtx.length/9:idx[i+1][1]
+ let b=sites[name.split(' · ')[0]]
+ let X=0,Y=0,Z=0,radius=Infinity
+ if(b){X=(b.x-665)*.255;Y=b.h*.069;Z=(b.y-910)*.255;radius=Math.hypot(.14*b.w,.14*b.d,Y)+1.8
+ if(b.id==='G1')radius=16}
+ drawRanges.push([Math.max(648,from*9),to*9,X,Y,Z,radius])
+ }}
+ gl={cpu:true,ranges,bufferData:(k,data)=>{vtx=data;drawRanges=[[648,vtx.length,0,0,0,Infinity]]},draw,bakeCPU};program={};return true
+}
+
 function initGL(){
  gl=scene.getContext('webgl',{antialias:true,alpha:false})
- if(!gl)return false
+ if(!gl)return rasterEngine(scene)
  const vs=`attribute vec3 pos,normal;attribute vec2 coord;attribute float mat;
  uniform vec3 eye,right,up,forward;uniform vec2 screen;uniform highp float reflected;uniform highp float shadows,campus;
  varying vec3 p,n;varying vec2 uv;varying float m;
@@ -859,7 +980,7 @@ function rebuild(partial=false){
  let merged=new Float32Array(chunks.reduce((n,p)=>n+p.length,0)),at=0,offset=[]
  for(let part of chunks){offset.push(at/9);merged.set(part,at);at+=part.length}
  if(typeof exportCampus==='function')exportCampus(merged,idx.map(([n,i])=>[n,offset[i]]))
- gl.bufferData(gl.ARRAY_BUFFER,merged,gl.STATIC_DRAW);amount=merged.length/9;return
+ gl.bufferData(gl.ARRAY_BUFFER,merged,gl.STATIC_DRAW);amount=merged.length/9;if(gl.cpu)gl.ranges(idx.map(([n,i])=>[n,offset[i]]));return
  }
 
  if(id[0]==='R'){
@@ -1478,9 +1599,11 @@ function totalRadius(w,h){
 function render3(){
  if(detail.hidden||!gl||!program)return
  let w=scene.clientWidth,h=scene.clientHeight,D=Math.min(devicePixelRatio,chosen==='ALL'?1.35:2)
+ if(gl.cpu)D=Math.min(D,Math.sqrt((touch3.size?540000:2050000)/(w*h)))
  if(scene.width!==Math.round(w*D)||scene.height!==Math.round(h*D)){scene.width=Math.round(w*D);scene.height=Math.round(h*D)}
- gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ if(!gl.cpu){gl.viewport(0,0,scene.width,scene.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
  let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),radius=chosen==='ALL'?totalRadius(w,h)/scale3:Math.min(224,(/^P[23]$/.test(chosen)?(chosen==="P3"?Math.max(16,14*h/w):Math.max(28,36*h/w)):Math.max(extra?55:76,(joined?143:80)*h/w))/scale3)
+ if(gl.cpu)return gl.draw(c,s,u,v,radius)
  let uniform=(n,...a)=>gl.uniform3f(gl.getUniformLocation(program,n),...a)
  uniform('eye',fx+s*u*radius,Math.max(1,target3()+v*radius),fz+c*u*radius);uniform('forward',-s*u,-v,-c*u);uniform('up',-s*v,u,-c*v);uniform('right',c,0,-s)
  gl.uniform2f(gl.getUniformLocation(program,'screen'),2.08*h/w,2.08)
@@ -1547,7 +1670,7 @@ function inspect3(id){
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+ '内院入口' +'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
  if(/^P[23]$/.test(id))builds.innerHTML+='<button onclick="inspect3(&quot;'+(id==='P2'?'P3':'P2')+'&quot;)">'+(id==='P2'?'七号楼快递柜':'九号楼新站')+'</button>'
- caption.textContent=buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
+ caption.textContent=(gl.cpu?'兼容模式 · ':'')+buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
  yaw=id==='ALL'?.35:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.924:/^D[13]$/.test(id)?1.12:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;scale3=id==='ALL'?.874:/^D[13]$/.test(id)?.87:id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
@@ -1565,7 +1688,7 @@ scene.addEventListener?.('webglcontextlost',e=>{e.preventDefault();gl=null;progr
 scene.addEventListener?.('webglcontextrestored',()=>{if(!detail.hidden){rich=false;inspect3(chosen)}})
 
 scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);touch3.set(e.pointerId,e)}
-scene.onpointerup=scene.onpointercancel=e=>touch3.delete(e.pointerId)
+scene.onpointerup=scene.onpointercancel=e=>{touch3.delete(e.pointerId);if(gl&&gl.cpu)requestFrame3()}
 function zoom3(v){scale3=Math.min(chosen==='ALL'?56:3.25,Math.max(chosen==='ALL'?.69:.44,v));requestFrame3()}
 scene.onpointermove=e=>{
  let prev=touch3.get(e.pointerId);if(!prev)return
