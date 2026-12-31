@@ -20,7 +20,9 @@ add('A6','能机楼',630,853,34,34,23);add('A7','学术交流及学生事务中�
 ;[['经外楼',870,875,32,32,21],['数理楼',870,944,32,32,21],['电计楼',817,954,36,37,22],['大学生文化活动中心',774,945,30,29,19],['环化楼',870,808,32,31,22],['留学生及教师宿舍',829,790,30,23,22]].forEach(([n,x,y,w,d,h],i)=>add('B'+(i+1),n,x,y,w,d,h,i==3||i==5?2:1))
 ;[[590,1035],[630,1035],[608,1070],[670,1070],[746,1070],[780,1070],[820,1070],[774,1035],[812,1035]].forEach(([x,y],i)=>add('C'+(i+1),'一二三四五六七八九'[i]+'号学生公寓',x,y,i==2?76:30,y==1070?10:30,[22,22,23,39,39,22,22,22,22][i],2))
 add('C10','一号食堂',679,1032,31,27,13,2);add('C11','卫生所',741,1040,12,17,9,2);add('D2','综合体育馆',507,1065,52,25,17,3);add('D3','田径场',520,998,61,95.22,0,3)
-add('D1','室外球场',530,879,43,103,0,3)
+add('D1','室外球场',530,905.4,43.5,52.2,0,3)
+add('D4','气膜体育馆（在建）',530,853.5,41,50,21.93,3)
+add('D5','单杠区',519.5,1049.1,33.34,5.31,2.8,3)
 add('E1','西区附属用房',407,965,22,19,9,2);add('E2','创新创业工程训练中心',417,929,27,31,15);add('E3','能源中心',446,872,22,46,15,2)
 add('科技','电力科技大楼',583,881,39,106,34)
 add('宿10','十号学生公寓',724,749,74,9,43,2)
@@ -37,6 +39,8 @@ for(let [id,dorm,n,w,d,h] of [['P2','C9','新快递站',5.7,15.05,5],['P3','C7',
  notes[id]=(id==='P2'?'上海电力大学快递服务中心':'室外自提柜')+' · 紧贴'+o.n+'东墙，位于二号门道路西侧。'
  alias[id]=num+'号公寓 '+num+'号宿舍楼 '+(id==='P2'?'九号公寓 新快递站 快递服务中心 驿站 寄件 取件':'七号公寓 自提柜 取件柜 快递柜')
 }
+Object.assign(alias,{D1:'室外篮球场 篮球',D3:'操场 跑道 田径场入口 铁丝网 大门 围网 足球场',D4:'气膜馆 气囊 气膜体育馆 白色场馆 在建 新体育馆',D5:'单杠 引体向上 器械区 锻炼 体测'})
+Object.assign(notes,{D4:'室外篮球场北侧，按在建状态复原。建筑尺寸和临时设施为估计。<br><a href="https://shiep.edu.cn/49/1f/c6407a280863/page.htm" target="_blank" style="color:#75ead4">校方开工报道 ↗</a>',D5:'位于田径场南端和综合体育馆之间。器械数量与间距为示意。',D3:'沿场界布置菱形铁丝网，大门朝向校内道路。门位按路口推定。'})
 alias.P1='旧站 快递站 驿站 快递服务中心 取件 寄件 包裹 体育馆'
 notes.P1='校方确认近邻宝快递服务中心位于体育馆附近，具体入口为示意。<br><a style="color:#75ead4" target="_blank" href="https://www.shiep.edu.cn/3f/16/c6425a278294/page.htm">校方通知 ↗</a>'
 ;[759,816,880,939,1008,1057].forEach((y,i)=>{
@@ -236,7 +240,29 @@ else if(k===4){
 col='#ffce75'
 for(let j of [-1,1])box(x+(w>d?9*j:0),y+(w>d?0:9*j),5,5,8,col)
 rect(x,y,w,d,9,'#98632c',col);rect(x,y,w-2,d-2,9,col,col)
-}else if(id==='D1'){rect(x,y-27,39,47,0,'#136253','#98eacc');line([[x-19,y-27],[x+19,y-27]],'#fff',.55)}else if(!h){for(let j=0;j<6;j++){let pts=[];for(let r=0;r<64;r++){let l=r*Math.PI/32;pts.push([x+(29-j*1.6)*Math.cos(l),y+(29-j*1.6)*Math.sin(l)+(r<32?17:-17)])}path(pts,j==5?'#136253':'#984859','#ffc1ae',.45)}rect(x,y,31,60,0,null,'#adecd8');line([[x-16,y],[x+16,y]],'#adecd8',.6);box(490,999,6,53,8,col)}
+}else if(id==='D4'){
+ rect(x,y,w,d,0,'#8e9fa7',col)
+ for(let k=0;k<=15;k++){
+  let q=k/16,level=Math.sin(q*Math.PI/2),r=Math.cos(q*Math.PI/2)
+
+  path(Array.from({length:56},(_,i)=>[x+16.02*r*Math.sin(i*Math.PI/28),y+21.34*r**.72*Math.cos(i*Math.PI/28),h*level]),'rgb('+(180+64*level)+','+(193+55*level)+','+(204+47*level)+')')
+ }
+ box(x,y+22,4,3,2.8,'#2c5069')
+}else if(id==='D5'){
+ rect(x,y,w,d,0,'#aa5948','#e9ebd6')
+ for(let j of [-1,1])for(let k=-2;k<=2;k++){
+ let a=x+k*6,b=y+j*1.45
+ for(let u of [-1,1])line([[a+u*1.9,b,0],[a+u*1.9,b,2.6]],'#73b4d2',1.2)
+ line([[a-1.9,b,2.6],[a+1.9,b,2.6]],'#ffdb78',1.6)}
+}else if(id==='D1'){
+ rect(x,y,w,d,0,'#af7765')
+ for(let i=-1.5;i<=1.5;i++)for(let j=-1;j<=1;j++){
+ let a=x+10.48*i,b=y+j*17;rect(a,b,8.25,15.2,0,'#398896','#c9e4df');line([[a-4.12,b],[a+4.12,b]],'#e9f9e7',.65)}
+}else if(!h){for(let j=0;j<6;j++){let pts=[];for(let r=0;r<64;r++){let l=r*Math.PI/32;pts.push([x+(29-j*1.6)*Math.cos(l),y+(29-j*1.6)*Math.sin(l)+(r<32?17:-17)])}path(pts,j==5?'#136253':'#984859','#ffc1ae',.45)}rect(x,y,31,60,0,null,'#adecd8');line([[x-16,y],[x+16,y]],'#adecd8',.6);box(490,999,6,53,8,col)
+ let pts=[[547.3,1010.2],[547.3,1046.22],[485.59,1046.22],[485.59,949.61],[547.3,949.61],[547.3,1005.8]]
+ for(let hh of [0,3.15])line(pts.map(([x,y])=>[x,y,hh]),'#2d5556',1.18)
+ for(let z0 of [1005.8,1010.2])box(547.3,z0,.65,.65,3.8,'#ffcf69')
+ rect(551.6,1008,8.3,4.2,.21,'#d8d3c5')}
 else{
 rect(x,y,w+6,d+5,0,'#071928',col+'70')
 if(natural&&view!==1){architecture(o);if(active)rect(x,y,w+6,d+5,0,null,'#ffdd77')}else if(id=='宿10'){box(x,y-10,46,12,52,col);box(x,y+10,46,12,52,col)}
@@ -320,6 +346,7 @@ nav #air3{color:#90f5da;font-weight:600}
 #reel #other3{position:absolute;top:calc(5% + 3px);right:calc(3.2% + 56px);background:#0c1c30b8;border:1px solid #f5e5bd54;color:#ffdfae;font-weight:500;transition:opacity .22s}
 #reel #edges3[aria-pressed=true],#switcher #wire3[aria-pressed=true]{color:#ffdeb6;background:#624529}
 #detail.filmhide #other3{visibility:hidden;opacity:0;pointer-events:none}
+#builds #sports3{color:#a8e1fe;background:#123f60;border:1px solid #88c7eb66}#builds #sports3:hover{background:#24567a}
 #views{flex-wrap:wrap}
 #tour3 #builds select{max-width:44%!important}
 #switcher button{white-space:nowrap}
@@ -333,7 +360,7 @@ nav #air3{color:#90f5da;font-weight:600}
 @media(max-width:368px){nav button{font-size:12px;padding:6px 3px}#builds select{max-width:31%!important}#views{flex-wrap:wrap}}
 </style>
 <div id="detail" hidden><canvas id="scene"></canvas><div id="reel" hidden>
- <button id="other3" onclick="beginFlight(true,!lightFilm)" title="切换影片">日间航拍</button><div id="filmcap"><div id="sub3"></div><strong id="shot3"></strong></div>
+ <button id="other3" onclick="beginFlight(true,sportFilm?true:lightFilm?false:&quot;sports&quot;)" title="切换影片">日间航拍</button><div id="filmcap"><div id="sub3"></div><strong id="shot3"></strong></div>
  <div id="flightctrl">
  <button onclick="jump3(-1)" aria-label="上一镜" title="上一镜（←）" class="skip3">❮</button>
  <button id="play3" title="空格播放或暂停" onclick="playFlight()">播放</button>
@@ -405,7 +432,7 @@ function extraView(){
 }
 let joined=false
 function joinView(){if(extra)extraView();joined=!joined;yaw=0;pitch=.045;scale3=joined?.73:1;quality(rich);document.getElementById('pairBtn').textContent=joined?'单楼':'双塔连廊'}
-const survey={ALL:Object.keys(sites).length+' 个点位 · 临港校区外景重建',D1:'室外球场 · 分区及数量参照航拍推定',科技:'电力科技大楼 · 三道横翼、浅色挑檐、空中花园与多层裙房',B3:'人工智能学部 · 转角玻璃窗、深色窗框与入口展示屏',B5:'环化楼 · 架空端部、三列高窗与横向连窗',A6:'能机楼 · 广场侧柱廊及玻璃窗带，背面推定',A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥 · 桥位示意',R7:'食堂双层连廊 · 红色镂空踏步、上下层步道与转角平台，尺度和桥位为估计值',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
+const survey={ALL:Object.keys(sites).length+' 个点位 · 临港校区外景重建',D1:'室外篮球场 · 北接气膜体育馆',D3:'环场铁丝网 · 东侧临路大门位置按路口推定',D4:'篮球场北侧 · 气膜拱顶与施工围挡，尺寸估算',D5:'田径场与综合体育馆之间 · 器械数量示意',科技:'电力科技大楼 · 三道横翼、浅色挑檐、空中花园与多层裙房',B3:'人工智能学部 · 转角玻璃窗、深色窗框与入口展示屏',B5:'环化楼 · 架空端部、三列高窗与横向连窗',A6:'能机楼 · 广场侧柱廊及玻璃窗带，背面推定',A8:'第二食堂 · 折角楼翼、临街店面和绿化露台',宿10:'三期公寓 · 深色阳台、错层浅色框架与橙色隔板',D2:'体育馆 · 横向窗带与外挑檐口，轮廓推定',D3:'田径场 · 分道跑道、看台和场边楼群示意',G1:'校名石、中轴花坛、校训石与远处图文中心',C10:'一食堂 · 外楼梯和超市位置按照片推定',R4:'滨水步行拱桥 · 桥位示意',R5:'生活区桥 · 桥位示意',R7:'食堂双层连廊 · 红色镂空踏步、上下层步道与转角平台，尺度和桥位为估计值',P1:'体育馆旁历史点位 · 造型示意，运营情况待核',P2:'紧贴九号学生公寓东墙 · 蓝色弧形门头与双入口',P3:'紧贴七号学生公寓东墙 · 红白自提柜与蓝色编号牌',A0:'约 44.5 米 · 十排窗格、七层中窗与错缝基座',A2:'约 22 米 · 内院门廊、六段楼梯窗与双塔连廊',A3:'约 22 米 · 玻璃楼梯塔、横向窗带与架空连廊',A1:'约 22 米 · 参照同组教学楼推定',B4:'屋面约 19 米 · 滨水红楼斜切转角与深窗，屋顶设备位置为示意'}
 const descriptions={B3:'双侧楼翼、深色玻璃转角、架空入口与屋顶光伏阵列',A1:'运动场侧 · 围合式庭院、浅色竖向遮阳构件和屋顶光伏板',A2:'中段教学楼 · 双排教学空间、横向窗带与连廊',A3:'河道侧 · 端部楼梯间、长窗带和内院'}
 let gl,program,buffer,amount,chosen='B3',rich=true,yaw,pitch,scale3=1
 let shadowTex,shadowFB,shadowSize=0,blankTex
@@ -495,7 +522,7 @@ function rasterEngine(canvas){
  lightMap=false
  }
  function draw(c,s,U,V,R){
- let blueCPU=(showFlight&&lightFilm)?hour3>1.5:night
+ let blueCPU=(showFlight&&(lightFilm||sportFilm))?hour3>1.5:night
  W=canvas.width;H=canvas.height
  if(!im||im.width!==W||im.height!==H){im=ctx.createImageData(W,H);buffer=new Uint32Array(im.data.buffer);depth=new Float32Array(W*H)}
  pix=buffer;zbuf=depth;zbuf.fill(0);F=projection*H*.5;Xc=W*.5;Yc=H*(wide?.5-.5*shift3:.5)
@@ -1029,6 +1056,245 @@ function rebuild(partial=false){
  }
 
 
+ // Sports grounds. All lengths inside these functions are metres.
+ function unit3(v){let d=Math.hypot(...v)||1;return v.map(u=>u/d)}
+ function cross3(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+ function diff3(a,b){return a.map((x,i)=>x-b[i])}
+ function pipe3(a,b,r,m=2,N=rich?8:4,end=r,caps=false){
+  const t=unit3(diff3(b,a)),u=unit3(cross3(t,Math.abs(t[1])>.91?[0,0,1]:[0,1,0])),v=cross3(t,u)
+  const dir=i=>u.map((x,j)=>x*Math.cos(i*2*Math.PI/N)+v[j]*Math.sin(i*2*Math.PI/N))
+  const pt=(p,d,R)=>p.map((x,j)=>x+d[j]*R)
+  for(let i=0;i<N;i++){
+   let l=dir(i),h=dir(i+1),A=pt(a,l,r),D=pt(b,l,end),B=pt(a,h,r),C=pt(b,h,end)
+   quad(A,B,C,D,dir(i+.5),m)
+   if(caps){quad(a,B,A,a,t.map(x=>-x),m);quad(b,D,C,b,t,m)}
+  }
+ }
+ // Standalone diamond wires clipped at each boundary, independent of the track.
+ function chain(x,z,a,b,H=3.15,spacing=2.76,mesh=true){
+  let l=Math.hypot(a-x,b-z),dx=(a-x)/l,dz=(b-z)/l,n=Math.ceil(l/spacing),lower=.175
+  let P=(u,y,o=0)=>[x+u*dx+dz*o,y,z+u*dz-dx*o]
+  for(let j=0;j<=n;j++){
+   let f=j*l/n,[X,_,Z]=P(f,0)
+   block(X,0,Z,.10,H+.08,.10,2)
+   if(rich){block(X,.02,Z,.235,.185,.235,4);block(X,H+.08,Z,.115,.036,.115,31)}
+  }
+  for(let h of [lower,H])pipe3(P(0,h),P(l,h),.04,2,5)
+  if(rich)pipe3(P(0,H*.51),P(l,H*.51),.014,2,4)
+  if(!mesh)return
+  const gap=rich?.154:.49, width=rich?.0066:.012,hh=H-lower
+  for(let s of pair){
+   for(let k=-Math.ceil(hh/gap);k<=l/gap;k++){
+    let origin=k*gap,u=Math.max(0,origin),v=Math.min(l,origin+hh)
+    if(v-u<.014)continue
+    let y=q=>s===1?lower+q-origin:H-q+origin
+    let pt=(q,d)=>P(q-d*s*width,y(q)+d*width,s*.0035)
+    quad(pt(u,-1),pt(v,-1),pt(v,1),pt(u,1),[dz,0,-dx],21)
+   }
+  }
+ }
+ function perimeter(){
+  const west=-64,east=50.8,north=-90,south=89.7,door=18.60,half=4.1
+  // The western leg runs behind the grandstand. The open leaves fold inside the field.
+  let loop=[[east,door+half],[east,south-5],[east-5,south],[west+5,south],[west,south-5],
+            [west,north+5],[west+5,north],[east-5,north],[east,north+5],[east,door-half]]
+  for(let i=1;i<loop.length;i++)chain(...loop[i-1],...loop[i])
+  block(-6.63,-.166,0,115.18,.159,180.18,19)
+  block(49.42,.003,0,2.31,.025,177.8,27)
+  block(-49.22,.003,0,1.44,.025,177.8,27)
+  block(56.75,-.09,door,15.8,.168,11.24,17)
+  block(55.79,.08,door,13.82,.012,8.2,29)
+  for(let i=-4;i<=4;i++)block(57+i*1.47,.094,door,.028,.008,8.24,30)
+  for(let j of pair){
+   let z=door+j*half
+   block(east,0,z,.54,3.58,.56,9)
+   block(east,3.57,z,.61,.14,.62,6)
+   block(east,3.72,z,.42,.19,.43,16)
+   block(east+.28,1.15,z,.048,.88,.46,13)
+   for(let t=0;t<4;t++)block(east+.31,1.29+t*.15,z,.02,.048,t===3?.16:.31,15)
+   block(east+.31,1.92,z,.02,.05,.35,34)
+   block(57.15,0,door+5.58*j,14.92,.14,.14,6)
+   block(57,.005,door+6.29*j,10.45,.47,1.18,21)
+   let G=(q,h)=>[east-.26-.965*q,h,z-j*(.05+.261*q)]
+   for(let y of [.2,.56,2.43,2.97])pipe3(G(0,y),G(3.91,y),.048,2,6)
+   for(let t=0;t<=26;t++)pipe3(G(3.91*t/26,.17),G(3.91*t/26,3.02),t%13?.019:.052,2,5)
+   if(rich){pipe3(G(.06,.22),G(3.86,2.39),.037,2,5)
+    for(let h of [.39,2.64])pipe3(G(0,h),G(0,h+.2),.077,34,7)}
+   for(let u=0;u<2;u++){
+    let b=59.12,c=door+j*(1.16+2.13*u)
+    pipe3([b,.09,c],[b,.89,c],.08,2,8,.08,true)
+    for(let h of [.67,.76])pipe3([b,h,c],[b,h+.041,c],.083,34,8)
+   }
+  }
+  // Painted stagger marks, lanes and narrow field drains.
+  for(let s of pair)for(let k=0;k<8;k++){
+    let r=37.11+1.22*k,phi=k*2*Math.PI*1.22/r
+    let p=(R,da)=>[s*R*Math.cos(phi+da),.17,s*(42.195+R*Math.sin(phi+da))]
+    quad(p(r-.6,0),p(r+.6,0),p(r+.6,.004),p(r-.6,.004),[0,1,0],15)
+    for(let l=-2;l<=2;l++)block(s*r,.16,l*13.5,.56,.007,.118,l===1?34:15)
+  }
+  for(let j of pair){
+   block(j*46.73,.021,0,.21,.042,84.39,4)
+   if(rich)for(let k=-31;k<=31;k++)block(j*46.73,.064,k*1.316,.196,.016,.059,31)
+  }
+ }
+ function calisthenics(){
+  // Rubber tiles in two rows with an open spine between them.
+  block(0,-.105,0,62,.135,9.82,4)
+  block(0,.03,0,61.6,.044,9.50,25)
+  block(0,.074,0,61.61,.011,1.75,27)
+  for(let j of pair){
+   for(let z of [.94,4.67])block(0,.087,j*z,61.48,.008,.06,6)
+   for(let k=-2;k<=2;k++){
+    let off=11*k,z=j*2.75
+    block(off,.074,z,9.9,.027,3.06,24)
+    for(let s of pair){
+     block(off+s*4.81,.102,z,.08,.006,2.83,28)
+     block(off,.103,z+s*1.381,9.67,.005,.053,28)
+    }
+    // Shared uprights with paired collars, anchor plates and staggered heights.
+    let h=j>0?[2.16,2.36,2.56]:[1.69,1.91,2.11]
+    for(let t=0;t<4;t++){
+     let x=off+(t-1.5)*2.18,H=h[Math.min(t,2)]+.16
+     block(x,.101,z,.319,.044,.319,31)
+     if(rich)for(let s of pair)for(let r of pair)block(x+s*.12,.147,z+r*.12,.028,.026,.028,6)
+     pipe3([x,.14,z],[x,H,z],.062,13,rich?12:5)
+     pipe3([x,.146,z],[x,.36,z],.089,2,8,.075,true)
+     pipe3([x,H,z],[x,H+.078,z],.072,34,8,.04,true)
+     if(t<3){
+      let a=h[t]
+      pipe3([x,a,z],[x+2.18,a,z],.021,31,rich?10:5)
+      if(rich)for(let s of pair)pipe3([x+1.09+s*.23,a,z],[x+1.09+s*.59,a,z],.0228,4,8)
+      for(let e of [x,x+2.18])pipe3([e,a-.057,z],[e,a+.057,z],.073,34,8,.073,true)
+     }
+    }
+   }
+   for(let x of [-28.7,28.7]){
+    for(let r of pair)block(x,.087,zPos(j,r),.53,.4,.13,2)
+    for(let r=-1;r<=1;r++)block(x+r*.16,.485,j*2.76,.135,.081,2.1,8)
+   }
+  }
+  function zPos(j,r){return j*2.76+r*.82}
+ }
+ function airHall(){
+  // Transverse inflated arches on a rounded footprint. The seam grooves contract
+  // towards both end caps. The membrane itself is a continuous parametric mesh.
+  const W=29.8,L=39.7,H=21.35,pi=Math.PI,panels=16
+  const U=rich?56:24,M=rich?8:4,V=M*panels
+  function skin(u,v,lift=0){
+   let r=(u-.5)*pi,f=(v-.5)*2,t=f*(1.345-.345*f*f)
+   let bell=Math.pow(Math.max(0,1-Math.abs(t)**4),.335)
+   let h=Math.sqrt(Math.max(0,1-Math.abs(t)**2.74)),bulge=(.183*Math.sin(pi*panels*v)**2+lift)*bell
+   if(Math.abs(f)>.999999)return [0,.395,Math.sign(f)*L]
+   return [(W*bell+bulge)*Math.sin(r),.395+(H*h+bulge)*Math.cos(r),L*t]
+  }
+  function tile(P,Q,R,S,m){
+   let n=unit3(cross3(diff3(R,P),diff3(Q,S)))
+   quad(P,Q,R,S,n,m)
+  }
+  for(let j=0;j<V;j++){
+   let v=j/V,w=(j+1)/V
+   for(let i=0;i<U;i++){
+    let a=i/U,b=(i+1)/U
+    tile(skin(a,v),skin(b,v),skin(b,w),skin(a,w),15)
+   }
+   for(let i of [0,1]){
+    let A=skin(i,v),B=skin(i,w),move=(p,y,e)=>[p[0]*(1+e),y,p[2]*(1+e)]
+    const rim=(y,h,e,d,m)=>tile(move(A,y,e),move(B,y,e),move(B,h,d),move(A,h,d),m)
+    rim(.02,.22,.026,.026,4);rim(.22,.225,.026,.014,9)
+    rim(.225,.59,.014,.012,13);rim(.59,.60,.012,-.003,2)
+    if(rich){
+     rim(.26,.31,.0146,.0146,6)
+     let [x,_,z]=move(A,.2,.02);block(x,.23,z,.117,.114,.11,31)
+    }
+   }
+  }
+  if(rich){
+   // Seams and secondary straps follow the pressure surface, avoiding straight chords at the ends.
+   for(let j=1;j<panels;j++){
+    let v=j/panels
+    for(let i=0;i<U;i++){
+     let a=i/U,b=(i+1)/U,r=.00067
+     tile(skin(a,v-r,.019),skin(b,v-r,.019),skin(b,v+r,.019),skin(a,v+r,.019),32)
+    }
+   }
+   for(let i=4;i<U;i+=6){
+    let a=i/U,r=.00041
+    for(let j=0;j<V;j++)tile(skin(a-r,j/V,.038),skin(a+r,j/V,.038),skin(a+r,(j+1)/V,.038),skin(a-r,(j+1)/V,.038),32)
+   }
+  }
+  block(0,-.134,0,76,.149,93,17)
+  block(0,.016,0,67.1,.022,85.9,4)
+  // Arched entry vestibule on south end. A shallow air lock projects from the skirt.
+  block(0,.04,41.5,7.06,.142,6.24,29)
+  block(0,.18,41.27,5.62,2.67,5.41,2)
+  for(let i=0;i<20;i++){
+   let T=(n,z)=>[3.02*Math.cos(n*pi/20),2.78+1.39*Math.sin(n*pi/20),z]
+   let a=T(i,44.36),b=T(i+1,44.36)
+   tile(a,T(i,38.2),T(i+1,38.2),b,6)
+   quad([0,2.78,44.36],a,b,[0,2.78,44.36],[0,0,1],13)
+   pipe3(a,b,.075,15,5)
+  }
+  block(0,2.71,44.28,5.93,.124,.2,6)
+  block(0,1.29,44.185,5.26,.076,.042,13)
+  for(let s of pair){
+   block(1.33*s,.24,44.02,2.54,2.48,.17,1)
+   block(.68*s,.26,44.12,1.28,2.33,.054,3)
+   block(.117*s,1.1,44.18,.05,.57,.09,6)
+   block(2.77*s,.18,44.23,.42,2.66,.36,6)
+   block(29.95,.06,s*14,3.7,2.71,4.22,6)
+   block(31.85,.18,s*14,.13,2.43,3.66,2)
+   block(30.25,2.79,s*14,3.95,.2,4.43,13)
+   if(rich)for(let k=-9;k<=9;k++)block(31.95,.28+(k+9)*.119,s*14,.09,.039,3.44,4)
+  }
+  // Service outlets and fans with horizontal duct runs.
+  for(let k=-1;k<=1;k++){
+   let z=k*4.75
+   block(33,.07,z,3.33,1.92,4.21,32)
+   for(let r of pair){
+    pipe3([29.4,1,z+r],[31.84,1,z+r],.59,30,12)
+    pipe3([32.94,2,z+r],[32.94,2.12,z+r],.75,2,14,.75,true)
+    if(rich)for(let i=-4;i<=4;i++)block(34.71,1+i*.16,z+r,.145,.046,1.69,31)
+   }
+  }
+  // Hoarding, construction warning rails and material stacks. Leave a work entrance to the south.
+  function board(x,z,a,b){
+   let L=Math.hypot(a-x,b-z),n=Math.ceil(L/3.55),s=(a-x)/L,t=(b-z)/L
+   let p=(u,y)=>[x+u*s,y,z+u*t]
+   for(let i=0;i<n;i++){
+    let v=i*L/n,w=(i+1)*L/n
+    for(let [y,Y,m] of [[.035,.29,2],[.29,1.8,i%5?32:13],[1.8,1.89,13]]){
+     quad(p(v,y),p(w,y),p(w,Y),p(v,Y),[t,0,-s],m)
+     if(gl.cpu)quad(p(v,y),p(w,y),p(w,Y),p(v,Y),[-t,0,s],m)
+    }
+    let [X,_,Z]=p(v,0);block(X,0,Z,.09,1.99,.09,2)
+    if(rich)block(X,.006,Z,.36,.28,.34,4)
+   }
+  }
+  board(-37,-45,37,-45);board(37,-45,37,45.9);board(37,45.9,5.3,45.9)
+  board(-5.3,45.9,-37,45.9);board(-37,45.9,-37,-45)
+  for(let j of pair){
+   block(5.31*j,.02,45.90,.19,2.18,.19,31)
+   for(let t=0;t<2;t++){
+    let x=j*(2.08+t*3.85),z=45.7
+    for(let r of pair){block(x+1.51*r,.04,z,.15,1.05,.18,25);block(x+1.51*r,.04,z,.31,.11,.7,2)}
+    for(let i=-5;i<=5;i++)block(x+.317*i,.79,z,.316,.274,.16,i%2?34:31)
+   }
+   for(let k=0;k<6;k++){
+    let x=j*(6.95+k*3.43)
+    block(x,.02,46.27,.384,.082,.384,31)
+    pipe3([x,.096,46.27],[x,.677,46.27],.16,14,8,.044,true)
+    pipe3([x,.33,46.27],[x,.46,46.27],.121,15,8,.092)
+   }
+  }
+  for(let k=0;k<4;k++){
+   let x=-31+k*3.1
+   block(x,.05,40.41,2.33,.22,3.56,8)
+   for(let l=0;l<=k+2;l++)block(x,.28+.123*l,40.41,2.25,.094,3.53,6)
+  }
+  for(let k=0;k<9;k++)pipe3([32+k*.37,.24,23.11],[32+k*.37,.24,34.78],.168,30,8,.168,true)
+ }
+
  const id=chosen,o=sites[id],pair=[-1,1]
  if(id==='ALL'){
  const u=.255,V=u/meters,X=x=>(x-665)*u,Z=z=>(z-910)*u,items=Object.values(sites),tau=2*Math.PI
@@ -1066,7 +1332,7 @@ function rebuild(partial=false){
  strip(...a,...b,1.25,.061,21)}
  mark('铺装 · 建筑前场与步道')
  for(let {x,y:z,w,d,id:k} of items){
- if(/^[RGP]|^D[13]$/.test(k))continue
+ if(/^[RGP]|^D[1345]$/.test(k))continue
  flat(x,z,w+4.2,d+4,.054,17)
  if(/^A[1-3]$|^B[1235]$|A6|A7/.test(k)){
  flat(x,z,w*.4,d*.39,.065,19);flat(x,z,2,d+15,.078,17);flat(x,z,w+10,1.95,.075,17)}
@@ -1241,6 +1507,7 @@ function rebuild(partial=false){
  for(let i=0;i<=n;i++){
  let x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n
  if(Math.abs(x-river(z))<11||items.some(b=>Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.y)<b.d/2))continue
+ if(x===551.7&&Math.abs(z-1008)<3.1){x=550.6;z=1004.1}
  slab(x,z,.1,.1,.14,2,4.6);slab(x,z,.22,.22,4.65,16,.67)}}
  for(let x of [690,707,781,793,805,817])for(let j of pair){
  let z=909+j*10;slab(x,z,1.8,.35,.44,8,.13);for(let k of pair)slab(x+k*.72,z,.1,.32,.09,2,.36)}
@@ -1317,6 +1584,7 @@ function rebuild(partial=false){
  }
  function tree(x,z,size=1){
  if(x>685&&x<734&&z>1042&&z<1053)return
+ if(x>550&&x<554&&Math.abs(z-1008)<3)z=z<1008?1004.57:1011.55
  let r=(1.34+.83*rnd())*size,h=(4.1+2.9*rnd())*size,Y=h*.85+1,mat=[7,7,21,22,22,20,23][Math.floor(rnd()*7)]
  if(rich&&program&&!gl.cpu){
  slab(x,z,.118,.118,.06,8,Y)
@@ -1358,11 +1626,12 @@ function rebuild(partial=false){
  quad(P(i,1),P(i+1,1),vec(x+.26*r,z,Y+r*1.8),vec(x+.26*r,z,Y+r*1.8),[b*.53,.85,c*.53],mat)
  quad(P(i,0),P(i+1,0),P(i+1,1),P(i,1),[b,.09,c],mat)
  if(rich)quad(P(i,0),P(i+1,0),vec(x,z,Y-r*1.35),vec(x,z,Y-r*1.35),[b*.63,-.77,c*.63],mat)}}
+ const plantLots=items.filter(u=>!/^D[145]$/.test(u.id)).concat([{x:530,y:879,w:43,d:103}])
  function plant(x,z,r){
  if(x>825&&x<850&&z>1022&&z<1079)return
  if(x>679&&x<722&&Math.abs(z-909)<22)return
  if(x>739&&x<788&&Math.abs(z-909)<21)return
- if(Math.abs(x-river(z))<11||items.some(b=>Math.abs(b.x-x)<b.w/2+1&&Math.abs(b.y-z)<b.d/2+1))return
+ if(Math.abs(x-river(z))<11||plantLots.some(b=>Math.abs(b.x-x)<b.w/2+1&&Math.abs(b.y-z)<b.d/2+1))return
  if(Math.abs(z-909)<13&&x>666&&x<945)return
  for(let P of routeLines)for(let i=1;i<P.length;i++){
  let [a,b]=P[i-1],dx=P[i][0]-a,dz=P[i][1]-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
@@ -1477,7 +1746,7 @@ function rebuild(partial=false){
  for(let i=0;i<arr.length;i+=9){x0=Math.min(x0,arr[i]);x1=Math.max(x1,arr[i]);z0=Math.min(z0,arr[i+2]);z1=Math.max(z1,arr[i+2]);H=Math.max(H,arr[i+1])}
  let sx=u*(turn?d:w)/(x1-x0),sz=u*(turn?w:d)/(z1-z0),sy=h?V*h/H:V,cx=(x0+x1)/2,cz=(z0+z1)/2
  if(/^A[23]$/.test(k)){sx=u*34/50;cx=0}
- if(k==='D3'){sx=sz=V;cx=cz=0}
+ if(/^D[1345]$/.test(k)){sx=sz=sy=V;cx=cz=0}
  for(let i=0;i<arr.length;i+=9){
  let a=(arr[i]-cx)*sx*rev,b=(arr[i+2]-cz)*sz*rev
  let nx=arr[i+3]/sx*rev,ny=arr[i+4]/sy,nz=arr[i+5]/sz*rev,L=Math.hypot(nx,ny,nz)||1
@@ -2008,6 +2277,10 @@ function rebuild(partial=false){
  for(let j of pair){block(0,17.04,17.74*j,57,.25,3.8,3);block(j*27.4,17.04,0,3.76,.25,32,3)
  for(let k=0;k<=24;k++)block(k*2.13-25.56,17,15*j,.09,1.63,.1,2)
  block(0,18.62,15*j,51.2,.11,.11,2)}
+ }else if(id==='D4'){
+ airHall()
+ }else if(id==='D5'){
+ calisthenics()
  }else if(id==='D3'||id==='D1'){
  function stripe(x,z,a,b,w,y,m=15){
  let l=Math.hypot(a-x,b-z)||1,dx=(b-z)*w/l/2,dz=(x-a)*w/l/2
@@ -2025,7 +2298,7 @@ function rebuild(partial=false){
  block(0,2.47,a,7.42,.13,.14,15)
  for(let k=-6;k<=6;k++)block(.57*k,0,a+j*.83,.03,2.4,.03,6)}}
  if(id==='D3'){
- block(0,0,0,97,.025,177,20);football(0,67,104)
+ perimeter();block(0,0,0,97,.025,177,20);football(0,67,104)
  for(let s of pair){for(let lane=0;lane<=8;lane++){
  let r=36.5+lane*1.22;arc(0,s*42.195,r,.15,s>0?0:Math.PI,s>0?Math.PI:2*Math.PI)
  stripe(s*r,-42.195,s*r,42.195,.115,.15)
@@ -2044,17 +2317,26 @@ function rebuild(partial=false){
  for(let j=-2;j<=2;j++)block(-61,.12,j*19,.43,10.4,.46,6)
  block(-56.7,10.39,0,11,.51,87,6);block(-56.7,10.9,0,9.6,.14,84,3)
  }else{
- block(0,0,-48,78,.03,96,20);football(-48,68,84)
- block(0,0,49,80,.065,98,28)
+ block(0,0,0,80,.065,96.4,28)
+ for(let j of pair){
+  chain(j*40,-48.22,j*40,48.22,3.6,3.6,false)
+  for(let t of pair)chain(j*2.1,t*48.22,j*40,t*48.22,3.6,3.6,false)
+ }
  for(let k=-1;k<=1;k++)for(let i=0;i<4;i++){
- let x0=(i-1.5)*19.5,z=49+k*31.7
+ let x0=(i-1.5)*19.5,z=k*31.7
  block(x0,.06,z,15,.03,28,27);rectline(x0,z,15,28,.114)
  stripe(x0-7.5,z,x0+7.5,z,.13,.12);arc(x0,z,1.81,.128)
  for(let j of pair){
  block(x0,.096,z+11*j,4.9,.014,5.8,28);rectline(x0,z+11*j,4.9,5.8,.131)
  arc(x0,z+11.85*j,6.54,.127,j>0?Math.PI:0,j>0?Math.PI*2:Math.PI)
- block(x0,0,z+14.36*j,.12,3.64,.14,6);block(x0,3.1,z+12.83*j,1.89,1.22,.13,15)}}}
- if(!partial)for(let i=648;i<data.length;i+=9){let x=data[i];data[i]=data[i+2]*.31;data[i+2]=-x*.31;data[i+1]*=.31;let n=data[i+3];data[i+3]=data[i+5];data[i+5]=-n}
+ block(x0,0,z+14.36*j,.12,3.64,.14,6);block(x0,3.1,z+12.83*j,1.89,1.22,.13,15)
+ block(x0,3.4,z+13.57*j,.12,.12,1.58,2)
+ if(rich){
+ block(x0,3.16,z+12.748*j,.65,.462,.025,14);block(x0,3.21,z+12.72*j,.56,.376,.028,15)
+ for(let k=0;k<12;k++){let p=t=>[x0+.238*Math.sin(t*Math.PI/6),3.15,z+(12.46+.238*Math.cos(t*Math.PI/6))*j]
+ pipe3(p(k),p(k+1),.02,14,4)}
+ }}}}
+
 
  }else if(id==='G1'){
  function island(z,w,d,y,m){
@@ -2175,7 +2457,7 @@ function rebuild(partial=false){
  block(0,.02,59,95,.09,59,12)
  for(let j of pair)for(let i=0;i<10;i++){block(j*46.7,.12,32+i*5,.13,1.16,.14,2);block(j*46.7,1.24,32+i*5,.22,.18,.22,16)}}
  if(partial)return new Float32Array(data.slice(648))
- if(rich&&id!=='G1'){
+ if(rich&&id!=='G1'&&!/^D[13]$/.test(id)){
  let seed=26,random=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<98;i++){
  let a=i*.064,r=(joined?92:66)+random()*19,x=Math.cos(a)*r,z=Math.sin(a)*r
@@ -2186,7 +2468,7 @@ function rebuild(partial=false){
  let theta=random()*6.28,q=random()*4.8,X=x+q*Math.sin(theta),Z=z+q*Math.cos(theta),Y=h*.75+random()*5-q*.8
  quad([X-1.3,Y,Z],[X,Y+1.6,Z+.7],[X+1.3,Y,Z],[X,Y-1.5,Z-.4],[Math.sin(theta),random(),Math.cos(theta)],7)
  }}
- if(!survey[id]&&id[0]!=='R')for(let j of [-1,1])for(let i=0;i<12;i++){
+ if(!survey[id]&&id[0]!=='R'&&id[0]!=='D')for(let j of [-1,1])for(let i=0;i<12;i++){
  let x=j*(8+i*3.9),z=26+random()*2
  block(x,0,z,3.7,.68,1.65,7)
  if(i%2===0)continue
@@ -2212,11 +2494,12 @@ const nightTracks=[[3.0,"quay",[[141,21,-57],[124,18,-30],[113,15,-7]],[[-13,19,
 const nightNames=['图文信息中心','大活暮色','弧桥映水','食堂红阶','双层连廊','公教双塔','水庭夜色']
 const nightKeys=['A0','B4','R4','R7','R7','A2','A0']
 const unit=.255/1.86
-let lightFilm=false,tracks,names3,keys3,timeMap,end3
+const sportTracks=[[2.5,"canopy",[[-191,31,-39],[-201,24,-26],[-222,18,-20]],[[-251,9,-105],[-251,9,-105],[-251,9,-104]],[-0.14,0.42,0.86],[42,39],[0.14,0.21],0,0.5,[-0.009,0.002]],[2,"approach",[[-272,48,119],[-259,41,102],[-251,35,86]],[[-252,3,-21],[-251,4,-25],[-251,5,-29]],[0.78,0.79,0.47],[38,39],[0.22,0.29],0,0.32,[0.009,0]],[2.5,"entrance",[[-206.5,2.12,187.29],[-207.7,2.01,183.32],[-208.1,1.89,180.47]],[[-221,1.54,181.87],[-222,1.6,182.2],[-226,1.62,182.49]],[0.43,0.64,-0.5],[46,43],[0.23,0.28],0,0.38,[0,0]],[2.25,"parallel",[[-256,1.78,255.02],[-258.8,1.72,255.17],[-261.9,1.68,255.32]],[[-268,1.82,258.4],[-269,1.89,258.2],[-272,1.94,258]],[0.43,0.67,-0.65],[51,49],[0.36,0.44],0,0.48,[0,0]],[2,"between",[[-236,14,240],[-236,22,242],[-240,29,245]],[[-269,1.47,260],[-269,1,260],[-270,1,259]],[0.93,0.65,-0.59],[41,43],[0.47,0.54],0,0.41,[0,-0.008]],[2.75,"panorama",[[-91,134,300],[-83,163,268],[-91,175,230]],[[-268,1.6,143],[-263,2,138],[-263,3,121]],[0.95,0.52,-0.57],[43,44],[0.58,0.87],0,0.36,[0.009,0]]],sportNames=["迎光 · 气膜馆在建","越过十二片球场","沿路 · 田径场入口","单杠与铁丝网","综合体育馆北侧","跑道尽头"],sportKeys=["D4","D1","D3","D5","D5","D3"]
+let sportFilm=false,lightFilm=false,tracks,names3,keys3,timeMap,end3
 function selectFilm(lights){
- lightFilm=lights
- tracks=lights?nightTracks:dayTracks
- names3=lights?nightNames:dayNames;keys3=lights?nightKeys:dayKeys
+ sportFilm=lights==='sports';lightFilm=lights===true
+ tracks=sportFilm?sportTracks:lightFilm?nightTracks:dayTracks
+ names3=sportFilm?sportNames:lightFilm?nightNames:dayNames;keys3=sportFilm?sportKeys:lightFilm?nightKeys:dayKeys
  timeMap=[0];tracks.forEach(c=>timeMap.push(timeMap.at(-1)+c[0]))
  end3=timeMap.at(-1)
 }
@@ -2239,7 +2522,7 @@ function pauseFlight(){
 function endFlight(restore=false){
  pauseFlight()
  if(!showFlight)return
- if(lightFilm){manualHour=hour3;night=hour3>1.45;permitReveal=false;dial()}
+ if(lightFilm||sportFilm){manualHour=hour3;night=hour3>1.45;permitReveal=false;dial()}
  showFlight=false;detail.classList.remove('flying','filmhide')
  node3('reel').hidden=true;shotID=-1;perfD=1;hour3=0;axisRoll=0
  cleanView(false)
@@ -2301,11 +2584,11 @@ function beginFlight(autorun=true,lights=false){
  if(!gl||!program||chosen!=='ALL'||detail.hidden)inspect3('ALL')
  if(!gl||!program||detail.hidden)return
  cancelMove();pauseFlight();selectFilm(lights)
- permitReveal=lights&&!reduceMotion()&&!gl.cpu&&!ink3&&!new URLSearchParams(location.search).has('plain')
- node3('other3').textContent=lightFilm?'日间航拍':'临港入夜'
+ permitReveal=lightFilm&&!reduceMotion()&&!gl.cpu&&!ink3&&!new URLSearchParams(location.search).has('plain')
+ node3('other3').textContent=sportFilm?'临港入夜':lightFilm?'日间航拍':'体育区'
  cleanView(false);showFlight=true;detail.classList.add('flying');node3('reel').hidden=false
  node3('seek3').max=end3
- node3('sub3').textContent=gl.cpu?'兼容模式 · 分镜预览':lightFilm?'上海电力大学   /   临港入夜':'上海电力大学   /   临港校区'
+ node3('sub3').textContent=gl.cpu?'兼容模式 · 分镜预览':sportFilm?'上海电力大学   /   临港体育区':lightFilm?'上海电力大学   /   临港入夜':'上海电力大学   /   临港校区'
  perfD=1;shotID=-1;setFilm(gl.cpu?1.5:0)
  if(!gl.cpu&&autorun&&!reduceMotion())playFlight()
 }
@@ -2349,7 +2632,7 @@ function wheel3(e){
  if(showFlight)endFlight()
  if(orbitAnim)cancelMove()
  const v=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?scene.clientHeight:1)
- zoomGoal=Math.min(chosen==='ALL'?160:3.25,Math.max(chosen==='ALL'?.55:.44,(zoomGoal??scale3)*Math.exp(-v*.00124)))
+ zoomGoal=Math.min(chosen==='ALL'?160:3.25,Math.max(chosen==='ALL'?.55:chosen==='D3'?.29:.44,(zoomGoal??scale3)*Math.exp(-v*.00124)))
  if(gl.cpu||reduceMotion()){scale3=zoomGoal;zoomGoal=null;requestFrame3();return}
  if(zoomAnim)return
  let prev
@@ -2448,7 +2731,7 @@ function render3(){
  gl.uniform2f(loc('screen'),projection*h/w,projection)
  gl.uniform2f(loc('pixels3'),scene.width,scene.height)
  scalar('levelShift',wide?shift3:0)
- const skyTime=showFlight?(lightFilm?hour3:night?2:hour3):manualHour
+ const skyTime=showFlight?((lightFilm||sportFilm)?hour3:night?2:hour3):manualHour
  const twilight=Math.max(0,skyTime-1)
  scalar('dusk',twilight);scalar('snow',snowy?1:0)
  scalar('warmth',snowy?0:Math.min(1,skyTime)*(1-twilight))
@@ -2484,8 +2767,16 @@ function render3(){
 }
 
 function quality(v){if(!program)return;cancelMove();rich=v;[...switcher.children].slice(0,2).forEach((e,i)=>e.className=i===+v?'on':'');rebuild();bake();render3()}
-function target3(){if(chosen==='ALL')return aimH;if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:/^D[13]$/.test(chosen)?0:chosen.startsWith('G')?3:8}
+function target3(){if(chosen==='ALL')return aimH;if(chosen==='D5')return 1.25;if(chosen==='D4')return 8.2;if(chosen==="A0"&&snowy)return 8;if(chosen==="P3")return 1.15;return /^[RP]/.test(chosen)?2:chosen==='宿10'||chosen==='A0'?21:chosen==='科技'?15:/^D[13]$/.test(chosen)?0:chosen.startsWith('G')?3:8}
 function street(){
+ if(chosen==='D1'){
+  yaw=.014;scale3=Math.max(76,80*scene.height/scene.width)/62;pitch=Math.asin(1.68/62);render3();return
+ }
+ if(chosen==='D3'||chosen==='D5'||chosen==='D4'){
+  yaw=chosen==='D3'?1.2148:chosen==='D5'?1.33:.33
+  let r=chosen==='D5'?17:66
+  scale3=Math.max(76,80*scene.height/scene.width)/r;pitch=Math.asin((1.68-target3())/r);render3();return
+ }
  if(chosen==='R7'||chosen==='R4'){
   yaw=chosen==='R7'?Math.PI/2:.021
   scale3=chosen==='R7'?1.51:1.57;pitch=-.005;render3();return
@@ -2504,7 +2795,9 @@ function flyTo(k,snap=false){
  if(k==='B4'){yaw=2.55;pitch=.32}
  if(k==='R4'){yaw=.065;pitch=.113;scale3=18;aimH=.245;shift3=.013}
  if(k==='R7'){yaw=1.113;pitch=.513;scale3=13.1;aimH=.54;shift3=.028}
- if(k==='D1'||k==='D3')pitch=1.12
+ if(k==='D1'||k==='D3'){pitch=1.12;scale3=k==='D1'?8:4.9}
+ if(k==='D4'){yaw=.55;pitch=.32;scale3=8.15;aimH=1.32;shift3=.034}
+ if(k==='D5'){yaw=2.04;pitch=.37;scale3=22;aimH=.207;shift3=.021}
  if(k==='P2'||k==='P3'){scale3=k==='P2'?26:40;pitch=.19;yaw=1.05}
  if(k==='A0'){scale3=8.5;pitch=.23;yaw=1.15}
  if(k==='G1'){scale3=11.6;pitch=.235;yaw=1.54}
@@ -2539,15 +2832,21 @@ function inspect3(id){
  inkState()
  builds.innerHTML='<select aria-label="选择建筑" style="max-width:38%;padding:8px;background:#17384d;border-radius:7px;color:white" onchange="inspect3(this.value)">'+Object.entries(buildingNames).map(([k,v])=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+k+' · '+v+'</option>').join('')+'</select> <button onclick="street()">行人视角</button>'
  if(id==='ALL')builds.innerHTML='<select aria-label="航拍定位" style="padding:8px;color:white;background:#163349;border-radius:6px;max-width:47%" onchange="flyTo(this.value)"><option value="">全校三维鸟瞰</option>'+Object.values(sites).map(b=>'<option value="'+b.id+'">'+b.id+' · '+b.n+'</option>').join('')+'</select> <button onclick="inspect3(anchor||&quot;A0&quot;)">建筑近景</button>'
- if(id==='ALL')builds.innerHTML+='<button onclick="flyTo(&quot;&quot;)">复位</button> <button id="start3" onclick="beginFlight()">▷ 航拍</button> <button id="lamp3" onclick="beginFlight(true,true)">临港入夜</button><div id="views">'+['中轴','水庭','教学楼','运动场','公寓','科技楼','双层连廊'].map((t,i)=>'<button onclick="'+(i===6?'flyTo(&quot;R7&quot;)':'vista('+i+')')+'">'+t+'</button>').join('')+'</div>'
+ if(id==='ALL')builds.innerHTML+='<button onclick="flyTo(&quot;&quot;)">复位</button> <button id="start3" onclick="beginFlight()">▷ 航拍</button> <button id="lamp3" onclick="beginFlight(true,true)">临港入夜</button> <button id="sports3" onclick="beginFlight(true,&quot;sports&quot;)">体育区</button><div id="views">'+['中轴','水庭','教学楼','运动场','公寓','科技楼','双层连廊'].map((t,i)=>'<button onclick="'+(i===6?'flyTo(&quot;R7&quot;)':'vista('+i+')')+'">'+t+'</button>').join('')+'</div>'
  else builds.innerHTML+='<button onclick="inspect3(&quot;ALL&quot;);flyTo(&quot;'+id+'&quot;)">在校内看</button>'
+ if(/^D[1-5]$/.test(id))builds.innerHTML+='<button onclick="beginFlight(true,&quot;sports&quot;)">体育区航拍</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="extraBtn" onclick="extraView()">'+ '内院入口' +'</button>'
  if(/^A[23]$/.test(id))builds.innerHTML+='<button id="pairBtn" onclick="joinView()">双塔连廊</button>'
  if(/^P[23]$/.test(id))builds.innerHTML+='<button onclick="inspect3(&quot;'+(id==='P2'?'P3':'P2')+'&quot;)">'+(id==='P2'?'七号楼快递柜':'九号楼新站')+'</button>'
  caption.textContent=(gl.cpu?'兼容模式 · ':'')+buildingNames[id]+' · '+(survey[id]||descriptions[id]||feature(sites[id]).replace(/<[^>]*>/g,'')||'位置及造型示意')
  let photo=id==='A0'?'2b/dd/c4977a273373/page.htm':/^A[123]$/.test(id)?'2b/db/c4977a273371/page.htm':'vision/list.htm'
  caption.innerHTML+=' <a style="color:#80e4db" target="_blank" href="https://www.shiep.edu.cn/'+photo+'">校方图库 ↗</a>'
- yaw=id==='ALL'?.35:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.924:/^D[13]$/.test(id)?1.12:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;if(id==='R7'){yaw=.42;pitch=.46}scale3=id==='ALL'?.874:/^D[13]$/.test(id)?.87:id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1;quality(rich)
+ yaw=id==='ALL'?.35:id==='A0'&&(snowy||night)?0:id==='G1'?0:id==='P3'?-.44:id==='B3'?-.32:id==='A0'?1.08:id==='A3'?-.37:.38;pitch=id==='ALL'?.924:/^D[13]$/.test(id)?1.12:id==='A0'&&snowy?.06:id==='G1'?.125:survey[id]?.085:id==='D3'?1.12:id[0]==='R'?.48:.24;if(id==='R7'){yaw=.42;pitch=.46}scale3=id==='ALL'?.874:/^D[13]$/.test(id)?.87:id==='G1'?1.63:id[0]==='P'?1:/^[RP]/.test(id)?1.55:id==='A0'?(snowy?.64:.84):1
+ if(id==='D4'){yaw=.53;pitch=.34;scale3=.59}
+ if(id==='D5'){yaw=1.06;pitch=.29;scale3=1.24}
+ if(id==='D3'){yaw=.11;pitch=1.23;scale3=.307}
+ if(id==='D1'){yaw=.24;pitch=1.18;scale3=.51}
+ quality(rich)
 }
 function cleanView(force){let yes=force===undefined?!detail.classList.contains('clean'):force;detail.classList.toggle('clean',yes);document.getElementById('immersive').textContent=yes?'显示面板':'隐藏面板'}
 function leaveDetail(){beforeMove(true);cleanView(false);detail.hidden=true;touch3.clear()}
@@ -2563,7 +2862,7 @@ scene.addEventListener?.('webglcontextrestored',()=>{if(!detail.hidden){rich=fal
 
 scene.onpointerdown=e=>{cancelMove();if(showFlight)endFlight();scene.setPointerCapture(e.pointerId);touch3.set(e.pointerId,e)}
 scene.onpointerup=scene.onpointercancel=e=>{touch3.delete(e.pointerId);if(gl)requestFrame3()}
-function zoom3(v){scale3=Math.min(chosen==='ALL'?160:3.25,Math.max(chosen==='ALL'?.69:.44,v));requestFrame3()}
+function zoom3(v){scale3=Math.min(chosen==='ALL'?160:3.25,Math.max(chosen==='ALL'?.69:chosen==='D3'?.29:.44,v));requestFrame3()}
 scene.onpointermove=e=>{
  let prev=touch3.get(e.pointerId);if(!prev)return
  let other=[...touch3.values()].find(f=>f.pointerId!==e.pointerId)
@@ -2580,14 +2879,19 @@ scene.onwheel=wheel3
 addEventListener('resize',()=>showFlight?setFilm(at3):render3())
 addEventListener('keydown',flightKeys)
 const localFilm=location.protocol==="file:"&&!location.hash&&!location.search
-if((localFilm||["tour","lights","wire"].some(a=>new URLSearchParams(location.search).has(a)))&&!location.hash)location.hash="ALL"
+if((localFilm||["tour","lights","wire","sports"].some(a=>new URLSearchParams(location.search).has(a)))&&!location.hash)location.hash="ALL"
 const openView=new URLSearchParams(location.search)
 if(openView.has('lite'))rich=false
 if(location.hash==='#P1'&&location.search.includes('4428fd9'))location.hash=location.search.includes('close')?'P3':'P2'
 if(Object.hasOwn(buildingNames,decodeURIComponent(location.hash.slice(1)))){inspect3(decodeURIComponent(location.hash.slice(1)));if(program&&new URLSearchParams(location.search).has('close')&&document.getElementById('extraBtn'))extraView();else if(location.hash==='#A2'&&program)joinView()
  if(program&&chosen==='ALL'){
  let key=openView.get('spot'),v=openView.get('view')
- if(localFilm||openView.has("lights"))beginFlight(true,true);else if(openView.has("tour"))beginFlight();else if(Object.hasOwn(sites,key))flyTo(key,true)
+ if(localFilm||openView.has("sports")){
+  let shot=Number(openView.get("shot"))
+  if(Number.isInteger(shot)&&shot>0&&shot<=sportTracks.length){
+   beginFlight(false,"sports");seekFilm(timeMap[shot-1]+sportTracks[shot-1][0]/2)
+  }else beginFlight(true,"sports")
+ }else if(openView.has("lights"))beginFlight(true,true);else if(openView.has("tour"))beginFlight();else if(Object.hasOwn(sites,key))flyTo(key,true)
  else if(v&&/^[1-6]$/.test(v))vista(Number(v)-1,true)}
  if(program&&openView.has('clean'))cleanView(true)}
 </script>
